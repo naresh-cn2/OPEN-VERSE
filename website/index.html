@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPEN-VERSE | Autonomous AI Agent Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">OPEN-VERSE ☤</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#install">Install</a>
+                <a href="#docs">Documentation</a>
+                <a href="#community">Community</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#download" class="btn btn-primary">Download</a>
+                <a href="#github" class="btn btn-outline">GitHub</a>
+            </div>
+        </div>
+    </nav>
+    <header class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>The Autonomous, Self-Improving AI Agent Platform</h1>
+                <p class="hero-subtitle">Powered by CN2 (CN2), built by CN2. The only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions.</p>
+                <div class="hero-actions">
+                    <a href="#install" class="btn btn-primary btn-large">Quick Install</a>
+                    <a href="#docs" class="btn btn-outline btn-large">View Documentation</a>
+                </div>
+                <div class="hero-badge">
+                    <span>🚀 Runs on a $5 VPS</span>
+                    <span>🔐 MIT License</span>
+                    <span>💬 Discord Community</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-badge-large">☤ OPEN-VERSE</div>
+                <div class="terminal-preview">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        <div class="terminal-title">hermes</div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-line"><span class="prompt">$</span> hermes</div>
+                        <div class="terminal-line"><span class="text">Welcome to OPEN-VERSE, CN2 agent.</span></div>
+                        <div class="terminal-line"><span class="text">Creating skill from experience...</span></div>
+                        <div class="terminal-line"><span class="text">✓ Skill "web-research" created and improved.</span></div>
+                        <div class="terminal-line"><span class="prompt">$</span> _</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why OPEN-VERSE?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Closed Learning Loop</h3>
+                    <p>Agent-curated memory with periodic nudges. Autonomous skill creation after complex tasks. Skills self-improve during use.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Lives Where You Do</h3>
+                    <p>Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Scheduled Automations</h3>
+                    <p>Built-in cron scheduler with delivery to any platform. Daily reports, nightly backups, weekly audits.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔀</div>
+                    <h3>Delegates and Parallelizes</h3>
+                    <p>Spawn isolated subagents for parallel workstreams. Write Python scripts that call tools via RPC.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">☁️</div>
+                    <h3>Runs Anywhere</h3>
+                    <p>Seven terminal backends — local, Docker, SSH, Singularity, Modal, Daytona, and Vercel Sandbox.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <h3>Research-Ready</h3>
+                    <p>Batch trajectory generation, trajectory compression for training the next generation of tool-calling models.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="install" id="install">
+        <div class="container">
+            <h2 class="section-title">Quick Install</h2>
+            <div class="install-tabs">
+                <button class="tab-btn active" onclick="switchTab(this, 'linux')">Linux, macOS, WSL2</button>
+                <button class="tab-btn" onclick="switchTab(this, 'windows')">Windows (PowerShell)</button>
+            </div>
+            <div class="tab-content active" id="tab-linux">
+                <div class="code-block">
+<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code></pre>
+                </div>
+            </div>
+            <div class="tab-content" id="tab-windows" style="display:none">
+                <div class="code-block">
+<pre><code class="language-powershell">iex (irm https://hermes-agent.nousresearch.com/install.ps1)</code></pre>
+                </div>
+            </div>
+            <div class="install-note">
+                <p><strong>After installation:</strong></p>
+                <ul>
+                    <li><code>source ~/.bashrc</code> — reload shell</li>
+                    <li><code>hermes</code> — start chatting!</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section class="models" id="models">
+        <div class="container">
+            <h2 class="section-title">Use Any Model</h2>
+            <p class="section-subtitle">Switch providers with <code>hermes model</code> — no code changes, no lock-in.</p>
+            <div class="models-grid">
+                <div class="model-badge">Nous Portal</div>
+                <div class="model-badge">OpenRouter</div>
+                <div class="model-badge">OpenAI</div>
+                <div class="model-badge">Anthropic</div>
+                <div class="model-badge">Vertex</div>
+                <div class="model-badge">Your Own Endpoint</div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer" id="community">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">OPEN-VERSE ☤</div>
+                    <p>Built by <strong>CN2</strong>. MIT License.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#docs">Documentation</a></li>
+                        <li><a href="#github">GitHub</a></li>
+                        <li><a href="#discord">Discord</a></li>
+                        <li><a href="#skills">Skills Hub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Platforms</h4>
+                    <ul>
+                        <li><a href="#telegram">Telegram</a></li>
+                        <li><a href="#discord">Discord</a></li>
+                        <li><a href="#slack">Slack</a></li>
+                        <li><a href="#whatsapp">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CN2. OPEN-VERSE — Autonomous AI Agent Platform.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
