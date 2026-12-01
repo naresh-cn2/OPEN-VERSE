@@ -5,169 +5,352 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OPEN-VERSE | Autonomous AI Agent Platform</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☤</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
-<body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">OPEN-VERSE ☤</div>
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#features">Features</a>
-                <a href="#install">Install</a>
-                <a href="#docs">Documentation</a>
-                <a href="#community">Community</a>
+<body class="bg-[#0a0a0a] text-slate-100 min-h-screen font-inter selection:bg-cyan-500 selection:text-white overflow-x-hidden">
+
+<!-- Background glow orbs -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full bg-cyan-500/10 blur-[140px] animate-pulse-slow"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-purple-500/10 blur-[140px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+    <div class="absolute top-[20%] left-[40%] w-[30%] h-[30%] rounded-full bg-pink-500/8 blur-[100px]"></div>
+</div>
+
+<!-- 3D Floating elements -->
+<div class="fixed top-1/4 left-1/10 w-24 h-24 bg-gradient-to-tr from-cyan-400 to-blue-600 rounded-3xl opacity-20 blur-2xl animate-float"></div>
+<div class="fixed bottom-1/3 right-1/10 w-32 h-32 bg-gradient-to-tr from-purple-500 to-pink-500 rounded-3xl opacity-15 blur-2xl animate-float" style="animation-delay: 1s;"></div>
+
+<!-- Navigation -->
+<nav class="fixed w-full z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-2xl">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-3 cursor-pointer group">
+            <div class="relative w-9 h-9">
+                <div class="absolute inset-0 bg-gradient-to-tr from-cyan-400 to-purple-600 rounded-2xl shadow-[0_0_25px_rgba(6,182,212,0.4)] animate-pulse"></div>
+                <div class="absolute inset-0.5 bg-[#0a0a0a] rounded-xl flex items-center justify-center">
+                    <span class="text-xl">☤</span>
+                </div>
             </div>
-            <div class="nav-actions">
-                <a href="#download" class="btn btn-primary">Download</a>
-                <a href="#github" class="btn btn-outline">GitHub</a>
-            </div>
+            <span class="text-xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 group-hover:from-cyan-300 group-hover:via-purple-300 group-hover:to-pink-300 transition-colors">OPEN-VERSE</span>
         </div>
-    </nav>
-    <header class="hero" id="home">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1>The Autonomous, Self-Improving AI Agent Platform</h1>
-                <p class="hero-subtitle">Powered by CN2 (CN2), built by CN2. The only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions.</p>
-                <div class="hero-actions">
-                    <a href="#install" class="btn btn-primary btn-large">Quick Install</a>
-                    <a href="#docs" class="btn btn-outline btn-large">View Documentation</a>
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium uppercase tracking-widest">
+            <a href="#home" class="text-slate-300 hover:text-cyan-400 transition-colors relative group">
+                <span class="relative">Home</span>
+            </a>
+            <a href="#features" class="text-slate-300 hover:text-cyan-400 transition-colors relative group">Features</a>
+            <a href="#download" class="text-slate-300 hover:text-cyan-400 transition-colors relative group">Download</a>
+            <a href="#docs" class="text-slate-300 hover:text-cyan-400 transition-colors relative group">Documentation</a>
+            <a href="#community" class="text-slate-300 hover:text-cyan-400 transition-colors relative group">Community</a>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="#download" class="hidden sm:flex px-6 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full text-xs font-black text-white shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] hover:scale-105 active:scale-95 transition-all transform whitespace-nowrap">Download OPEN-VERSE</a>
+            <button class="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-500/50 active:scale-95 transition-all group" title="GitHub">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-1.334-0.975-.644-2.379-1.425-2.379-1.425-2.167-1.425-1.425-2.36-1.425-2.36-2.106-0.485-0.697-2.372-1.46-2.372-1.46C0 17.835 0 14.68 0 12.5 0 5.591 5.272 0 11.773 0c1.733 0 3.282 0.594 4.567 1.435-0.656-0.2-1.35-0.493-2.228-0.979-1.292-0.638-2.95-0.997-4.123-0.997-2.604 0-4.718 2.117-4.718 4.722 0 0.261 0.024 0.516 0.071 0.763 0.252-0.171 0.559-0.429 0.943-0.758-0.116-0.309-0.352-1.219-0.148-2.551 0 0 1.204-0.386 3.945 1.472a10.22 10.22 0 0 1-2.63-0.661 10.22 10.22 0 0 1-2.63-0.661c-0.747-0.3-1.133-1.055-1.133-1.886 0-0.42 0.148-0.791 0.39-1.079 0.019-0.082 0.097-0.404 0.162-0.776-0.29-0.058-0.596-0.199-0.919-0.236-0.112-0.034-0.227-0.073-0.342-0.11-0.795-0.097-1.595-0.194-2.403-0.194-2.687 0-4.873 2.186-4.873 4.878 0 0.418 0.124 0.812 0.344 1.139-0.246 0.072-0.481 0.157-0.714 0.255-0.302-1.004-0.941-1.691-1.838-1.775a10.07 10.07 0 0 0 2.785 0.81c0-0.231 0.095-0.451 0.268-0.615 0.006-0.015 0.01-0.032 0.016-0.047 0.74-0.154 1.485-0.233 2.245-0.233 0.76 0 1.523 0.079 2.281 0.235 0.007 0.014 0.01 0.031 0.016 0.046 0.173 0.164 0.267 0.384 0.267 0.615 0 0.708-0.386 1.328-1.133 1.886a10.22 10.22 0 0 1-2.63 0.661c-2.739-1.858-3.945-1.472-3.945-1.472-0.204 1.332-0.032 2.242-0.148 2.551 0.384 0.329 0.691 0.587 0.943 0.758 0.047 0.247 0.071 0.502 0.071 0.763 0 2.605-2.114 4.722-4.718 4.722-1.173 0-2.831-0.36-4.123-0.997-0.678-0.486-1.977-0.758-2.228-0.979 1.285-0.841 2.834-1.435 4.567-1.435 6.501 0 11.773-5.591 11.773-12.5 0-2.179-0-4.336-0-6.498"/></path></svg>
+            </button>
+        </div>
+    </div>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    AUTONOMOUS AI AGENT
                 </div>
-                <div class="hero-badge">
-                    <span>🚀 Runs on a $5 VPS</span>
-                    <span>🔐 MIT License</span>
-                    <span>💬 Discord Community</span>
+                <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 drop-shadow-[0_0_30px_rgba(6,182,212,0.3)]">
+                    OPEN-VERSE ☤
+                </h1>
+                <p class="text-lg md:text-xl text-slate-400 leading-relaxed max-w-lg">
+                    The only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions.
+                </p>
+                <div class="space-y-4">
+                    <a href="#download" class="group relative inline-flex items-center justify-center w-full md:w-auto px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl text-sm font-black text-white shadow-[0_0_30px_rgba(6,182,212,0.4)] hover:shadow-[0_0_40px_rgba(6,182,212,0.6)] hover:scale-[1.02] active:scale-[0.98] transition-all overflow-hidden">
+                        <span class="relative z-10">Get Started →</span>
+                        <div class="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+                    </a>
+                    <a href="#docs" class="group inline-flex items-center justify-center w-full md:w-auto px-8 py-4 rounded-2xl border border-white/10 bg-white/5 text-sm font-black text-white hover:bg-white/10 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                        <span class="relative z-10">Documentation →</span>
+                    </a>
+                </div>
+                <div class="flex items-center gap-4 text-xs text-slate-500 mt-8">
+                    <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>7 terminal backends</span></div>
+                    <span class="mx-1 h-4 w-px bg-slate-700"></span>
+                    <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" style="animation-delay:0.2s"></span><span>40+ tools</span></div>
+                    <span class="mx-1 h-4 w-px bg-slate-700"></span>
+                    <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" style="animation-delay:0.4s"></span><span>MIT licensed</span></div>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="hero-badge-large">☤ OPEN-VERSE</div>
-                <div class="terminal-preview">
-                    <div class="terminal-header">
-                        <div class="terminal-dots">
-                            <div class="dot red"></div>
-                            <div class="dot yellow"></div>
-                            <div class="dot green"></div>
+            <div class="relative flex justify-center">
+                <div class="relative w-full max-w-md">
+                    <div class="perspective-1000">
+                        <div class="relative w-full h-[400px] rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 shadow-2xl overflow-hidden group hover:rotate-x-[1deg] hover:rotate-y-[2deg] transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-cyan-500/20 to-transparent opacity-50"></div>
+                            <div class="absolute top-0 left-0 right-0 h-12 bg-slate-900 border-b border-white/10 flex items-center px-6 gap-3 z-10">
+                                <div class="flex gap-1.5">
+                                    <div class="w-3 h-3 rounded-full bg-red-500/60 shadow-[0_0_6px_rgba(239,68,68,0.4)]"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500/60 shadow-[0_0_6px_rgba(234,179,8,0.4)]"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500/60 shadow-[0_0_6px_rgba(34,197,94,0.4)]"></div>
+                                </div>
+                                <div class="ml-auto flex items-center gap-1"><span class="text-[10px] text-slate-500 font-mono">hermes</span><div class="w-2 h-2 rounded-full bg-purple-500/60"></div></div>
+                            </div>
+                            <div class="absolute top-12 left-0 right-0 bottom-0 bg-[#0a0a0a] p-6 overflow-hidden font-mono text-sm leading-relaxed">
+                                <div class="space-y-3 text-slate-300">
+                                    <div class="flex items-center gap-2 opacity-90"><span class="text-cyan-400">$</span><span class="font-bold text-white">hermes</span></div>
+                                    <div class="space-y-1 mt-2">
+                                        <div class="flex gap-1 text-emerald-400 opacity-80"><span class="opacity-50">→</span> Welcome to OPEN-VERSE, CN2 agent.</div>
+                                        <div class="flex gap-1 text-purple-400 opacity-80"><span class="opacity-50">→</span> Creating skill from experience...</div>
+                                        <div class="flex gap-1 text-emerald-400 opacity-80"><span class="opacity-50">→</span> ✓ Skill "web-research" created and improved.</div>
+                                        <div class="flex gap-1 text-blue-400 opacity-80"><span class="opacity-50">→</span> Analyzing past conversations...</div>
+                                    </div>
+                                    <div class="mt-8 flex items-center gap-2 animate-pulse"><span class="text-cyan-400">$</span><span class="cursor-none border-b border-cyan-400">_</span></div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="terminal-title">hermes</div>
-                    </div>
-                    <div class="terminal-body">
-                        <div class="terminal-line"><span class="prompt">$</span> hermes</div>
-                        <div class="terminal-line"><span class="text">Welcome to OPEN-VERSE, CN2 agent.</span></div>
-                        <div class="terminal-line"><span class="text">Creating skill from experience...</span></div>
-                        <div class="terminal-line"><span class="text">✓ Skill "web-research" created and improved.</span></div>
-                        <div class="terminal-line"><span class="prompt">$</span> _</div>
                     </div>
                 </div>
             </div>
         </div>
-    </header>
-    <section class="features" id="features">
-        <div class="container">
-            <h2 class="section-title">Why OPEN-VERSE?</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🔄</div>
-                    <h3>Closed Learning Loop</h3>
-                    <p>Agent-curated memory with periodic nudges. Autonomous skill creation after complex tasks. Skills self-improve during use.</p>
+    </div>
+</section>
+<!-- Download Section -->
+<section id="download" class="relative py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500">
+                Download OPEN-VERSE
+            </h2>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+                Install OPEN-VERSE on any platform. Choose your device below.
+            </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 mb-16">
+            <div class="group relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-cyan-500/50 hover:shadow-[0_0_40px_rgba(6,182,212,0.15)] transition-all duration-500 cursor-pointer">
+                <div class="absolute top-6 right-6 w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="text-lg">🐧</span>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💬</div>
-                    <h3>Lives Where You Do</h3>
-                    <p>Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process.</p>
+                <h3 class="text-xl font-bold text-white mb-3">Linux</h3>
+                <p class="text-slate-400 text-sm mb-6">Ubuntu, Debian, Fedora, Arch, and more</p>
+                <div class="bg-black/40 rounded-xl p-4 font-mono text-xs text-cyan-300 border border-white/5">
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⏰</div>
-                    <h3>Scheduled Automations</h3>
-                    <p>Built-in cron scheduler with delivery to any platform. Daily reports, nightly backups, weekly audits.</p>
+                <a href="https://hermes-agent.nousresearch.com/install.sh" class="mt-6 inline-block px-6 py-2.5 bg-cyan-500 text-black font-bold rounded-lg hover:bg-cyan-400 transition-colors text-sm">Download Installer →</a>
+            </div>
+            <div class="group relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-purple-500/50 hover:shadow-[0_0_40px_rgba(168,85,247,0.15)] transition-all duration-500 cursor-pointer">
+                <div class="absolute top-6 right-6 w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="text-lg">🍎</span>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔀</div>
-                    <h3>Delegates and Parallelizes</h3>
-                    <p>Spawn isolated subagents for parallel workstreams. Write Python scripts that call tools via RPC.</p>
+                <h3 class="text-xl font-bold text-white mb-3">macOS</h3>
+                <p class="text-slate-400 text-sm mb-6">Intel and Apple Silicon (M1/M2/M3)</p>
+                <div class="bg-black/40 rounded-xl p-4 font-mono text-xs text-purple-300 border border-white/5">
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">☁️</div>
-                    <h3>Runs Anywhere</h3>
-                    <p>Seven terminal backends — local, Docker, SSH, Singularity, Modal, Daytona, and Vercel Sandbox.</p>
+                <a href="https://hermes-agent.nousresearch.com/install.sh" class="mt-6 inline-block px-6 py-2.5 bg-purple-500 text-white font-bold rounded-lg hover:bg-purple-400 transition-colors text-sm">Download Installer →</a>
+            </div>
+            <div class="group relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-blue-500/50 hover:shadow-[0_0_40px_rgba(59,130,246,0.15)] transition-all duration-500 cursor-pointer">
+                <div class="absolute top-6 right-6 w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="text-lg">🪟</span>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔬</div>
-                    <h3>Research-Ready</h3>
-                    <p>Batch trajectory generation, trajectory compression for training the next generation of tool-calling models.</p>
+                <h3 class="text-xl font-bold text-white mb-3">Windows</h3>
+                <p class="text-slate-400 text-sm mb-6">Native PowerShell installer (no WSL required)</p>
+                <div class="bg-black/40 rounded-xl p-4 font-mono text-xs text-blue-300 border border-white/5">
+iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+                </div>
+                <a href="https://hermes-agent.nousresearch.com/install.ps1" class="mt-6 inline-block px-6 py-2.5 bg-blue-500 text-white font-bold rounded-lg hover:bg-blue-400 transition-colors text-sm">Download Installer →</a>
+            </div>
+        </div>
+        <div class="grid lg:grid-cols-4 gap-6 mb-16">
+            <div class="rounded-2xl bg-slate-900/50 border border-white/10 p-6 text-center hover:bg-slate-800/50 transition-all cursor-pointer">
+                <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                    <span class="text-2xl">🤖</span>
+                </div>
+                <h4 class="font-bold text-white text-sm mb-1">Android / Termux</h4>
+                <p class="text-xs text-slate-400">APT repository</p>
+                <a href="https://hermes-agent.nousresearch.com/docs/getting-started/termux" class="mt-2 inline-block text-xs text-cyan-400 hover:text-cyan-300 font-medium">View Guide →</a>
+            </div>
+            <div class="rounded-2xl bg-slate-900/50 border border-white/10 p-6 text-center hover:bg-slate-800/50 transition-all cursor-pointer">
+                <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.3)]">
+                    <span class="text-2xl">🐳</span>
+                </div>
+                <h4 class="font-bold text-white text-sm mb-1">Docker</h4>
+                <p class="text-xs text-slate-400">Containerized deployment</p>
+                <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" class="mt-2 inline-block text-xs text-cyan-400 hover:text-cyan-300 font-medium">View Guide →</a>
+            </div>
+            <div class="rounded-2xl bg-slate-900/50 border border-white/10 p-6 text-center hover:bg-slate-800/50 transition-all cursor-pointer">
+                <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center shadow-[0_0_20px_rgba(236,72,153,0.3)]">
+                    <span class="text-2xl">☁️</span>
+                </div>
+                <h4 class="font-bold text-white text-sm mb-1">Serverless</h4>
+                <p class="text-xs text-slate-400">Modal, Daytona, Vercel</p>
+                <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" class="mt-2 inline-block text-xs text-cyan-400 hover:text-cyan-300 font-medium">View Guide →</a>
+            </div>
+            <div class="rounded-2xl bg-slate-900/50 border border-white/10 p-6 text-center hover:bg-slate-800/50 transition-all cursor-pointer">
+                <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+                    <span class="text-2xl">💻</span>
+                </div>
+                <h4 class="font-bold text-white text-sm mb-1">Desktop App</h4>
+                <p class="text-xs text-slate-400">Electron-based GUI</p>
+                <a href="https://open-verse-website.vercel.app/#download" class="mt-2 inline-block text-xs text-cyan-400 hover:text-cyan-300 font-medium">Download →</a>
+            </div>
+        </div>
+        <div class="rounded-3xl bg-gradient-to-r from-cyan-900/20 to-purple-900/20 border border-cyan-500/20 p-8 flex items-center gap-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-[0_0_30px_rgba(6,182,212,0.3)]">
+                <span class="text-2xl">⚡</span>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold text-white mb-2">After Installation</h3>
+                <p class="text-slate-300 text-sm">Reload your shell and start the agent:</p>
+                <div class="mt-3 bg-black/50 rounded-xl p-3 font-mono text-xs text-cyan-200 border border-white/5">
+source ~/.bashrc<br>hermes
                 </div>
             </div>
         </div>
-    </section>
-    <section class="install" id="install">
-        <div class="container">
-            <h2 class="section-title">Quick Install</h2>
-            <div class="install-tabs">
-                <button class="tab-btn active" onclick="switchTab(this, 'linux')">Linux, macOS, WSL2</button>
-                <button class="tab-btn" onclick="switchTab(this, 'windows')">Windows (PowerShell)</button>
-            </div>
-            <div class="tab-content active" id="tab-linux">
-                <div class="code-block">
-<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code></pre>
+    </div>
+</section>
+<!-- Features Section -->
+<section id="features" class="relative py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500">
+                Why OPEN-VERSE?
+            </h2>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+                The autonomous, self-improving AI agent platform powered by CN2.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="group relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-cyan-500/50 hover:shadow-[0_0_40px_rgba(6,182,212,0.15)] transition-all duration-500">
+                <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center mb-6 group-hover:bg-cyan-500/20 transition-colors">
+                    <span class="text-2xl">🔄</span>
                 </div>
+                <h3 class="text-xl font-bold text-white mb-3">Closed Learning Loop</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Agent-curated memory with periodic nudges. Autonomous skill creation after complex tasks. Skills self-improve during use.
+                </p>
             </div>
-            <div class="tab-content" id="tab-windows" style="display:none">
-                <div class="code-block">
-<pre><code class="language-powershell">iex (irm https://hermes-agent.nousresearch.com/install.ps1)</code></pre>
+            <div class="group relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-purple-500/50 hover:shadow-[0_0_40px_rgba(168,85,247,0.15)] transition-all duration-500">
+                <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-6 group-hover:bg-purple-500/20 transition-colors">
+                    <span class="text-2xl">💬</span>
                 </div>
+                <h3 class="text-xl font-bold text-white mb-3">Lives Where You Do</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process.
+                </p>
             </div>
-            <div class="install-note">
-                <p><strong>After installation:</strong></p>
-                <ul>
-                    <li><code>source ~/.bashrc</code> — reload shell</li>
-                    <li><code>hermes</code> — start chatting!</li>
+            <div class="group relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-pink-500/50 hover:shadow-[0_0_40px_rgba(236,72,153,0.15)] transition-all duration-500">
+                <div class="w-14 h-14 rounded-2xl bg-pink-500/10 flex items-center justify-center mb-6 group-hover:bg-pink-500/20 transition-colors">
+                    <span class="text-2xl">⏰</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Scheduled Automations</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Built-in cron scheduler with delivery to any platform. Daily reports, nightly backups, weekly audits.
+                </p>
+            </div>
+            <div class="group relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-blue-500/50 hover:shadow-[0_0_40px_rgba(59,130,246,0.15)] transition-all duration-500">
+                <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
+                    <span class="text-2xl">🔀</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Delegates and Parallelizes</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Spawn isolated subagents for parallel workstreams. Write Python scripts that call tools via RPC.
+                </p>
+            </div>
+            <div class="group relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-emerald-500/50 hover:shadow-[0_0_40px_rgba(16,185,129,0.15)] transition-all duration-500">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:bg-emerald-500/20 transition-colors">
+                    <span class="text-2xl">☁️</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Runs Anywhere</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Seven terminal backends — local, Docker, SSH, Singularity, Modal, Daytona, and Vercel Sandbox.
+                </p>
+            </div>
+            <div class="group relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-amber-500/50 hover:shadow-[0_0_40px_rgba(245,158,11,0.15)] transition-all duration-500">
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/10 flex items-center justify-center mb-6 group-hover:bg-amber-500/20 transition-colors">
+                    <span class="text-2xl">🔬</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Research-Ready</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Batch trajectory generation, trajectory compression for training the next generation of tool-calling models.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Models Section -->
+<section id="models" class="relative py-24 px-6 bg-slate-900/30">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500">
+                Use Any Model
+            </h2>
+            <p class="text-slate-400 text-lg">
+                Switch providers with <code class="bg-white/10 px-2 py-0.5 rounded text-cyan-300">hermes model</code> — no code changes, no lock-in.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4">
+            <div class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-cyan-400 text-sm font-medium hover:bg-cyan-500/10 transition-all group hover:scale-105">Nous Portal</div>
+            <div class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-purple-400 text-sm font-medium hover:bg-purple-500/10 transition-all group hover:scale-105">OpenRouter</div>
+            <div class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-emerald-400 text-sm font-medium hover:bg-emerald-500/10 transition-all group hover:scale-105">OpenAI</div>
+            <div class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-pink-400 text-sm font-medium hover:bg-pink-500/10 transition-all group hover:scale-105">Anthropic</div>
+            <div class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-blue-400 text-sm font-medium hover:bg-blue-500/10 transition-all group hover:scale-105">Vertex</div>
+            <div class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-sm font-medium hover:bg-slate-400/10 transition-all group hover:scale-105">Your Own Endpoint</div>
+        </div>
+    </div>
+</section>
+<!-- Footer -->
+<footer id="community" class="relative py-12 px-6 border-t border-white/10 bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-12 mb-12">
+            <div>
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-400 to-purple-600 flex items-center justify-center">
+                        <span class="text-lg">☤</span>
+                    </div>
+                    <span class="text-xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500">OPEN-VERSE</span>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Built by CN2. The autonomous, self-improving AI agent platform.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">Resources</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#docs" class="text-slate-400 hover:text-cyan-400 transition-colors">Documentation</a></li>
+                    <li><a href="https://github.com/naresh-cn2/open-verse" class="text-slate-400 hover:text-cyan-400 transition-colors">GitHub</a></li>
+                    <li><a href="#download" class="text-slate-400 hover:text-cyan-400 transition-colors">Download</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">Platforms</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="https://discord.gg/NousResearch" class="text-slate-400 hover:text-cyan-400 transition-colors">Discord</a></li>
+                    <li><a href="https://agentskills.io" class="text-slate-400 hover:text-cyan-400 transition-colors">Skills Hub</a></li>
+                    <li><a href="https://hermes-agent.nousresearch.com/docs/" class="text-slate-400 hover:text-cyan-400 transition-colors">Docs Site</a></li>
                 </ul>
             </div>
         </div>
-    </section>
-    <section class="models" id="models">
-        <div class="container">
-            <h2 class="section-title">Use Any Model</h2>
-            <p class="section-subtitle">Switch providers with <code>hermes model</code> — no code changes, no lock-in.</p>
-            <div class="models-grid">
-                <div class="model-badge">Nous Portal</div>
-                <div class="model-badge">OpenRouter</div>
-                <div class="model-badge">OpenAI</div>
-                <div class="model-badge">Anthropic</div>
-                <div class="model-badge">Vertex</div>
-                <div class="model-badge">Your Own Endpoint</div>
-            </div>
+        <div class="border-t border-white/10 pt-8">
+            <p class="text-xs text-slate-500 text-center">
+                &copy; 2026 CN2. OPEN-VERSE — Autonomous AI Agent Platform. MIT Licensed.
+            </p>
         </div>
-    </section>
-    <footer class="footer" id="community">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="footer-logo">OPEN-VERSE ☤</div>
-                    <p>Built by <strong>CN2</strong>. MIT License.</p>
-                </div>
-                <div class="footer-links">
-                    <h4>Resources</h4>
-                    <ul>
-                        <li><a href="#docs">Documentation</a></li>
-                        <li><a href="#github">GitHub</a></li>
-                        <li><a href="#discord">Discord</a></li>
-                        <li><a href="#skills">Skills Hub</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>Platforms</h4>
-                    <ul>
-                        <li><a href="#telegram">Telegram</a></li>
-                        <li><a href="#discord">Discord</a></li>
-                        <li><a href="#slack">Slack</a></li>
-                        <li><a href="#whatsapp">WhatsApp</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 CN2. OPEN-VERSE — Autonomous AI Agent Platform.</p>
-            </div>
-        </div>
-    </footer>
-    <script src="script.js"></script>
+    </div>
+</footer>
+
+<script>
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
 </body>
 </html>
