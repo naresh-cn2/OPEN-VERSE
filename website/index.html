@@ -3,156 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OPEN-VERSE | Autonomous AI Agent Platform</title>
+    <title>OPEN-VERSE | Autonomous AI Agent for Every Device</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☤</text></svg>">
 </head>
-<body class="bg-slate-900 text-white overflow-x-hidden selection:bg-cyan-500/30">
-<!-- Background Effects -->
-<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-cyan-600/20 rounded-full blur-[120px] animate-pulse"></div>
-    <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-600/20 rounded-full blur-[120px] animate-pulse" style="animation-delay: 2s;"></div>
-    <div class="absolute top-[20%] right-[20%] w-[30%] h-[30%] bg-pink-600/15 rounded-full blur-[100px] animate-pulse" style="animation-delay: 4s;"></div>
-    <div class="absolute top-[50%] left-[50%] w-[20%] h-[20%] bg-emerald-500/10 rounded-full blur-[80px] animate-pulse" style="animation-delay: 6s;"></div>
-    <div class="absolute w-1 h-1 bg-cyan-400 rounded-full top-[30%] left-[20%] animate-float" style="animation-duration: 3s; animation-delay: 0s;"></div>
-    <div class="absolute w-1 h-1 bg-purple-400 rounded-full top-[60%] right-[30%] animate-float" style="animation-duration: 4s; animation-delay: 1s;"></div>
-    <div class="absolute w-1 h-1 bg-pink-400 rounded-full top-[80%] left-[60%] animate-float" style="animation-duration: 5s; animation-delay: 2s;"></div>
-    <div class="absolute w-1 h-1 bg-emerald-400 rounded-full top-[10%] right-[70%] animate-float" style="animation-duration: 3.5s; animation-delay: 3s;"></div>
-</div>
-
-<!-- Navigation -->
-<nav class="fixed top-0 left-0 w-full z-50 glass-effect border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="index.html" class="flex items-center gap-3 text-xl font-bold bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent group">
-            <div class="relative w-8 h-8 group-hover:rotate-12 transition-transform duration-300">
-                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" class="drop-shadow-[0_0_8px_rgba(6,182,212,0.6)]">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                </svg>
-            </div>
-            <span>OPEN-VERSE</span>
-        </a>
-        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-            <a href="index.html" class="hover:text-cyan-400 transition-colors">Home</a>
-            <a href="download.html" class="hover:text-cyan-400 transition-colors">Download</a>
-            <a href="features.html" class="hover:text-cyan-400 transition-colors">Features</a>
-            <a href="docs.html" class="hover:text-cyan-400 transition-colors">Documentation</a>
-            <a href="community.html" class="hover:text-cyan-400 transition-colors">Community</a>
-        </div>
-        <div class="flex items-center gap-4">
-            <a href="download.html" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-sm font-semibold shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] hover:-translate-y-1 transition-all duration-300">
-                Get OPEN-VERSE
-            </a>
-            <button class="md:hidden text-gray-300 hover:text-white" id="mobile-menu-btn">
-                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-        </div>
+<body class="bg-[#0a0a0a] text-white overflow-x-hidden selection:bg-cyan-500/30 font-sans">
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-cyan-600/20 blur-[140px] animate-pulse"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-purple-600/20 blur-[140px] animate-pulse" style="animation-delay: 2s;"></div>
+        <div class="absolute top-[20%] left-[40%] w-[30%] h-[30%] rounded-full bg-pink-600/10 blur-[100px]"></div>
+        <div class="absolute top-[50%] left-[50%] w-[20%] h-[20%] rounded-full bg-emerald-500/10 blur-[80px] animate-pulse" style="animation-delay: 4s;"></div>
     </div>
-</nav>
-<!-- Hero Section -->
-<section class="relative min-h-screen flex items-center justify-center pt-20 pb-12 px-4 overflow-hidden">
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-        <div class="space-y-8 animate-fade-in-up">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-medium tracking-wide uppercase">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                OPEN-VERSE v2.0 — Now Live
+
+    <nav class="fixed top-0 left-0 w-full z-50 glass-effect border-b border-white/10 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 text-xl font-bold bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent group">
+                <div class="relative w-8 h-8 group-hover:rotate-12 transition-transform duration-300">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" class="drop-shadow-[0_0_8px_rgba(6,182,212,0.6)]">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span>OPEN-VERSE</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300 uppercase tracking-wider">
+                <a href="index.html" class="hover:text-cyan-400 transition-colors">Home</a>
+                <a href="download.html" class="hover:text-cyan-400 transition-colors">Download</a>
+                <a href="features.html" class="hover:text-cyan-400 transition-colors">Features</a>
+                <a href="docs.html" class="hover:text-cyan-400 transition-colors">Documentation</a>
+                <a href="community.html" class="hover:text-cyan-400 transition-colors">Community</a>
             </div>
-            <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-6">
-                Build <span class="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">Autonomous AI Agents</span><br>
-                That <span class="text-white">Learn, Evolve & Execute</span>
-            </h1>
-            <p class="text-lg lg:text-xl text-gray-300 leading-relaxed max-w-lg">
-                OPEN-VERSE is an open-source autonomous agent platform powered by a closed learning loop. Deploy agents across Linux, macOS, Windows, and servers with persistent memory, multi-provider models, and self-improving capabilities.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4">
-                <a href="download.html" class="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold rounded-xl text-lg shadow-[0_0_30px_rgba(6,182,212,0.5)] hover:shadow-[0_0_40px_rgba(6,182,212,0.7)] hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-                    <span class="relative z-10">Download OPEN-VERSE</span>
-                    <div class="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+            <div class="flex items-center gap-4">
+                <a href="download.html" class="px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] hover:-translate-y-1 transition-all duration-300">
+                    Get OPEN-VERSE
                 </a>
-                <a href="features.html" class="px-8 py-4 bg-slate-800/50 border border-white/10 text-white font-semibold rounded-xl text-lg hover:bg-slate-800/80 hover:border-white/20 transition-all duration-300">
-                    Explore Features
-                </a>
-            </div>
-            <div class="grid grid-cols-3 gap-6 pt-8">
-                <div class="bg-slate-800/40 p-4 rounded-xl border border-white/5">
-                    <div class="text-cyan-400 text-2xl font-bold mb-1">7+</div>
-                    <div class="text-xs text-gray-400 uppercase tracking-wider">Terminal backends</div>
-                </div>
-                <div class="bg-slate-800/40 p-4 rounded-xl border border-white/5">
-                    <div class="text-purple-400 text-2xl font-bold mb-1">40+</div>
-                    <div class="text-xs text-gray-400 uppercase tracking-wider">Tools & integrations</div>
-                </div>
-                <div class="bg-slate-800/40 p-4 rounded-xl border border-white/5">
-                    <div class="text-pink-400 text-2xl font-bold mb-1">MIT</div>
-                    <div class="text-xs text-gray-400 uppercase tracking-wider">Open source</div>
-                </div>
             </div>
         </div>
-        <div class="relative perspective-1000 hover:rotate-y-[-5deg] transition-transform duration-500 ease-out">
-            <div class="relative w-full max-w-md mx-auto">
-                <div class="absolute inset-0 bg-gradient-to-b from-slate-900 to-slate-800 rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
-                    <div class="h-10 bg-slate-800 border-b border-white/10 flex items-center px-4 gap-2">
-                        <div class="flex gap-1.5">
-                            <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/60"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/60"></div>
-                        </div>
-                        <span class="text-xs text-gray-400 font-mono ml-2">hermes://open-verse</span>
+    </nav>
+    <section class="relative min-h-screen flex items-center justify-center pt-20 pb-12 px-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 animate-fade-in-up">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-medium tracking-wide uppercase backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    OPEN-VERSE v2.0 — Now Live
+                </div>
+                <h1 class="text-6xl lg:text-8xl font-extrabold tracking-tight leading-tight mb-6">
+                    Build <span class="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">Autonomous AI Agents</span><br>
+                    That <span class="text-white">Learn, Evolve & Execute</span>
+                </h1>
+                <p class="text-lg lg:text-xl text-gray-300 leading-relaxed max-w-lg">
+                    OPEN-VERSE is a personal, autonomous AI universe with unified orchestration, persistent memory, and full device access across desktop, mobile, web, and cloud. One CN2 brain across all your devices.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="download.html" class="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold rounded-2xl text-lg shadow-[0_0_30px_rgba(6,182,212,0.5)] hover:shadow-[0_0_40px_rgba(6,182,212,0.7)] hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                        <span class="relative z-10">Download OPEN-VERSE</span>
+                        <div class="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+                    </a>
+                    <a href="features.html" class="px-8 py-4 bg-slate-800/50 border border-white/10 text-white font-bold rounded-2xl text-lg hover:bg-slate-800/80 hover:border-white/20 transition-all duration-300">
+                        Explore Features
+                    </a>
+                </div>
+                <div class="grid grid-cols-3 gap-6 pt-8">
+                    <div class="bg-slate-800/40 p-6 rounded-2xl border border-white/5 hover:border-cyan-500/30 transition-all">
+                        <div class="text-cyan-400 text-3xl font-bold mb-2">7+</div>
+                        <div class="text-xs text-gray-400 uppercase tracking-wider">Terminal backends</div>
                     </div>
-                    <div class="p-6 font-mono text-sm leading-relaxed">
-                        <div class="text-green-400 mb-2">➜  hermes-agent git:(main) ✗</div>
-                        <div class="text-gray-300 mb-1">hermes start --agent cn2 --provider nous-portal</div>
-                        <div class="mb-4"><span class="text-gray-500">$</span> <span class="text-white">Agent CN2 initialized</span></div>
-                        <div class="text-cyan-300 mb-2">● Loading knowledge vault...</div>
-                        <div class="text-purple-300 mb-2">● Connecting to messaging gateway...</div>
-                        <div class="text-pink-300 mb-4">● Agent active and learning</div>
-                        <div class="mt-6 pt-4 border-t border-white/10">
-                            <div class="flex items-center gap-2 text-xs text-gray-400">
-                                <span class="w-1 h-1 rounded-full bg-cyan-400 animate-pulse"></span>
-                                Online
+                    <div class="bg-slate-800/40 p-6 rounded-2xl border border-white/5 hover:border-purple-500/30 transition-all">
+                        <div class="text-purple-400 text-3xl font-bold mb-2">40+</div>
+                        <div class="text-xs text-gray-400 uppercase tracking-wider">Tools & integrations</div>
+                    </div>
+                    <div class="bg-slate-800/40 p-6 rounded-2xl border border-white/5 hover:border-pink-500/30 transition-all">
+                        <div class="text-pink-400 text-3xl font-bold mb-2">MIT</div>
+                        <div class="text-xs text-gray-400 uppercase tracking-wider">Open source</div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative perspective-1000 hover:rotate-y-[-5deg] hover:rotate-x-[1deg] transition-transform duration-500 ease-out">
+                <div class="relative w-full max-w-md mx-auto">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900 to-slate-800 rounded-[1.5rem] border border-white/10 shadow-2xl overflow-hidden">
+                        <div class="h-12 bg-slate-800 border-b border-white/10 flex items-center px-6 gap-3">
+                            <div class="flex gap-1.5">
+                                <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/60"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/60"></div>
+                            </div>
+                            <span class="text-xs text-gray-400 font-mono ml-2">hermes://open-verse</span>
+                        </div>
+                        <div class="p-6 font-mono text-sm leading-relaxed">
+                            <div class="text-green-400 mb-2">➜  open-verse-agent git:(main) ✗</div>
+                            <div class="text-gray-300 mb-1">hermes start --agent cn2 --provider nous-portal</div>
+                            <div class="mb-4"><span class="text-gray-500">$</span> <span class="text-white">Agent CN2 initialized</span></div>
+                            <div class="text-cyan-300 mb-2">● Loading knowledge vault...</div>
+                            <div class="text-purple-300 mb-2">● Connecting to messaging gateway...</div>
+                            <div class="text-pink-300 mb-4">● Agent active and learning</div>
+                            <div class="mt-6 pt-4 border-t border-white/10">
+                                <div class="flex items-center gap-2 text-xs text-gray-400">
+                                    <span class="w-1 h-1 rounded-full bg-cyan-400 animate-pulse"></span>
+                                    Online
+                                </div>
                             </div>
                         </div>
                     </div>
+                    <div class="absolute -bottom-4 -left-4 w-full h-20 bg-black/40 blur-xl rounded-full opacity-50"></div>
                 </div>
-                <div class="absolute -bottom-4 -left-4 w-full h-20 bg-black/40 blur-xl rounded-full opacity-50"></div>
             </div>
         </div>
-    </div>
-</section>
-<!-- CTA Bar -->
-<section class="bg-gradient-to-b from-slate-800/50 to-slate-900 border-t border-white/5 py-16 px-4">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 px-6 py-8 rounded-2xl border border-white/10 bg-slate-900/40">
-        <div class="text-center md:text-left">
-            <h3 class="text-2xl font-bold text-white mb-2">Ready to deploy your first agent?</h3>
-            <p class="text-gray-400 text-sm">Join thousands of developers building autonomous agents with OPEN-VERSE</p>
+    </section>
+    <section class="bg-gradient-to-b from-slate-800/50 to-slate-900 border-t border-white/5 py-16 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 px-6 py-8 rounded-[1.5rem] border border-white/10 bg-slate-900/40">
+            <div class="text-center md:text-left">
+                <h3 class="text-2xl font-bold text-white mb-2">Ready to deploy your first agent?</h3>
+                <p class="text-gray-400 text-sm">Join thousands of developers building autonomous agents with OPEN-VERSE</p>
+            </div>
+            <a href="download.html" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold rounded-xl shadow-[0_0_25px_rgba(6,182,212,0.4)] hover:shadow-[0_0_35px_rgba(6,182,212,0.6)] hover:-translate-y-1 transition-all duration-300">
+                Download Now
+            </a>
         </div>
-        <a href="download.html" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold rounded-xl shadow-[0_0_25px_rgba(6,182,212,0.4)] hover:shadow-[0_0_35px_rgba(6,182,212,0.6)] hover:-translate-y-1 transition-all duration-300">
-            Download Now
-        </a>
-    </div>
-</section>
-
-<!-- Footer -->
-<footer class="border-t border-white/5 bg-slate-950 py-12 px-4">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 px-6">
-        <div class="flex items-center gap-2 text-cyan-400 font-bold text-lg">
-            <span>OPEN-VERSE</span>
+    </section>
+    <footer class="border-t border-white/5 bg-slate-950 py-12 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 px-6">
+            <div class="flex items-center gap-2 text-cyan-400 font-bold text-lg">
+                <span>OPEN-VERSE</span>
+            </div>
+            <p class="text-gray-500 text-sm">
+                © 2026 OPEN-VERSE. Licensed under MIT. Built with ❤️ for the autonomous agent community.
+            </p>
+            <div class="flex gap-4 text-gray-400">
+                <a href="#" class="hover:text-white transition-colors">GitHub</a>
+                <a href="#" class="hover:text-white transition-colors">Discord</a>
+                <a href="#" class="hover:text-white transition-colors">Twitter</a>
+            </div>
         </div>
-        <p class="text-gray-500 text-sm">
-            © 2026 OPEN-VERSE. Licensed under MIT. Built with ❤️ for the autonomous agent community.
-        </p>
-        <div class="flex gap-4 text-gray-400">
-            <a href="#" class="hover:text-white transition-colors">GitHub</a>
-            <a href="#" class="hover:text-white transition-colors">Discord</a>
-            <a href="#" class="hover:text-white transition-colors">Twitter</a>
-        </div>
-    </div>
-</footer>
-
+    </footer>
 </body>
 </html>
