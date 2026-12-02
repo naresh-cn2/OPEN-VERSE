@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="OPEN-VERSE (CN2 Agent)" width="100%">
+  <img src="assets/banner.svg" alt="OPEN-VERSE by CN2" width="100%">
 </p>
 
 # OPEN-VERSE ☤
