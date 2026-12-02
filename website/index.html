@@ -62,8 +62,26 @@
             <a href="#features" class="btn-secondary">Explore Features</a>
           </div>
         </div>
-        <div class="hero-image-card card-3d">
-          <img src="assets/hero-cn2.jpg" alt="CN2 AI Assistant" />
+        <div class="hero-image-card card-3d hero-infinity-box">
+          <div class="infinity-orbit"></div>
+          <svg class="infinity-hero-svg" viewBox="0 0 220 120" fill="none">
+            <defs>
+              <linearGradient id="heroInfGrad" x1="0" y1="0" x2="220" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="50%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+              <filter id="infGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path d="M62 28C41.013 28 24 42.327 24 60C24 77.673 41.013 92 62 92C85.5 92 104 60 110 60C116 60 134.5 28 158 28C178.987 28 196 42.327 196 60C196 77.673 178.987 92 158 92C134.5 92 116 60 110 60C104 60 85.5 28 62 28Z" stroke="url(#heroInfGrad)" stroke-width="12" stroke-linecap="round" filter="url(#infGlow)" />
+          </svg>
+          <div class="infinity-label">OPEN-VERSE • CN2</div>
         </div>
       </div>
 
