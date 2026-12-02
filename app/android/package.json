@@ -1,0 +1,15 @@
+{
+  "name": "open-verse-android",
+  "version": "3.0.0",
+  "description": "OPEN-VERSE Android App (CN2) with in-app auto-updater",
+  "scripts": {
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}
