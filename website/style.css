@@ -102,37 +102,46 @@ html, body {
 .hero-sub { font-size: 1.08rem; color: #cbd5e1; line-height: 1.6; margin-bottom: 24px; }
 .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
-.hero-image-card {
-  border-radius: 24px; overflow: hidden; padding: 0 !important;
-  border: 1px solid rgba(34, 211, 238, 0.3);
-  box-shadow: 0 0 50px rgba(34, 211, 238, 0.18);
-  aspect-ratio: 4 / 3;
-}
-.hero-infinity-box {
+.hero-infinity-open {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  position: relative;
-  background: radial-gradient(circle at center, rgba(34, 211, 238, 0.14), rgba(15, 23, 52, 0.85) 70%);
+  padding: 24px 0; position: relative;
 }
 .infinity-hero-svg {
-  width: 72%; max-width: 280px; z-index: 2;
-  animation: float3d 5s ease-in-out infinite;
+  width: 72%; max-width: 260px;
+  animation: float3d 4.5s ease-in-out infinite;
 }
-.infinity-orbit {
-  position: absolute; width: 240px; height: 240px; border-radius: 50%;
-  border: 1px dashed rgba(34, 211, 238, 0.25);
-  animation: spinOrbit 18s linear infinite;
+.inf-pulse {
+  stroke-dasharray: 80 420;
+  stroke-dashoffset: 500;
+  opacity: 0.75;
+  animation: infFlow 3.2s linear infinite;
 }
-.infinity-label {
-  margin-top: 14px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em;
-  color: var(--cyan); z-index: 2;
+@keyframes infFlow {
+  to { stroke-dashoffset: 0; }
 }
 @keyframes float3d {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(-8px) scale(1.03); }
+  0%, 100% { transform: translateY(0px) rotateX(0deg) scale(1); }
+  50% { transform: translateY(-10px) rotateX(8deg) scale(1.04); }
 }
-@keyframes spinOrbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+.openverse-wordmark {
+  margin-top: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; letter-spacing: 0.14em;
+  color: #e2e8f0;
+  text-shadow: 0 0 26px rgba(168, 85, 247, 0.55), 0 0 50px rgba(34, 211, 238, 0.35);
+  cursor: default; user-select: none;
+}
+.openverse-wordmark span {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s, text-shadow 0.22s;
+}
+.openverse-wordmark span.dash {
+  color: #a855f7;
+}
+.openverse-wordmark span:hover {
+  transform: translateY(-10px) scale(1.18) rotate(-4deg);
+  color: #22d3ee;
+  text-shadow: 0 0 28px rgba(34, 211, 238, 0.95);
 }
 
 .section-header { margin-bottom: 24px; }
