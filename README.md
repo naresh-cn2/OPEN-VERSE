@@ -21,14 +21,17 @@ OPEN-VERSE is a personal, autonomous AI universe powered by **CN2**, built by **
 
 ## Key Capabilities
 
-- **Closed Learning Loop & Self-Improving Skills:** Autonomous skill creation after complex tasks, self-improvement during use, periodic memory nudges, FTS5 session search with LLM summarization, and `agentskills.io` open-standard compatibility.
-- **Unified Task Orchestration:** One CN2 brain across Windows, macOS, Linux, Android, and Web.
-- **3-Way Smart Model Switching:** Supports Account Login (via `CLIProxyAPI`), API Keys, and Local Models (`Ollama`) with automatic task-based routing and quota failover.
-- **Full Device & Browser Control:** Open apps, automate browsers, inspect GitHub repos, and control devices with a 3-Tier Action Policy Engine (Auto-Execute, Voice/Tap Confirmation, Hard Block / PIN).
-- **Live Voice ("Hey CN2"):** Hands-free wake word on desktop (`openWakeWord`) and battery-safe Android Foreground Service.
-- **Cross-Device Memory & Cloud Relay:** Persistent long-term memory and user modeling synced seamlessly across all logged-in devices.
-- **Scheduled Automations & Subagents:** Built-in cron scheduler with delivery to any platform, isolated subagent delegation, and zero-context-cost RPC Python pipelines.
-- **Runs Anywhere:** Seven terminal backends (local, Docker, SSH, Singularity, Modal, Daytona, Vercel Sandbox) plus trajectory generation for research.
+| Feature | Description |
+|---|---|
+| **Closed Learning Loop & Self-Improving Skills** | Creates skills from experience, improves them during use, nudges itself to persist knowledge, and is compatible with the `agentskills.io` open standard. |
+| **Long-Term Persistent Memory** | Agent-curated memory, FTS5 session search with LLM summarization for cross-session recall, and cross-device synchronization. |
+| **Unified Task Orchestration** | One **CN2** brain across Windows, macOS, Linux, Android, and Web. |
+| **Lives Where You Do** | Desktop app, TUI/CLI, Telegram, Discord, Slack, WhatsApp, and Signal — all from a single gateway process with voice memo transcription. |
+| **3-Way Smart Model Switching** | Supports Account Login (via `CLIProxyAPI`), API Keys, and Local Models (`Ollama`) with automatic task-based routing and quota failover. |
+| **Full Device & Browser Control** | Open apps, automate browsers, inspect GitHub repos, and control devices with a 3-Tier Action Policy Engine (Auto-Execute, Voice/Tap Confirmation, Hard Block / PIN). |
+| **Live Voice ("Hey CN2")** | Hands-free wake word on desktop (`openWakeWord`) and battery-safe Android Foreground Service. |
+| **Scheduled Automations & Subagents** | Built-in cron scheduler with delivery to any platform, plus isolated subagents and RPC Python workflows. |
+| **Runs Anywhere** | Seven terminal backends — local, Docker, SSH, Singularity, Modal, Daytona, and Vercel Sandbox. |
 
 ---
 
