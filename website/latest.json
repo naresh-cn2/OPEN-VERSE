@@ -1,0 +1,24 @@
+{
+  "version": "3.0.0",
+  "tag": "v3.0.0",
+  "pub_date": "2026-12-02T07:00:00.000Z",
+  "notes": "OPEN-VERSE v3.0.0 - Powered by CN2. Unified release with auto-update feed.",
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v3.0.0/OPEN-VERSE_3.0.0_x64-setup.exe",
+      "size": 514198322
+    },
+    "darwin-aarch64": {
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v3.0.0/OPEN-VERSE_3.0.0_aarch64.dmg",
+      "size": 160058601
+    },
+    "linux-x86_64": {
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v3.0.0/OPEN-VERSE_3.0.0_amd64.deb",
+      "size": 152796692
+    },
+    "android": {
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v3.0.0/open-verse-mobile.apk",
+      "size": 6313815
+    }
+  }
+}
