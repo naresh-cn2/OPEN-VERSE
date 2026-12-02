@@ -1,191 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Download OPEN-VERSE | Install for Your Platform</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download | OPEN-VERSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body class="bg-[#0a0a0a] text-white overflow-x-hidden selection:bg-cyan-500/30 font-sans">
-    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-cyan-600/20 blur-[140px] animate-pulse"></div>
-        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-purple-600/20 blur-[140px] animate-pulse" style="animation-delay: 2s;"></div>
-        <div class="absolute top-[20%] left-[40%] w-[30%] h-[30%] rounded-full bg-pink-600/10 blur-[100px]"></div>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="nebula-glow"></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link">
+        <svg width="34" height="22" viewBox="0 0 64 36" fill="none">
+          <defs>
+            <linearGradient id="infGrad" x1="0" y1="0" x2="64" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="50%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <path d="M18 8C11.373 8 6 12.477 6 18C6 23.523 11.373 28 18 28C25.5 28 30.5 18 32 18C33.5 18 38.5 8 46 8C52.627 8 58 12.477 58 18C58 23.523 52.627 28 46 28C38.5 28 33.5 18 32 18C30.5 18 25.5 8 18 8Z" stroke="url(#infGrad)" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="brand-title">OPEN-VERSE</span>
+          <span class="brand-sub">by CN2</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="download.html" class="active">Download</a>
+        <a href="releases.html">Releases</a>
+        <a href="docs.html">Docs</a>
+        <a href="community.html">Community</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="download.html" class="btn-primary nav-cta">Download v3.0.0</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      </div>
     </div>
+  </header>
 
-    <nav class="fixed top-0 left-0 w-full z-50 glass-effect border-b border-white/10 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-3 text-xl font-bold bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent group">
-                <div class="relative w-8 h-8 group-hover:rotate-12 transition-transform duration-300">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" class="drop-shadow-[0_0_8px_rgba(6,182,212,0.6)]">
-                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                    </svg>
-                </div>
-                <span>OPEN-VERSE</span>
-            </a>
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300 uppercase tracking-wider">
-                <a href="index.html" class="hover:text-cyan-400 transition-colors">Home</a>
-                <a href="download.html" class="hover:text-cyan-400 transition-colors">Download</a>
-                <a href="features.html" class="hover:text-cyan-400 transition-colors">Features</a>
-                <a href="docs.html" class="hover:text-cyan-400 transition-colors">Documentation</a>
-                <a href="community.html" class="hover:text-cyan-400 transition-colors">Community</a>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="download.html" class="px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] hover:-translate-y-1 transition-all duration-300">
-                    Get OPEN-VERSE
-                </a>
-            </div>
-        </div>
-    </nav>
-    <section class="relative py-24 px-6 overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-b from-slate-900/80 to-slate-950"></div>
-        <div class="max-w-7xl mx-auto relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-medium tracking-wide uppercase mb-8">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                Official Native Builds
-            </div>
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight mb-6">
-                Download <span class="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">OPEN-VERSE</span>
-            </h1>
-            <p class="text-lg text-gray-300 max-w-2xl mx-auto">
-                Auto-updating native installers for Windows, macOS, Linux, and Android.<br>
-                Powered by GitHub Releases & auto-update pipeline.
-            </p>
-        </div>
+  <main class="site-main">
+    
+    <section class="section">
+      <div class="section-header">
+        <h2>Download OPEN-VERSE</h2>
+        <p>Direct, verified v3.0.0 installers for every platform</p>
+      </div>
+      <div class="grid-4">
+        <div class="card-3d dl-card"><div class="icon-xl">🪟</div><h3>Windows</h3><p class="muted" style="margin:6px 0 16px;">v3.0.0 • x64 Setup (.exe)</p><a class="btn-primary full-w" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_x64-setup.exe" download>Download (.exe)</a></div>
+        <div class="card-3d dl-card"><div class="icon-xl">🍎</div><h3>macOS</h3><p class="muted" style="margin:6px 0 16px;">v3.0.0 • Apple Silicon (.dmg)</p><a class="btn-primary full-w" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_aarch64.dmg" download>Download (.dmg)</a></div>
+        <div class="card-3d dl-card"><div class="icon-xl">🐧</div><h3>Linux</h3><p class="muted" style="margin:6px 0 16px;">v3.0.0 • Debian/Ubuntu (.deb)</p><a class="btn-primary full-w" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_amd64.deb" download>Download (.deb)</a></div>
+        <div class="card-3d dl-card"><div class="icon-xl">🤖</div><h3>Android</h3><p class="muted" style="margin:6px 0 16px;">v3.0.0 • Mobile APK (.apk)</p><a class="btn-primary full-w" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/open-verse-mobile.apk" download>Download (.apk)</a></div>
+      </div>
     </section>
+    
+  </main>
 
-    <section class="relative py-24 px-6 bg-slate-900/30">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Windows -->
-                <div class="group relative rounded-[1.5rem] bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-blue-500/50 hover:shadow-[0_0_50px_rgba(59,130,246,0.2)] transition-all duration-500 cursor-pointer">
-                    <div class="absolute top-6 right-6 w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center group-hover:scale-110 transition-transform backdrop-blur-sm">
-                        <span class="text-2xl">🪟</span>
-                    </div>
-                    <div class="relative z-10">
-                        <h3 class="text-xl font-bold text-white mb-3">Windows</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Native NSIS installer. Auto-updates on every GitHub push. Works on Windows 10 and 11.
-                        </p>
-                        <div class="bg-black/40 rounded-xl p-4 font-mono text-xs text-blue-300 border border-white/5 mb-6 overflow-x-auto">
-OPEN-VERSE_3.0.0_x64-setup.exe
-                        </div>
-                        <a href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_x64-setup.exe" download="OPEN-VERSE_3.0.0_x64-setup.exe" class="w-full py-4 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold rounded-xl text-sm hover:shadow-[0_0_25px_rgba(59,130,246,0.5)] hover:-translate-y-1 transition-all duration-300 block">
-                            Download Windows Installer →
-                        </a>
-                        <p class="text-xs text-slate-500 mt-3">• Auto-update enabled • Direct download</p>
-                    </div>
-                </div>
-                <!-- macOS -->
-                <div class="group relative rounded-[1.5rem] bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-purple-500/50 hover:shadow-[0_0_50px_rgba(168,85,247,0.2)] transition-all duration-500 cursor-pointer">
-                    <div class="absolute top-6 right-6 w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center group-hover:scale-110 transition-transform backdrop-blur-sm">
-                        <span class="text-2xl">🍎</span>
-                    </div>
-                    <div class="relative z-10">
-                        <h3 class="text-xl font-bold text-white mb-3">macOS</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Intel and Apple Silicon (M1, M2, M3). Native DMG installer with auto-update.
-                        </p>
-                        <div class="bg-black/40 rounded-xl p-4 font-mono text-xs text-purple-300 border border-white/5 mb-6 overflow-x-auto">
-OPEN-VERSE_3.0.0_aarch64.dmg
-                        </div>
-                        <a href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_aarch64.dmg" download="OPEN-VERSE_3.0.0_aarch64.dmg" class="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-600 text-white font-bold rounded-xl text-sm hover:shadow-[0_0_25px_rgba(168,85,247,0.5)] hover:-translate-y-1 transition-all duration-300 block">
-                            Download macOS Installer →
-                        </a>
-                        <p class="text-xs text-slate-500 mt-3">• Auto-update enabled • Direct download</p>
-                    </div>
-                </div>
-                <!-- Linux -->
-                <div class="group relative rounded-[1.5rem] bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-cyan-500/50 hover:shadow-[0_0_50px_rgba(6,182,212,0.2)] transition-all duration-500 cursor-pointer">
-                    <div class="absolute top-6 right-6 w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center group-hover:scale-110 transition-transform backdrop-blur-sm">
-                        <span class="text-2xl">🐧</span>
-                    </div>
-                    <div class="relative z-10">
-                        <h3 class="text-xl font-bold text-white mb-3">Linux</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Ubuntu, Debian, Fedora, Arch. Native AppImage with auto-update.
-                        </p>
-                        <div class="bg-black/40 rounded-xl p-4 font-mono text-xs text-cyan-300 border border-white/5 mb-6 overflow-x-auto">
-OPEN-VERSE_3.0.0_amd64.deb
-                        </div>
-                        <a href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_amd64.deb" download="OPEN-VERSE_3.0.0_amd64.deb" class="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-xl text-sm hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] hover:-translate-y-1 transition-all duration-300 block">
-                            Download Linux Installer →
-                        </a>
-                        <p class="text-xs text-slate-500 mt-3">• Auto-update enabled • Direct download</p>
-                    </div>
-                </div>
-                <!-- Android -->
-                <div class="group relative rounded-[1.5rem] bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-emerald-500/50 hover:shadow-[0_0_50px_rgba(16,185,129,0.2)] transition-all duration-500 cursor-pointer">
-                    <div class="absolute top-6 right-6 w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center group-hover:scale-110 transition-transform backdrop-blur-sm">
-                        <span class="text-2xl">🤖</span>
-                    </div>
-                    <div class="relative z-10">
-                        <h3 class="text-xl font-bold text-white mb-3">Android</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Native APK installer. Install on any Android device with auto-update.
-                        </p>
-                        <div class="bg-black/40 rounded-xl p-4 font-mono text-xs text-emerald-300 border border-white/5 mb-6 overflow-x-auto">
-open-verse-mobile.apk
-                        </div>
-                        <a href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/open-verse-mobile.apk" download="open-verse-mobile.apk" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold rounded-xl text-sm hover:shadow-[0_0_25px_rgba(16,185,129,0.5)] hover:-translate-y-1 transition-all duration-300 block">
-                            Download Android APK →
-                        </a>
-                        <p class="text-xs text-slate-500 mt-3">• Auto-update enabled • Direct download</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Auto-Update Info Section -->
-    <section class="relative py-24 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="rounded-[1.5rem] bg-gradient-to-br from-cyan-900/20 to-purple-900/20 border border-cyan-500/20 p-10">
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center">
-                        <span class="text-cyan-400">🔄</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white">Auto-Update Enabled</h3>
-                </div>
-                <p class="text-slate-300 text-sm mb-6">
-                    Once installed, OPEN-VERSE automatically checks for updates on every launch.<br>
-                    When you push changes to GitHub, all devices receive the update automatically.
-                </p>
-                <div class="grid md:grid-cols-3 gap-6 text-sm">
-                    <div class="bg-slate-800/50 p-4 rounded-xl border border-white/10">
-                        <div class="text-cyan-400 font-bold text-xs uppercase mb-1">GitHub Push</div>
-                        <div class="text-slate-400">CI/CD builds all binaries</div>
-                    </div>
-                    <div class="bg-slate-800/50 p-4 rounded-xl border border-white/10">
-                        <div class="text-purple-400 font-bold text-xs uppercase mb-1">Release Created</div>
-                        <div class="text-slate-400">Assets published to GitHub Releases</div>
-                    </div>
-                    <div class="bg-slate-800/50 p-4 rounded-xl border border-white/10">
-                        <div class="text-pink-400 font-bold text-xs uppercase mb-1">Auto-Update</div>
-                        <div class="text-slate-400">All devices download & install</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <footer class="site-footer">
+    <div><strong>OPEN-VERSE</strong> • Powered by CN2 • Built by CN2</div>
+    <div class="muted">MIT License • © 2026 OPEN-VERSE</div>
+  </footer>
 
-    <footer class="border-t border-white/5 bg-slate-950 py-12 px-4">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 px-6">
-            <div class="flex items-center gap-2 text-cyan-400 font-bold text-lg">
-                <span>OPEN-VERSE</span>
-            </div>
-            <p class="text-gray-500 text-sm">
-                © 2026 OPEN-VERSE. Licensed under MIT. Auto-update enabled via GitHub Releases.
-            </p>
-            <div class="flex gap-4 text-gray-400">
-                <a href="#" class="hover:text-white transition-colors">GitHub</a>
-                <a href="#" class="hover:text-white transition-colors">Discord</a>
-                <a href="#" class="hover:text-white transition-colors">Twitter</a>
-            </div>
-        </div>
-    </footer>
+  <script src="script.js"></script>
 </body>
-</html>
+</html>

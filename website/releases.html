@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Releases | OPEN-VERSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="nebula-glow"></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link">
+        <svg width="34" height="22" viewBox="0 0 64 36" fill="none">
+          <defs>
+            <linearGradient id="infGrad" x1="0" y1="0" x2="64" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="50%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <path d="M18 8C11.373 8 6 12.477 6 18C6 23.523 11.373 28 18 28C25.5 28 30.5 18 32 18C33.5 18 38.5 8 46 8C52.627 8 58 12.477 58 18C58 23.523 52.627 28 46 28C38.5 28 33.5 18 32 18C30.5 18 25.5 8 18 8Z" stroke="url(#infGrad)" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="brand-title">OPEN-VERSE</span>
+          <span class="brand-sub">by CN2</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="download.html">Download</a>
+        <a href="releases.html" class="active">Releases</a>
+        <a href="docs.html">Docs</a>
+        <a href="community.html">Community</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="download.html" class="btn-primary nav-cta">Download v3.0.0</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    
+    <section class="section">
+      <div class="section-header">
+        <h2>Latest Releases</h2>
+        <p>Verified release history from GitHub</p>
+      </div>
+      <div class="card-3d">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+          <h3>OPEN-VERSE v3.0.0 <span class="pill-badge" style="margin-left:8px;">Latest</span></h3>
+          <a href="https://github.com/naresh-cn2/OPEN-VERSE/releases/tag/v3.0.0" target="_blank" class="btn-secondary">View on GitHub →</a>
+        </div>
+        <ul class="release-list">
+          <li>Full CN2 rebrand across desktop, CLI, and mobile.</li>
+          <li>Verified native binaries for Windows (`.exe`), macOS (`.dmg`), Linux (`.deb`), and Android (`.apk`).</li>
+          <li>Unified 14-phase architecture &amp; 3-way smart model routing roadmap.</li>
+        </ul>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>OPEN-VERSE</strong> • Powered by CN2 • Built by CN2</div>
+    <div class="muted">MIT License • © 2026 OPEN-VERSE</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

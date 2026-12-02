@@ -1,173 +1,77 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Features | OPEN-VERSE Autonomous Agent</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features | OPEN-VERSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body class="bg-[#0a0a0a] text-white overflow-x-hidden selection:bg-cyan-500/30 font-sans">
-    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-cyan-600/20 blur-[140px] animate-pulse"></div>
-        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-purple-600/20 blur-[140px] animate-pulse" style="animation-delay: 2s;"></div>
-        <div class="absolute top-[20%] left-[40%] w-[30%] h-[30%] rounded-full bg-pink-600/10 blur-[100px]"></div>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="nebula-glow"></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link">
+        <svg width="34" height="22" viewBox="0 0 64 36" fill="none">
+          <defs>
+            <linearGradient id="infGrad" x1="0" y1="0" x2="64" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="50%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <path d="M18 8C11.373 8 6 12.477 6 18C6 23.523 11.373 28 18 28C25.5 28 30.5 18 32 18C33.5 18 38.5 8 46 8C52.627 8 58 12.477 58 18C58 23.523 52.627 28 46 28C38.5 28 33.5 18 32 18C30.5 18 25.5 8 18 8Z" stroke="url(#infGrad)" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="brand-title">OPEN-VERSE</span>
+          <span class="brand-sub">by CN2</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="features.html" class="active">Features</a>
+        <a href="download.html">Download</a>
+        <a href="releases.html">Releases</a>
+        <a href="docs.html">Docs</a>
+        <a href="community.html">Community</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="download.html" class="btn-primary nav-cta">Download v3.0.0</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      </div>
     </div>
+  </header>
 
-    <nav class="fixed top-0 left-0 w-full z-50 glass-effect border-b border-white/10 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-3 text-xl font-bold bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent group">
-                <div class="relative w-8 h-8 group-hover:rotate-12 transition-transform duration-300">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" class="drop-shadow-[0_0_8px_rgba(6,182,212,0.6)]">
-                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                    </svg>
-                </div>
-                <span>OPEN-VERSE</span>
-            </a>
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300 uppercase tracking-wider">
-                <a href="index.html" class="hover:text-cyan-400 transition-colors">Home</a>
-                <a href="download.html" class="hover:text-cyan-400 transition-colors">Download</a>
-                <a href="features.html" class="hover:text-cyan-400 transition-colors">Features</a>
-                <a href="docs.html" class="hover:text-cyan-400 transition-colors">Documentation</a>
-                <a href="community.html" class="hover:text-cyan-400 transition-colors">Community</a>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="download.html" class="px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] hover:-translate-y-1 transition-all duration-300">
-                    Get OPEN-VERSE
-                </a>
-            </div>
-        </div>
-    </nav>
-    <section class="relative py-24 px-6 overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-b from-slate-900/80 to-slate-950"></div>
-        <div class="max-w-7xl mx-auto relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-medium tracking-wide uppercase mb-8">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                Why OPEN-VERSE?
-            </div>
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight mb-6">
-                The Autonomous Agent<br>
-                That <span class="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">Learns From You</span>
-            </h1>
-            <p class="text-lg text-gray-300 max-w-2xl mx-auto">
-                Powered by CN2 — an autonomous agent with a closed learning loop. It creates skills from experience, improves them during use, and builds a deepening model of who you are across sessions.
-            </p>
-        </div>
+  <main class="site-main">
+    
+    <section class="section">
+      <div class="section-header">
+        <h2>Powerful Features</h2>
+        <p>Everything CN2 brings to your desktop and mobile devices</p>
+      </div>
+      <div class="grid-3">
+        <div class="card-3d"><div class="icon-lg">🎙️</div><h3>Voice Assistant ("Hey CN2")</h3><p class="muted">Hands-free wake word, streaming voice responses, and instant interruption.</p></div>
+        <div class="card-3d"><div class="icon-lg">🖥️</div><h3>Full Device Control</h3><p class="muted">Open apps, control your browser, make calls, and automate tasks with 3-tier safety.</p></div>
+        <div class="card-3d"><div class="icon-lg">🔀</div><h3>3-Way Smart Model Switch</h3><p class="muted">Account Login (ChatGPT, Gemini, Claude), API Keys, or Local Ollama with auto-failover.</p></div>
+        <div class="card-3d"><div class="icon-lg">🐙</div><h3>GitHub Integration</h3><p class="muted">Inspect repos, write code, run tests, commit, and deploy autonomously.</p></div>
+        <div class="card-3d"><div class="icon-lg">⚙️</div><h3>Automation Engine</h3><p class="muted">Scheduled and event-triggered background tasks that work while you rest.</p></div>
+        <div class="card-3d"><div class="icon-lg">🧠</div><h3>Cross-Device Memory</h3><p class="muted">Start a project on Windows and continue seamlessly on Android.</p></div>
+      </div>
     </section>
+    
+  </main>
 
-    <section class="relative py-24 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="group relative rounded-[1.5rem] bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-cyan-500/50 hover:shadow-[0_0_50px_rgba(6,182,212,0.2)] transition-all duration-500">
-                    <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 flex items-center justify-center mb-6 group-hover:bg-cyan-500/20 transition-colors backdrop-blur-sm">
-                        <span class="text-2xl">🔄</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Closed Learning Loop</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Agent-curated memory with periodic nudges. Autonomous skill creation after complex tasks. Skills self-improve during use.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-cyan-400 font-medium">
-                        <span>Learn more</span>
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                    </div>
-                </div>
-                <div class="group relative rounded-[1.5rem] bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-purple-500/50 hover:shadow-[0_0_50px_rgba(168,85,247,0.2)] transition-all duration-500">
-                    <div class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-6 group-hover:bg-purple-500/20 transition-colors backdrop-blur-sm">
-                        <span class="text-2xl">💬</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Lives Where You Do</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-purple-400 font-medium">
-                        <span>Learn more</span>
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                    </div>
-                </div>
-                <div class="group relative rounded-[1.5rem] bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-pink-500/50 hover:shadow-[0_0_50px_rgba(236,72,153,0.2)] transition-all duration-500">
-                    <div class="w-16 h-16 rounded-2xl bg-pink-500/10 flex items-center justify-center mb-6 group-hover:bg-pink-500/20 transition-colors backdrop-blur-sm">
-                        <span class="text-2xl">⏰</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Scheduled Automations</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Built-in cron scheduler with delivery to any platform. Daily reports, nightly backups, weekly audits.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-pink-400 font-medium">
-                        <span>Learn more</span>
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                    </div>
-                </div>
-                <div class="group relative rounded-[1.5rem] bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-blue-500/50 hover:shadow-[0_0_50px_rgba(59,130,246,0.2)] transition-all duration-500">
-                    <div class="w-16 h-16 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors backdrop-blur-sm">
-                        <span class="text-2xl">🔀</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Delegates and Parallelizes</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Spawn isolated subagents for parallel workstreams. Write Python scripts that call tools via RPC.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-blue-400 font-medium">
-                        <span>Learn more</span>
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                    </div>
-                </div>
-                <div class="group relative rounded-[1.5rem] bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-emerald-500/50 hover:shadow-[0_0_50px_rgba(16,185,129,0.2)] transition-all duration-500">
-                    <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:bg-emerald-500/20 transition-colors backdrop-blur-sm">
-                        <span class="text-2xl">☁️</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Runs Anywhere</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Seven terminal backends — local, Docker, SSH, Singularity, Modal, Daytona, and Vercel Sandbox.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-emerald-400 font-medium">
-                        <span>Learn more</span>
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                    </div>
-                </div>
-                <div class="group relative rounded-[1.5rem] bg-gradient-to-br from-slate-900 to-slate-800 border border-white/10 p-8 hover:border-amber-500/50 hover:shadow-[0_0_50px_rgba(245,158,11,0.2)] transition-all duration-500">
-                    <div class="w-16 h-16 rounded-2xl bg-amber-500/10 flex items-center justify-center mb-6 group-hover:bg-amber-500/20 transition-colors backdrop-blur-sm">
-                        <span class="text-2xl">🔬</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Research-Ready</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Batch trajectory generation, trajectory compression for training the next generation of tool-calling models.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-amber-400 font-medium">
-                        <span>Learn more</span>
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <footer class="border-t border-white/5 bg-slate-950 py-12 px-4">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 px-6">
-            <div class="flex items-center gap-2 text-cyan-400 font-bold text-lg">
-                <span>OPEN-VERSE</span>
-            </div>
-            <p class="text-gray-500 text-sm">
-                © 2026 OPEN-VERSE. Licensed under MIT. Built with ❤️ for the autonomous agent community.
-            </p>
-            <div class="flex gap-4 text-gray-400">
-                <a href="#" class="hover:text-white transition-colors">GitHub</a>
-                <a href="#" class="hover:text-white transition-colors">Discord</a>
-                <a href="#" class="hover:text-white transition-colors">Twitter</a>
-            </div>
-        </div>
-    </footer>
+  <footer class="site-footer">
+    <div><strong>OPEN-VERSE</strong> • Powered by CN2 • Built by CN2</div>
+    <div class="muted">MIT License • © 2026 OPEN-VERSE</div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
