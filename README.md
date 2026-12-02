@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="OPEN-VERSE by CN2" width="100%">
+  <img src="assets/banner.svg" alt="OPEN-VERSE by  CN2(https://cn2.is-a.dev/)" width="100%">
 </p>
 
 # OPEN-VERSE
@@ -11,11 +11,11 @@
 <p align="center">
   <a href="https://openvers.vercel.app/"><img src="https://img.shields.io/badge/Website-openvers.vercel.app-22d3ee?style=for-the-badge" alt="Website"></a>
   <a href="https://github.com/naresh-cn2/OPEN-VERSE/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
-  <a href="https://github.com/naresh-cn2/OPEN-VERSE"><img src="https://img.shields.io/badge/Built%20by-CN2-blueviolet?style=for-the-badge" alt="Built by CN2"></a>
+  <a href="https://cn2.is-a.dev/"><img src="https://img.shields.io/badge/Built%20by-CN2-blueviolet?style=for-the-badge" alt="Built by CN2"></a>
 </p>
 
 **One AI. Every Device. Infinite Possibilities.**  
-OPEN-VERSE is a personal, autonomous AI universe powered by **CN2**, built by **CN2**. It unifies desktop, mobile, web, and cloud execution under a single intelligent orchestration engine with persistent cross-device memory and 3-tier security policies.
+OPEN-VERSE is a personal, autonomous AI universe powered by **CN2**, built by **CN2** ([CN2.DEV — BUKYA NARESH](https://cn2.is-a.dev/)). It unifies desktop, mobile, web, and cloud execution under a single intelligent orchestration engine with persistent cross-device memory and 3-tier security policies.
 
 ---
 
