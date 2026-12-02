@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -13,344 +13,190 @@
   <canvas id="bg-canvas"></canvas>
   <div class="nebula-glow"></div>
 
-  <div class="app-shell">
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
-      <div>
-        <div class="brand-box" data-view="home">
-          <svg width="34" height="22" viewBox="0 0 64 36" fill="none">
-            <defs>
-              <linearGradient id="infGrad" x1="0" y1="0" x2="64" y2="36" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#22d3ee" />
-                <stop offset="50%" stop-color="#3b82f6" />
-                <stop offset="100%" stop-color="#a855f7" />
-              </linearGradient>
-            </defs>
-            <path d="M18 8C11.373 8 6 12.477 6 18C6 23.523 11.373 28 18 28C25.5 28 30.5 18 32 18C33.5 18 38.5 8 46 8C52.627 8 58 12.477 58 18C58 23.523 52.627 28 46 28C38.5 28 33.5 18 32 18C30.5 18 25.5 8 18 8Z" stroke="url(#infGrad)" stroke-width="4.5" stroke-linecap="round"/>
-          </svg>
-          <div>
-            <span class="brand-title">OPEN-VERSE</span>
-            <span class="brand-sub">by CN2</span>
+  <!-- Top Website Navbar -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#home" class="brand-link">
+        <svg width="34" height="22" viewBox="0 0 64 36" fill="none">
+          <defs>
+            <linearGradient id="infGrad" x1="0" y1="0" x2="64" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="50%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <path d="M18 8C11.373 8 6 12.477 6 18C6 23.523 11.373 28 18 28C25.5 28 30.5 18 32 18C33.5 18 38.5 8 46 8C52.627 8 58 12.477 58 18C58 23.523 52.627 28 46 28C38.5 28 33.5 18 32 18C30.5 18 25.5 8 18 8Z" stroke="url(#infGrad)" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="brand-title">OPEN-VERSE</span>
+          <span class="brand-sub">by CN2</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#releases">Releases</a>
+        <a href="#docs">Docs</a>
+        <a href="#community">Community</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#download" class="btn-primary nav-cta">Download v3.0.0</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- Hero Section -->
+    <section id="home" class="section hero-section">
+      <div class="hero-grid">
+        <div>
+          <div class="pill-badge">✨ OPEN-VERSE v3.0.0 • Powered by CN2 (Chintu)</div>
+          <h1 class="hero-title">One AI.<br/>Every Device.<br/>Infinite Possibilities.</h1>
+          <p class="hero-sub">Your personal, autonomous AI universe across Windows, macOS, Linux, and Android. Built by <strong>CN2</strong>.</p>
+          <div class="hero-btns">
+            <a href="#download" class="btn-primary">Download Now →</a>
+            <a href="#features" class="btn-secondary">Explore Features</a>
           </div>
         </div>
-
-        <nav class="nav-list">
-          <button class="nav-item active" data-view="home"><span>🏠</span> Home</button>
-          <button class="nav-item" data-view="features"><span>⚡</span> Features</button>
-          <button class="nav-item" data-view="download"><span>⬇️</span> Download</button>
-          <button class="nav-item" data-view="docs"><span>📘</span> Documentation</button>
-          <button class="nav-item" data-view="community"><span>🌐</span> Community</button>
-          <button class="nav-item" data-view="support"><span>🎧</span> Support</button>
-          <button class="nav-item" data-view="settings"><span>⚙️</span> Settings</button>
-          <button class="nav-item" data-view="about"><span>✨</span> About</button>
-        </nav>
+        <div class="hero-image-card card-3d">
+          <img src="assets/hero-cn2.jpg" alt="CN2 AI Assistant" />
+        </div>
       </div>
 
-      <div class="sidebar-user" data-view="profile">
-        <div class="avatar-circle">CN2</div>
-        <div style="min-width:0;flex:1;">
-          <div style="font-size:0.85rem;font-weight:600;color:#fff;">Chintu</div>
-          <div style="font-size:0.72rem;color:#4ade80;display:flex;align-items:center;gap:5px;">
-            <span class="status-dot"></span> Online
-          </div>
+      <div class="grid-3" style="margin-top:28px;">
+        <div class="card-3d">
+          <h3 style="color:var(--cyan);margin-bottom:6px;">Cross-Platform</h3>
+          <p class="muted">Windows • macOS • Linux • Android</p>
+        </div>
+        <div class="card-3d">
+          <h3 style="color:var(--purple);margin-bottom:6px;">Smart AI Engine</h3>
+          <p class="muted">CN2 Orchestration • Auto Model Routing</p>
+        </div>
+        <div class="card-3d">
+          <h3 style="color:var(--blue);margin-bottom:6px;">Full Device Control</h3>
+          <p class="muted">Local &amp; Cloud Execution • 3-Tier Security</p>
         </div>
       </div>
-    </aside>
+    </section>
 
-    <!-- Main Area -->
-    <div class="main-area">
-      <header class="topbar">
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
-        <button class="search-trigger" id="searchTrigger">
-          <span>🔍 Search anything...</span>
-          <span class="kbd">Ctrl + K</span>
-        </button>
-        <div class="topbar-actions">
-          <button class="icon-btn" data-view="docs" title="Documentation">📘</button>
-          <button class="icon-btn" data-view="settings" title="Settings">⚙️</button>
-          <div class="connected-pill">
-            <span class="status-dot"></span>
-            <span class="label">Connected</span>
-          </div>
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <div class="section-header">
+        <h2>Powerful Features</h2>
+        <p>Everything CN2 brings to your desktop and mobile devices</p>
+      </div>
+      <div class="grid-3">
+        <div class="card-3d">
+          <div class="icon-lg">🎙️</div>
+          <h3>Voice Assistant ("Hey CN2")</h3>
+          <p class="muted">Hands-free wake word, streaming voice responses, and instant interruption.</p>
         </div>
-      </header>
+        <div class="card-3d">
+          <div class="icon-lg">🖥️</div>
+          <h3>Full Device Control</h3>
+          <p class="muted">Open apps, control your browser, make calls, and automate tasks with 3-tier safety.</p>
+        </div>
+        <div class="card-3d">
+          <div class="icon-lg">🔀</div>
+          <h3>3-Way Smart Model Switch</h3>
+          <p class="muted">Account Login (ChatGPT, Gemini, Claude), API Keys, or Local Ollama with auto-failover.</p>
+        </div>
+        <div class="card-3d">
+          <div class="icon-lg">🐙</div>
+          <h3>GitHub Integration</h3>
+          <p class="muted">Inspect repos, write code, run tests, commit, and deploy autonomously.</p>
+        </div>
+        <div class="card-3d">
+          <div class="icon-lg">⚙️</div>
+          <h3>Automation Engine</h3>
+          <p class="muted">Scheduled and event-triggered background tasks that work while you rest.</p>
+        </div>
+        <div class="card-3d">
+          <div class="icon-lg">🧠</div>
+          <h3>Cross-Device Memory</h3>
+          <p class="muted">Start a project on Windows and continue seamlessly on Android.</p>
+        </div>
+      </div>
+    </section>
 
-      <main class="content-wrap">
-        <!-- 1. HOME VIEW -->
-        <section class="view-section active" id="view-home">
-          <div class="hero-grid">
-            <div>
-              <h1 class="hero-title">OPEN-VERSE</h1>
-              <p class="hero-sub">One AI. Every Device. Infinite Possibilities.</p>
-              <p class="hero-powered">Powered by <span>CN2 (Chintu)</span> — Your Intelligent Agent</p>
-              <div style="display:flex;gap:12px;flex-wrap:wrap;">
-                <button class="btn-primary" data-view="download">Launch CN2</button>
-                <button class="btn-secondary" data-view="features">Explore Features</button>
-              </div>
-            </div>
-            <div class="hero-image-card card-3d">
-              <img src="assets/hero-cn2.jpg" alt="CN2 AI Assistant" />
-            </div>
-          </div>
+    <!-- Download Section -->
+    <section id="download" class="section">
+      <div class="section-header">
+        <h2>Download OPEN-VERSE</h2>
+        <p>Direct, verified v3.0.0 installers for every platform</p>
+      </div>
+      <div class="grid-4">
+        <div class="card-3d dl-card">
+          <div class="icon-xl">🪟</div>
+          <h3>Windows</h3>
+          <p class="muted" style="margin:6px 0 16px;">v3.0.0 • x64 Setup (.exe)</p>
+          <a class="btn-primary full-w" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_x64-setup.exe" download>Download (.exe)</a>
+        </div>
+        <div class="card-3d dl-card">
+          <div class="icon-xl">🍎</div>
+          <h3>macOS</h3>
+          <p class="muted" style="margin:6px 0 16px;">v3.0.0 • Apple Silicon (.dmg)</p>
+          <a class="btn-primary full-w" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_aarch64.dmg" download>Download (.dmg)</a>
+        </div>
+        <div class="card-3d dl-card">
+          <div class="icon-xl">🐧</div>
+          <h3>Linux</h3>
+          <p class="muted" style="margin:6px 0 16px;">v3.0.0 • Debian/Ubuntu (.deb)</p>
+          <a class="btn-primary full-w" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_amd64.deb" download>Download (.deb)</a>
+        </div>
+        <div class="card-3d dl-card">
+          <div class="icon-xl">🤖</div>
+          <h3>Android</h3>
+          <p class="muted" style="margin:6px 0 16px;">v3.0.0 • Mobile APK (.apk)</p>
+          <a class="btn-primary full-w" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/open-verse-mobile.apk" download>Download (.apk)</a>
+        </div>
+      </div>
+    </section>
 
-          <div class="grid-3">
-            <div class="card-3d">
-              <h3 style="margin-bottom:6px;color:var(--cyan);">Cross-Platform</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">Windows • macOS • Linux • Android • Web</p>
-            </div>
-            <div class="card-3d">
-              <h3 style="margin-bottom:6px;color:var(--purple);">Smart AI Engine</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">CN2 Orchestration • Auto Model Routing</p>
-            </div>
-            <div class="card-3d">
-              <h3 style="margin-bottom:6px;color:var(--blue);">Full Device Control</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">Your World, Your Way — Local & Cloud</p>
-            </div>
-          </div>
-        </section>
+    <!-- Releases Section -->
+    <section id="releases" class="section">
+      <div class="section-header">
+        <h2>Latest Releases</h2>
+        <p>Verified release history from GitHub</p>
+      </div>
+      <div class="card-3d">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+          <h3>OPEN-VERSE v3.0.0 <span class="pill-badge" style="margin-left:8px;">Latest</span></h3>
+          <a href="https://github.com/naresh-cn2/OPEN-VERSE/releases/tag/v3.0.0" target="_blank" class="btn-secondary">View on GitHub →</a>
+        </div>
+        <ul class="release-list">
+          <li>Full CN2 (Chintu) rebrand across desktop, CLI, and mobile.</li>
+          <li>Verified native binaries for Windows (`.exe`), macOS (`.dmg`), Linux (`.deb`), and Android (`.apk`).</li>
+          <li>Unified 14-phase architecture &amp; 3-way smart model routing roadmap.</li>
+        </ul>
+      </div>
+    </section>
 
-        <!-- 2. FEATURES VIEW -->
-        <section class="view-section" id="view-features">
-          <div class="section-header">
-            <h1>Powerful Features</h1>
-            <p>A complete AI universe at your fingertips</p>
-          </div>
-          <div class="grid-3">
-            <div class="card-3d">
-              <div style="font-size:1.8rem;margin-bottom:10px;">🎙️</div>
-              <h3 style="margin-bottom:6px;">Voice Assistant</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">"Hey CN2" hands-free wake word, streaming TTS, and duplex interruption.</p>
-            </div>
-            <div class="card-3d">
-              <div style="font-size:1.8rem;margin-bottom:10px;">🖥️</div>
-              <h3 style="margin-bottom:6px;">Device Control</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">Control PC, Mobile, Browser & Apps with 3-tier security policies.</p>
-            </div>
-            <div class="card-3d">
-              <div style="font-size:1.8rem;margin-bottom:10px;">🔀</div>
-              <h3 style="margin-bottom:6px;">Smart Model Switch</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">ChatGPT • Gemini • Claude • Local Ollama with automatic failover.</p>
-            </div>
-            <div class="card-3d">
-              <div style="font-size:1.8rem;margin-bottom:10px;">🐙</div>
-              <h3 style="margin-bottom:6px;">GitHub Integration</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">Code, Commit, Deploy, and manage repositories autonomously.</p>
-            </div>
-            <div class="card-3d">
-              <div style="font-size:1.8rem;margin-bottom:10px;">⚙️</div>
-              <h3 style="margin-bottom:6px;">Automation</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">Scheduled & event-driven background tasks that work while you rest.</p>
-            </div>
-            <div class="card-3d">
-              <div style="font-size:1.8rem;margin-bottom:10px;">🧠</div>
-              <h3 style="margin-bottom:6px;">Memory System</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">Persistent cross-device memory synced between Windows and Android.</p>
-            </div>
-          </div>
-          <div class="banner-strip">
-            <div>
-              <h3 style="margin-bottom:4px;">More Than a Chatbot — A Personal Operating System</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">Research • Create • Automate • Control • Evolve</p>
-            </div>
-            <button class="btn-primary" data-view="download">Get Started →</button>
-          </div>
-        </section>
+    <!-- Docs & Community -->
+    <section id="docs" class="section">
+      <div class="grid-2">
+        <div class="card-3d">
+          <h3 style="margin-bottom:8px;">📘 Documentation</h3>
+          <p class="muted" style="margin-bottom:16px;">Setup guides, CLI commands, MCP integrations, and architecture specs.</p>
+          <a href="https://github.com/naresh-cn2/OPEN-VERSE#readme" target="_blank" class="btn-secondary">Read Docs →</a>
+        </div>
+        <div id="community" class="card-3d">
+          <h3 style="margin-bottom:8px;">🌐 Community &amp; Support</h3>
+          <p class="muted" style="margin-bottom:16px;">Report issues, request features, or contribute on GitHub.</p>
+          <a href="https://github.com/naresh-cn2/OPEN-VERSE/issues" target="_blank" class="btn-secondary">GitHub Issues →</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        <!-- 3. DOWNLOAD VIEW -->
-        <section class="view-section" id="view-download">
-          <div class="section-header">
-            <h1>Download OPEN-VERSE</h1>
-            <p>Get the latest verified v3.0.0 release for your devices</p>
-          </div>
-          <div class="grid-4">
-            <div class="card-3d" style="text-align:center;">
-              <div style="font-size:2.4rem;margin-bottom:10px;">🪟</div>
-              <h3>Windows</h3>
-              <p style="font-size:0.8rem;color:var(--text-muted);margin:6px 0 16px;">v3.0.0 • x64 Setup (.exe)</p>
-              <a class="btn-primary" style="width:100%;" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_x64-setup.exe" download>Download (.exe)</a>
-            </div>
-            <div class="card-3d" style="text-align:center;">
-              <div style="font-size:2.4rem;margin-bottom:10px;">🍎</div>
-              <h3>macOS</h3>
-              <p style="font-size:0.8rem;color:var(--text-muted);margin:6px 0 16px;">v3.0.0 • Apple Silicon (.dmg)</p>
-              <a class="btn-primary" style="width:100%;" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_aarch64.dmg" download>Download (.dmg)</a>
-            </div>
-            <div class="card-3d" style="text-align:center;">
-              <div style="font-size:2.4rem;margin-bottom:10px;">🐧</div>
-              <h3>Linux</h3>
-              <p style="font-size:0.8rem;color:var(--text-muted);margin:6px 0 16px;">v3.0.0 • Debian/Ubuntu (.deb)</p>
-              <a class="btn-primary" style="width:100%;" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/OPEN-VERSE_3.0.0_amd64.deb" download>Download (.deb)</a>
-            </div>
-            <div class="card-3d" style="text-align:center;">
-              <div style="font-size:2.4rem;margin-bottom:10px;">🤖</div>
-              <h3>Android</h3>
-              <p style="font-size:0.8rem;color:var(--text-muted);margin:6px 0 16px;">v3.0.0 • Mobile APK (.apk)</p>
-              <a class="btn-primary" style="width:100%;" href="https://github.com/naresh-cn2/OPEN-VERSE/releases/download/v3.0.0/open-verse-mobile.apk" download>Download (.apk)</a>
-            </div>
-          </div>
-          <div class="banner-strip">
-            <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:0.88rem;color:#cbd5e1;">
-              <span>✅ Automatic Updates</span>
-              <span>✅ Secure &amp; Verified</span>
-              <span>✅ Cross-Platform Sync</span>
-            </div>
-            <div style="font-weight:700;color:var(--cyan);">Install once. Access everywhere.</div>
-          </div>
-        </section>
-
-        <!-- 4. DOCUMENTATION VIEW -->
-        <section class="view-section" id="view-docs">
-          <div class="section-header">
-            <h1>Documentation</h1>
-            <p>Everything you need to get started with OPEN-VERSE &amp; CN2</p>
-          </div>
-          <div class="grid-3">
-            <div class="card-3d"><h3>Getting Started</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Quick setup guide for Windows, macOS, Linux &amp; Android.</p></div>
-            <div class="card-3d"><h3>User Guide</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Learn voice commands, device mesh &amp; automation.</p></div>
-            <div class="card-3d"><h3>Advanced Topics</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Cloud relay, Tailscale tunnels &amp; custom skills.</p></div>
-            <div class="card-3d"><h3>API Reference</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">For developers extending CN2 with MCP &amp; plugins.</p></div>
-            <div class="card-3d"><h3>Troubleshooting</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Solve installation, gateway &amp; OAuth issues fast.</p></div>
-            <div class="card-3d"><h3>Release Notes</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">What's new in OPEN-VERSE v3.0.0.</p></div>
-          </div>
-          <div class="banner-strip">
-            <div>
-              <h3>Complete Documentation Hub</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">Learn • Build • Master OPEN-VERSE</p>
-            </div>
-            <a class="btn-primary" href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank">View Repo Docs →</a>
-          </div>
-        </section>
-
-        <!-- 5. COMMUNITY VIEW -->
-        <section class="view-section" id="view-community">
-          <div class="section-header">
-            <h1>Join Our Community</h1>
-            <p>Be part of the OPEN-VERSE universe</p>
-          </div>
-          <div class="grid-3">
-            <div class="card-3d"><h3>Discord</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Chat &amp; real-time support with builders.</p></div>
-            <div class="card-3d"><h3>GitHub</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Contribute code, skills, and bug reports.</p></div>
-            <div class="card-3d"><h3>YouTube</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Video tutorials and live CN2 demos.</p></div>
-            <div class="card-3d"><h3>Forums</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Discuss workflows &amp; share custom prompts.</p></div>
-            <div class="card-3d"><h3>Updates</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Latest release news and roadmap milestones.</p></div>
-            <div class="card-3d"><h3>Events</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Join community hackathons and livestreams.</p></div>
-          </div>
-          <div class="banner-strip">
-            <div>
-              <h3>Together, we build a smarter future.</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">Connect with the OPEN-VERSE community.</p>
-            </div>
-            <a class="btn-primary" href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank">Join Now →</a>
-          </div>
-        </section>
-
-        <!-- 6. SUPPORT VIEW -->
-        <section class="view-section" id="view-support">
-          <div class="section-header">
-            <h1>Get Support</h1>
-            <p>We're here to help you</p>
-          </div>
-          <div class="grid-3">
-            <div class="card-3d"><h3>❓ FAQ</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Find answers quickly to common setup questions.</p></div>
-            <div class="card-3d"><h3>✉️ Contact Us</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Reach our team for direct assistance.</p></div>
-            <div class="card-3d"><h3>🐞 Report Issue</h3><p style="font-size:0.85rem;color:var(--text-muted);margin-top:6px;">Help us improve by reporting bugs on GitHub.</p></div>
-          </div>
-          <div class="banner-strip">
-            <div>
-              <h3>Need more help?</h3>
-              <p style="font-size:0.85rem;color:var(--text-muted);">Check our GitHub Issues or documentation for detailed guides.</p>
-            </div>
-            <a class="btn-primary" href="https://github.com/naresh-cn2/OPEN-VERSE/issues" target="_blank">Open GitHub Issues →</a>
-          </div>
-        </section>
-
-        <!-- 7. SETTINGS VIEW -->
-        <section class="view-section" id="view-settings">
-          <div class="section-header">
-            <h1>Settings</h1>
-            <p>Manage your account, preferences, and connected devices</p>
-          </div>
-          <div class="grid-2">
-            <div class="card-3d">
-              <h3 style="margin-bottom:14px;">Preferences</h3>
-              <div style="display:flex;flex-direction:column;gap:14px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;"><span>Auto Updates</span><button class="toggle-switch on"></button></div>
-                <div style="display:flex;justify-content:space-between;align-items:center;"><span>Voice Assistant ("Hey CN2")</span><button class="toggle-switch on"></button></div>
-                <div style="display:flex;justify-content:space-between;align-items:center;"><span>Notifications</span><button class="toggle-switch on"></button></div>
-                <div style="display:flex;justify-content:space-between;align-items:center;"><span>Dark Mode</span><button class="toggle-switch on"></button></div>
-              </div>
-            </div>
-            <div class="card-3d">
-              <h3 style="margin-bottom:14px;">Connected Devices</h3>
-              <div style="display:flex;flex-direction:column;gap:12px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:rgba(255,255,255,0.04);border-radius:12px;">
-                  <div><strong>💻 Windows Laptop</strong><div style="font-size:0.75rem;color:#4ade80;">Online</div></div>
-                  <span class="status-dot"></span>
-                </div>
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:rgba(255,255,255,0.04);border-radius:12px;">
-                  <div><strong>📱 Android Phone</strong><div style="font-size:0.75rem;color:#4ade80;">Online</div></div>
-                  <span class="status-dot"></span>
-                </div>
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:rgba(255,255,255,0.04);border-radius:12px;">
-                  <div><strong>🖥️ macOS Device</strong><div style="font-size:0.75rem;color:var(--text-muted);">Offline</div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 8. ABOUT VIEW -->
-        <section class="view-section" id="view-about">
-          <div class="section-header">
-            <h1>About OPEN-VERSE</h1>
-            <p>Built with passion. Powered by CN2.</p>
-          </div>
-          <div class="grid-2">
-            <div class="card-3d" style="display:flex;flex-direction:column;justify-content:center;">
-              <h2 style="font-size:1.8rem;margin-bottom:8px;">OPEN-VERSE <span style="color:var(--cyan);">by CN2</span></h2>
-              <p style="color:var(--text-muted);line-height:1.6;margin-bottom:16px;">A next-generation AI universe with unified orchestration, persistent memory, and full device access across desktop, mobile, and cloud.</p>
-              <div style="font-size:0.85rem;color:var(--cyan);">Created by CN2 | Version 3.0.0</div>
-            </div>
-            <div class="grid-2">
-              <div class="card-3d"><h4>Open Source</h4><p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">MIT Licensed</p></div>
-              <div class="card-3d"><h4>Cross Platform</h4><p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">All Devices</p></div>
-              <div class="card-3d"><h4>Secure &amp; Private</h4><p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">3-Tier Policies</p></div>
-              <div class="card-3d"><h4>Always Evolving</h4><p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Closed Learning Loop</p></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 9. PROFILE VIEW -->
-        <section class="view-section" id="view-profile">
-          <div class="section-header">
-            <h1>Profile &amp; Account</h1>
-            <p>Manage your account and connected devices</p>
-          </div>
-          <div class="card-3d" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:20px;">
-            <div class="avatar-circle" style="width:64px;height:64px;font-size:1.3rem;">CN2</div>
-            <div style="flex:1;min-width:180px;">
-              <h2>Chintu</h2>
-              <p style="color:var(--text-muted);font-size:0.9rem;">naresh.cn2@gmail.com</p>
-            </div>
-            <button class="btn-secondary" data-view="settings">Edit Settings</button>
-          </div>
-          <div class="grid-3">
-            <div class="card-3d" style="text-align:center;"><h2 style="font-size:2rem;color:var(--cyan);">2</h2><p style="font-size:0.85rem;color:var(--text-muted);">Connected Devices</p></div>
-            <div class="card-3d" style="text-align:center;"><h2 style="font-size:2rem;color:var(--purple);">124</h2><p style="font-size:0.85rem;color:var(--text-muted);">Tasks Completed</p></div>
-            <div class="card-3d" style="text-align:center;"><h2 style="font-size:2rem;color:var(--green);">99.9%</h2><p style="font-size:0.85rem;color:var(--text-muted);">Success Rate</p></div>
-          </div>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <!-- Ctrl+K Command Palette -->
-  <div class="modal-backdrop" id="searchModal">
-    <div class="modal-box">
-      <input type="text" class="modal-input" id="searchInput" placeholder="Jump to Home, Features, Download, Docs, Settings..." />
-      <div id="searchResults" style="display:flex;flex-direction:column;gap:6px;"></div>
-    </div>
-  </div>
+  <footer class="site-footer">
+    <div><strong>OPEN-VERSE</strong> • Powered by CN2 (Chintu) • Built by CN2</div>
+    <div class="muted">MIT License • © 2026 OPEN-VERSE</div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
