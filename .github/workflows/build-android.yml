@@ -33,12 +33,15 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Build Debug APK
+      - name: Build Signed Release APK
         working-directory: app/android/android
-        run: ./gradlew assembleDebug
+        run: |
+          keytool -genkey -v -keystore openverse-release.keystore -alias openverse -keyalg RSA -keysize 2048 -validity 10000 -storepass openverse123 -keypass openverse123 -dname "CN=OPEN-VERSE, OU=CN2, O=CN2, L=Global, ST=Global, C=US"
+          ./gradlew assembleRelease
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/apksigner sign --ks openverse-release.keystore --ks-pass pass:openverse123 --key-pass pass:openverse123 --out app/build/outputs/apk/release/app-release-signed.apk app/build/outputs/apk/release/app-release-unsigned.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: open-verse-mobile-apk
-          path: app/android/android/app/build/outputs/apk/debug/app-debug.apk
+          path: app/android/android/app/build/outputs/apk/release/app-release-signed.apk
