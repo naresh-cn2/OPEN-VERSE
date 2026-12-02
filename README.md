@@ -21,11 +21,14 @@ OPEN-VERSE is a personal, autonomous AI universe powered by **CN2**, built by **
 
 ## Key Capabilities
 
+- **Closed Learning Loop & Self-Improving Skills:** Autonomous skill creation after complex tasks, self-improvement during use, periodic memory nudges, FTS5 session search with LLM summarization, and `agentskills.io` open-standard compatibility.
 - **Unified Task Orchestration:** One CN2 brain across Windows, macOS, Linux, Android, and Web.
 - **3-Way Smart Model Switching:** Supports Account Login (via `CLIProxyAPI`), API Keys, and Local Models (`Ollama`) with automatic task-based routing and quota failover.
 - **Full Device & Browser Control:** Open apps, automate browsers, inspect GitHub repos, and control devices with a 3-Tier Action Policy Engine (Auto-Execute, Voice/Tap Confirmation, Hard Block / PIN).
 - **Live Voice ("Hey CN2"):** Hands-free wake word on desktop (`openWakeWord`) and battery-safe Android Foreground Service.
-- **Cross-Device Memory & Cloud Relay:** Syncs user context and preferences seamlessly across all logged-in devices.
+- **Cross-Device Memory & Cloud Relay:** Persistent long-term memory and user modeling synced seamlessly across all logged-in devices.
+- **Scheduled Automations & Subagents:** Built-in cron scheduler with delivery to any platform, isolated subagent delegation, and zero-context-cost RPC Python pipelines.
+- **Runs Anywhere:** Seven terminal backends (local, Docker, SSH, Singularity, Modal, Daytona, Vercel Sandbox) plus trajectory generation for research.
 
 ---
 
