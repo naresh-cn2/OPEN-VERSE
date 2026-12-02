@@ -23,8 +23,8 @@
     },
     "android": {
       "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v3.0.0/open-verse-mobile.apk",
-      "sha256": "4a9e89087a6fd2d5f9d4e7b1b3750f3f587570af86f7c6aa3cd5c2df17aad7da",
-      "size": 3753484
+      "sha256": "66908b04280966001166ecc36c455dd0b771baed89cd9a31985d638ab9f770ea",
+      "size": 2983756
     },
     "ios": {
       "distribution": "testflight",
