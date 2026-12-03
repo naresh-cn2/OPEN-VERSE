@@ -15,6 +15,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Clone & Rebrand anythingllm-mobile for iOS
+        run: |
+          mkdir -p open-verse-source-codes
+          git clone --depth 1 https://github.com/Mintplex-Labs/anythingllm-mobile.git open-verse-source-codes/mobile
+          cd open-verse-source-codes/mobile
+          node -e '
+            const fs = require("fs");
+            const appJson = JSON.parse(fs.readFileSync("app.json", "utf8"));
+            appJson.name = "OPEN-VERSE";
+            appJson.displayName = "OPEN-VERSE";
+            fs.writeFileSync("app.json", JSON.stringify(appJson, null, 2) + "\n");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.name = "open-verse-mobile";
+            pkg.author = "CN2";
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          '
+          plutil -replace CFBundleDisplayName -string "OPEN-VERSE" ios/AnythingLLM/Info.plist
+          sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = [^;]*;/PRODUCT_BUNDLE_IDENTIFIER = dev.cn2.openverse;/g' ios/AnythingLLM.xcodeproj/project.pbxproj
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
