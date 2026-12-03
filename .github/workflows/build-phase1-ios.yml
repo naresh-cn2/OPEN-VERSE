@@ -45,6 +45,7 @@ jobs:
           npm install --legacy-peer-deps || yarn install
           cd ios
           sed -i '' "s/ENV\['RCT_NEW_ARCH_ENABLED'\] = '0'/ENV['RCT_NEW_ARCH_ENABLED'] = '1'/g" Podfile
+          sed -i '' "s/target 'AnythingLLM' do/use_modular_headers!\ntarget 'AnythingLLM' do/g" Podfile
           rm -f Podfile.lock
           RCT_NEW_ARCH_ENABLED=1 pod install --repo-update
 
