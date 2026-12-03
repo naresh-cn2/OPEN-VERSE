@@ -46,7 +46,7 @@ jobs:
         run: |
           npm install --legacy-peer-deps || yarn install
           keytool -genkeypair -v -storetype PKCS12 -keystore android/app/anythingllm-upload-key.keystore -alias anythingllm-key-alias -keyalg RSA -keysize 2048 -validity 10000 -storepass anythingllm -keypass anythingllm -dname "CN=OPEN-VERSE,O=CN2,C=US" || true
-          cd android && ./gradlew assembleRelease
+          cd android && ./gradlew assembleRelease -PMYAPP_UPLOAD_STORE_FILE=anythingllm-upload-key.keystore -PMYAPP_UPLOAD_KEY_ALIAS=anythingllm-key-alias -PMYAPP_UPLOAD_STORE_PASSWORD=anythingllm -PMYAPP_UPLOAD_KEY_PASSWORD=anythingllm
           cp app/build/outputs/apk/release/app-release.apk ../../OPEN-VERSE-1.0.0.apk
 
       - name: Upload Android APK Artifact
@@ -78,7 +78,7 @@ jobs:
           cd ios
           rm -f Podfile.lock
           sed -i '' "s/ENV\['RCT_NEW_ARCH_ENABLED'\] = '0'/ENV['RCT_NEW_ARCH_ENABLED'] = '1'/g" Podfile
-          sed -i '' "s/prepare_react_native_project!/prepare_react_native_project!\nuse_modular_headers!/g" Podfile
+          sed -i '' "s/prepare_react_native_project!/prepare_react_native_project!\npod 'GoogleUtilities', :modular_headers => true\npod 'FirebaseCore', :modular_headers => true\npod 'FirebaseCoreInternal', :modular_headers => true\npod 'FirebaseCoreExtension', :modular_headers => true\npod 'FirebaseInstallations', :modular_headers => true\npod 'GoogleDataTransport', :modular_headers => true\npod 'nanopb', :modular_headers => true/g" Podfile
           RCT_NEW_ARCH_ENABLED=1 pod install --repo-update
           sed -i '' -E 's/#[[:space:]]*define[[:space:]]+FMT_USE_CONSTEVAL[[:space:]]+1/#define FMT_USE_CONSTEVAL 0/g' Pods/fmt/include/fmt/*.h 2>/dev/null || true
 
