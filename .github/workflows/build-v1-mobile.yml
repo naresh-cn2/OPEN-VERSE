@@ -33,6 +33,12 @@ jobs:
             let str = fs.readFileSync(strPath, "utf8");
             str = str.replace(/<string name="app_name">[^<]+<\/string>/, "<string name=\"app_name\">OPEN-VERSE</string>");
             fs.writeFileSync(strPath, str);
+            const gsPath = "open-verse-source-codes/mobile/android/app/google-services.json";
+            if (fs.existsSync(gsPath)) {
+              let gs = fs.readFileSync(gsPath, "utf8");
+              gs = gs.replace(/"package_name"\s*:\s*"[^"]+"/g, "\"package_name\": \"dev.cn2.openverse\"");
+              fs.writeFileSync(gsPath, gs);
+            }
           '
 
       - name: Build Android Release APK
@@ -69,8 +75,10 @@ jobs:
         run: |
           npm install --legacy-peer-deps || yarn install
           cd ios
+          rm -f Podfile.lock
           sed -i '' "s/ENV\['RCT_NEW_ARCH_ENABLED'\] = '0'/ENV['RCT_NEW_ARCH_ENABLED'] = '1'/g" Podfile
-          RCT_NEW_ARCH_ENABLED=1 pod install
+          RCT_NEW_ARCH_ENABLED=1 pod install --repo-update
+          sed -i '' -E 's/#[[:space:]]*define[[:space:]]+FMT_USE_CONSTEVAL[[:space:]]+1/#define FMT_USE_CONSTEVAL 0/g' Pods/fmt/include/fmt/*.h 2>/dev/null || true
 
       - name: Build Unsigned iOS Archive & Package IPA
         working-directory: open-verse-source-codes/mobile/ios
