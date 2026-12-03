@@ -54,7 +54,7 @@ jobs:
         run: |
           mkdir -p AnythingLLM/Images.xcassets/AppIcon.appiconset
           cp -R ../../../assets/icons/ios/AppIcon.appiconset/* AnythingLLM/Images.xcassets/AppIcon.appiconset/
-          xcodebuild -workspace AnythingLLM.xcworkspace -scheme AnythingLLM -configuration Release -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO -archivePath build/OPEN-VERSE.xcarchive archive
+          xcodebuild -workspace AnythingLLM.xcworkspace -scheme AnythingLLM -configuration Release -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO GCC_PREPROCESSOR_DEFINITIONS='$(inherited) FMT_USE_CONSTEVAL=0' -archivePath build/OPEN-VERSE.xcarchive archive
           mkdir -p build/Payload
           cp -R build/OPEN-VERSE.xcarchive/Products/Applications/*.app build/Payload/
           cd build && zip -r OPEN-VERSE-3.0.0-ios-unsigned.ipa Payload
