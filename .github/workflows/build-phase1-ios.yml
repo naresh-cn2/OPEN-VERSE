@@ -54,8 +54,7 @@ jobs:
         run: |
           mkdir -p AnythingLLM/Images.xcassets/AppIcon.appiconset
           cp -R ../../../assets/icons/ios/AppIcon.appiconset/* AnythingLLM/Images.xcassets/AppIcon.appiconset/
-          sed -i '' 's/#define FMT_USE_CONSTEVAL 1/#define FMT_USE_CONSTEVAL 0/g' Pods/fmt/include/fmt/base.h 2>/dev/null || true
-          sed -i '' 's/#define FMT_USE_CONSTEVAL 1/#define FMT_USE_CONSTEVAL 0/g' Pods/fmt/include/fmt/core.h 2>/dev/null || true
+          sed -i '' -E 's/#[[:space:]]*define[[:space:]]+FMT_USE_CONSTEVAL[[:space:]]+1/#define FMT_USE_CONSTEVAL 0/g' Pods/fmt/include/fmt/*.h 2>/dev/null || true
           xcodebuild -workspace AnythingLLM.xcworkspace -scheme AnythingLLM -configuration Release -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO -archivePath build/OPEN-VERSE.xcarchive archive
           mkdir -p build/Payload
           cp -R build/OPEN-VERSE.xcarchive/Products/Applications/*.app build/Payload/
