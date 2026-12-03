@@ -45,7 +45,8 @@ jobs:
           npm install --legacy-peer-deps || yarn install
           cd ios
           sed -i '' "s/ENV\['RCT_NEW_ARCH_ENABLED'\] = '0'/ENV['RCT_NEW_ARCH_ENABLED'] = '1'/g" Podfile
-          RCT_NEW_ARCH_ENABLED=1 pod install
+          rm -f Podfile.lock
+          RCT_NEW_ARCH_ENABLED=1 pod install --repo-update
 
       - name: Build Unsigned iOS Archive & Package IPA
         working-directory: open-verse-source-codes/mobile/ios
