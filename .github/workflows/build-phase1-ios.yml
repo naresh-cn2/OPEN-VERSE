@@ -43,7 +43,7 @@ jobs:
         working-directory: open-verse-source-codes/mobile
         run: |
           npm install --legacy-peer-deps || yarn install
-          cd ios && pod install
+          cd ios && RCT_NEW_ARCH_ENABLED=1 pod install
 
       - name: Build Unsigned iOS Archive & Package IPA
         working-directory: open-verse-source-codes/mobile/ios
