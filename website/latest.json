@@ -1,34 +1,21 @@
 {
-  "version": "3.0.0",
-  "min_version": "3.0.0",
-  "channel": "stable",
-  "tag": "v3.0.0",
-  "pub_date": "2026-12-02T07:00:00.000Z",
-  "notes": "OPEN-VERSE v3.0.0 - Powered by CN2. Unified release with SHA-256 verified auto-update feed.",
+  "version": "1.0.0",
+  "releaseNotes": "OPEN-VERSE v1.0.0 — Clean rebranded AnythingLLM cross-platform baseline.",
   "platforms": {
-    "windows-x86_64": {
-      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v3.0.0/OPEN-VERSE_3.0.0_x64-setup.exe",
-      "sha256": "67bb2fbe9707355d52c1a9890909f1f02a20700e750e9cf7d0dc6d3ce23b33f3",
-      "size": 514198322
+    "windows": {
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.0/OPEN-VERSE-1.0.0-x64-setup.exe"
     },
-    "darwin-aarch64": {
-      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v3.0.0/OPEN-VERSE_3.0.0_aarch64.dmg",
-      "sha256": "622d7407e1bb78fc644b08f8c48ac43f94b83c772141c4555d0b70649d58620e",
-      "size": 160058601
+    "macos": {
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.0/OPEN-VERSE-1.0.0-arm64.dmg"
     },
-    "linux-x86_64": {
-      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v3.0.0/OPEN-VERSE_3.0.0_amd64.deb",
-      "sha256": "1dc02902242fb7d9f48a1f97323182252a576f67e8bf7b25896509c55a2e508f",
-      "size": 152796692
+    "linux": {
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.0/OPEN-VERSE-1.0.0-x86_64.AppImage"
     },
     "android": {
-      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v3.0.0/open-verse-mobile.apk",
-      "sha256": "66908b04280966001166ecc36c455dd0b771baed89cd9a31985d638ab9f770ea",
-      "size": 2983756
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.0/OPEN-VERSE-1.0.0.apk"
     },
     "ios": {
-      "distribution": "testflight",
-      "notes": "Distributed and updated via Apple TestFlight / App Store."
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.0/OPEN-VERSE-1.0.0-ios-unsigned.ipa"
     }
   }
 }

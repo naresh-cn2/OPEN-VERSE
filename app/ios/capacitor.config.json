@@ -1,8 +1,0 @@
-{
-  "appId": "dev.cn2.openverse",
-  "appName": "OPEN-VERSE",
-  "webDir": "../android/www",
-  "server": {
-    "iosScheme": "https"
-  }
-}

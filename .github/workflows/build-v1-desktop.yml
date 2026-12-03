@@ -1,0 +1,41 @@
+name: Build OPEN-VERSE v1.0.0 Desktop (Windows, macOS, Linux)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Clone & Rebrand AnythingLLM Desktop
+        shell: bash
+        run: |
+          rm -rf open-verse-source-codes/desktop
+          git clone --depth 1 https://github.com/Mintplex-Labs/anything-llm.git open-verse-source-codes/desktop
+          cp assets/icons/windows/icon.ico open-verse-source-codes/desktop/frontend/public/favicon.ico
+          node -e '
+            const fs = require("fs");
+            const pkgPath = "open-verse-source-codes/desktop/package.json";
+            const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+            pkg.version = "1.0.0";
+            pkg.name = "open-verse";
+            pkg.productName = "OPEN-VERSE";
+            pkg.author = "CN2";
+            fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
+          '
+
+      - name: Build Frontend
+        working-directory: open-verse-source-codes/desktop/frontend
+        shell: bash
+        run: |
+          yarn install --frozen-lockfile || npm install --legacy-peer-deps
+          yarn build || npm run build

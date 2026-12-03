@@ -280,7 +280,7 @@ For every platform, verify:
 ## 2. Automated Build, Signing & Auto-Update Pipeline
 Build the website early, but **only publish download links to verified release artifacts**:
 - **Own Direct Binary Links Only:** Every download button on the OPEN-VERSE website must point to **our own** OPEN-VERSE release binaries (hosted on `naresh-cn2/OPEN-VERSE` GitHub Releases / `open-verse-website.vercel.app`), **never** to upstream/original owner links (`NousResearch/hermes-agent`) and **never** to raw source files. Tapping Download on any device (Windows, macOS, Linux, Android) must directly download the real, compiled, installable app binary (`.exe`, `.dmg`, `.deb`, `.apk`).
-- **GitHub Actions CI/CD Release Pipeline:** Automatically builds all 4 targets (Windows `.exe`/`.msixbundle`, macOS `.dmg`, Linux `.deb`/`.AppImage`, Android `.apk`) on every git tag (`v*`), publishes them to GitHub Releases, and updates website download URLs automatically.
+- **GitHub Actions CI/CD Release Pipeline:** Automatically builds all 4 targets (Windows `.msixbundle` / fast-install `.exe` matching Hermes Agent's instant installer, macOS `.dmg`, Linux `.deb`/`.AppImage`, Android `.apk`) on every git tag (`v*`), publishes them to GitHub Releases, and updates website download URLs automatically. (Avoid slow LZMA solid-compressed NSIS packages.)
 - **Code Signing & Integrity:** Digital signatures for Windows/macOS/Android to prevent OS security blocks + SHA-256 verification.
 - **In-App Auto-Updater:** Installed desktop and Android apps pull new CN2 skills and patches automatically without manual re-downloads.
 - **Portal Features:** Installation guides, release notes, documentation, account management, support/issue reporting, and security & privacy policies.
