@@ -1,0 +1,41 @@
+name: Build OPEN-VERSE iOS IPA (Unsigned)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'open-verse-source-codes/mobile/ios/**'
+      - '.github/workflows/build-phase1-ios.yml'
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install JS & CocoaPods Dependencies
+        working-directory: open-verse-source-codes/mobile
+        run: |
+          npm install --legacy-peer-deps || yarn install
+          cd ios && pod install
+
+      - name: Build Unsigned iOS Archive & Package IPA
+        working-directory: open-verse-source-codes/mobile/ios
+        run: |
+          xcodebuild -workspace AnythingLLM.xcworkspace -scheme AnythingLLM -configuration Release -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO -archivePath build/OPEN-VERSE.xcarchive archive
+          mkdir -p build/Payload
+          cp -R build/OPEN-VERSE.xcarchive/Products/Applications/*.app build/Payload/
+          cd build && zip -r OPEN-VERSE-3.0.0-ios-unsigned.ipa Payload
+
+      - name: Upload Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-verse-ios-ipa
+          path: open-verse-source-codes/mobile/ios/build/OPEN-VERSE-3.0.0-ios-unsigned.ipa
