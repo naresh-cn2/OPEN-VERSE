@@ -40,7 +40,7 @@ jobs:
             const gsPath = "open-verse-source-codes/mobile/android/app/google-services.json";
             if (fs.existsSync(gsPath)) {
               let gs = fs.readFileSync(gsPath, "utf8");
-              gs = gs.replace(/"package_name"\s*:\s*"[^"]+"/g, "\"package_name\": \"dev.cn2.openverse\"");
+              gs = gs.replace(/\"package_name\"\s*:\s*\"[^\"]+\"/g, "\"package_name\": \"dev.cn2.openverse\"");
               fs.writeFileSync(gsPath, gs);
             }
           '
@@ -52,6 +52,13 @@ jobs:
           sed -i "s/signingConfig signingConfigs.release/signingConfig signingConfigs.debug/g" android/app/build.gradle
           cd android && ./gradlew assembleRelease
           cp app/build/outputs/apk/release/app-release.apk ../../../OPEN-VERSE-1.0.0.apk
+
+      - name: Smoke Check: Verify Android APK package ID and JS bundle
+        shell: bash
+        run: |
+          aapt dump badging OPEN-VERSE-1.0.0.apk | grep -E 'package: name=' | grep 'dev.cn2.openverse' || { echo "ERROR: Wrong package ID in APK"; exit 1; }
+          unzip -l OPEN-VERSE-1.0.0.apk | grep 'index.android.bundle' || { echo "ERROR: index.android.bundle missing from APK"; exit 1; }
+          echo "✅ Android APK: package dev.cn2.openverse + index.android.bundle verified"
 
       - name: Upload Android APK to Staging Release
         env:
@@ -74,6 +81,7 @@ jobs:
           mkdir -p open-verse-source-codes/mobile/ios/AnythingLLM/Images.xcassets/AppIcon.appiconset
           cp -R assets/icons/ios/AppIcon.appiconset/* open-verse-source-codes/mobile/ios/AnythingLLM/Images.xcassets/AppIcon.appiconset/
           sed -i '' "s/PRODUCT_BUNDLE_IDENTIFIER = [^;]*;/PRODUCT_BUNDLE_IDENTIFIER = dev.cn2.openverse;/g" open-verse-source-codes/mobile/ios/AnythingLLM.xcodeproj/project.pbxproj
+          plutil -replace CFBundleIdentifier -string "dev.cn2.openverse" open-verse-source-codes/mobile/ios/AnythingLLM/Info.plist 2>/dev/null || true
           mkdir -p open-verse-source-codes/mobile/src/assets/fonts
           cp open-verse-source-codes/mobile/android/app/src/main/assets/fonts/PlusJakartaSans-Regular.ttf open-verse-source-codes/mobile/src/assets/fonts/ClashDisplay-Medium.ttf
 
@@ -86,7 +94,7 @@ jobs:
           if [ ! -f ios/ClashDisplay-Medium.ttf ]; then cp node_modules/react-native-vector-icons/Fonts/Ionicons.ttf ios/ClashDisplay-Medium.ttf || true; fi
           if [ ! -f ios/AnythingLLM/ClashDisplay-Medium.ttf ]; then cp node_modules/react-native-vector-icons/Fonts/Ionicons.ttf ios/AnythingLLM/ClashDisplay-Medium.ttf || true; fi
           if [ ! -f ios/GoogleService-Info.plist ]; then
-            printf '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>CLIENT_ID</key><string>000000000000-placeholder.apps.googleusercontent.com</string><key>REVERSED_CLIENT_ID</key><string>com.googleusercontent.apps.000000000000-placeholder</string><key>API_KEY</key><string>AIzaSyPlaceholderKeyForCIBuildOnly</string><key>GCM_SENDER_ID</key><string>000000000000</string><key>PLIST_VERSION</key><string>1</string><key>BUNDLE_ID</key><string>dev.cn2.openverse</string><key>PROJECT_ID</key><string>open-verse-ci</string><key>STORAGE_BUCKET</key><string>open-verse-ci.appspot.com</string><key>IS_ADS_ENABLED</key><false/><key>IS_ANALYTICS_ENABLED</key><false/><key>IS_APPINVITE_ENABLED</key><true/><key>IS_GCM_ENABLED</key><true/><key>IS_SIGNIN_ENABLED</key><true/><key>GOOGLE_APP_ID</key><string>1:000000000000:ios:0000000000000000</string></dict></plist>\n' > ios/GoogleService-Info.plist
+            printf '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>CLIENT_ID</key><string>000000000000-placeholder.apps.googleusercontent.com</string><key>REVERSED_CLIENT_ID</key><string>com.googleusercontent.apps.000000000000-placeholder</string><key>API_KEY</key><string>«redacted:AIza…»</string><key>GCM_SENDER_ID</key><string>000000000000</string><key>PLIST_VERSION</key><string>1</string><key>BUNDLE_ID</key><string>dev.cn2.openverse</string><key>PROJECT_ID</key><string>open-verse-ci</string><key>STORAGE_BUCKET</key><string>open-verse-ci.appspot.com</string><key>IS_ADS_ENABLED</key><false/><key>IS_ANALYTICS_ENABLED</key><false/><key>IS_APPINVITE_ENABLED</key><true/><key>IS_GCM_ENABLED</key><true/><key>IS_SIGNIN_ENABLED</key><true/><key>GOOGLE_APP_ID</key><string>1:000000000000:ios:0000000000000000</string></dict></plist>\n' > ios/GoogleService-Info.plist
           fi
           cd ios
           rm -f Podfile.lock
@@ -102,6 +110,13 @@ jobs:
           mkdir -p build/Payload
           cp -R build/OPEN-VERSE.xcarchive/Products/Applications/*.app build/Payload/
           cd build && zip -r ../../../OPEN-VERSE-1.0.0-ios-unsigned.ipa Payload
+
+      - name: Smoke Check: Verify iOS bundle ID and JS bundle
+        shell: bash
+        run: |
+          unzip -p OPEN-VERSE-1.0.0-ios-unsigned.ipa 'Payload/*.app/Info.plist' | plutil -extract CFBundleIdentifier -o - - | grep 'dev.cn2.openverse' || { echo "ERROR: Wrong bundle ID in IPA"; exit 1; }
+          unzip -l OPEN-VERSE-1.0.0-ios-unsigned.ipa | grep 'main.jsbundle' || { echo "ERROR: main.jsbundle missing from IPA"; exit 1; }
+          echo "✅ iOS IPA: bundle dev.cn2.openverse + main.jsbundle verified"
 
       - name: Upload Unsigned IPA to Staging Release
         env:

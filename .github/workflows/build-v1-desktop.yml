@@ -42,7 +42,7 @@ jobs:
           yarn install --frozen-lockfile || npm install --legacy-peer-deps
           yarn build || npm run build
 
-      - name: Package Electron Installer (${{ matrix.platform }})
+      - name: Package Electron Installer
         shell: bash
         run: |
           mkdir -p desktop-dist/app
@@ -79,6 +79,12 @@ jobs:
           cd desktop-dist
           npm install --no-save electron electron-builder
           CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --${{ matrix.platform }} --publish never
+
+      - name: Smoke Check: Verify index.html in dist
+        shell: bash
+        run: |
+          test -f desktop-dist/app/dist/_index.html || { echo "ERROR: _index.html missing from dist"; exit 1; }
+          echo "Index.html present in frontend dist"
 
       - name: Upload Desktop Installer to Staging Release
         env:
