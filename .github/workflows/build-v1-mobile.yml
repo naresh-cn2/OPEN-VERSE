@@ -73,6 +73,8 @@ jobs:
           mkdir -p open-verse-source-codes/mobile/ios/AnythingLLM/Images.xcassets/AppIcon.appiconset
           cp -R assets/icons/ios/AppIcon.appiconset/* open-verse-source-codes/mobile/ios/AnythingLLM/Images.xcassets/AppIcon.appiconset/
           sed -i '' "s/PRODUCT_BUNDLE_IDENTIFIER = [^;]*;/PRODUCT_BUNDLE_IDENTIFIER = dev.cn2.openverse;/g" open-verse-source-codes/mobile/ios/AnythingLLM.xcodeproj/project.pbxproj
+          mkdir -p open-verse-source-codes/mobile/src/assets/fonts
+          cp open-verse-source-codes/mobile/android/app/src/main/assets/fonts/PlusJakartaSans-Regular.ttf open-verse-source-codes/mobile/src/assets/fonts/ClashDisplay-Medium.ttf
 
       - name: Install JS & CocoaPods Dependencies
         working-directory: open-verse-source-codes/mobile
