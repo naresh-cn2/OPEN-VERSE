@@ -6,10 +6,10 @@
  * Electron apps running over file://.
  *
  * The renderer process:
- *   1. Calls signIn() → IPC: hermes:oauth:signin → main process starts loopback server + opens browser
+ *   1. Calls signIn() → IPC: openverse:oauth:signin → main process starts loopback server + opens browser
  *   2. Main process exchanges code for tokens → returns { accessToken, idToken }
  *   3. Renderer calls setSession() with the tokens
- *   4. On sign-out: IPC: hermes:oauth:revoke → revoke access token
+ *   4. On sign-out: IPC: openverse:oauth:revoke → revoke access token
  *
  * Register IPC handlers in electron/main.ts via registerOAuthHandlers().
  * Expose OAuth API to renderer via electron/preload.ts contextBridge.

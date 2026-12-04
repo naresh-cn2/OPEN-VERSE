@@ -17,7 +17,7 @@
  *   registerOAuthHandlers(ipcMain, mainWindow);
  *
  * The renderer calls signIn() via account/desktop.js, which triggers
- * the hermes:oauth:signin IPC handler.
+ * the openverse:oauth:signin IPC handler.
  */
 
 import { app, BrowserWindow, ipcMain, shell } from 'electron';
@@ -196,15 +196,15 @@ export async function startOAuthFlow(mainWindow) {
 /**
  * Register OAuth IPC handlers on the Electron main process.
  *
- *   ipcMain.handle('hermes:oauth:signin', async (event) => {
+ *   ipcMain.handle('openverse:oauth:signin', async (event) => {
  *     const mainWindow = BrowserWindow.fromWebContents(event.sender);
  *     return startOAuthFlow(mainWindow);
  *   });
  *
- *   ipcMain.handle('hermes:oauth:revoke', async (event, token) => { ... });
+ *   ipcMain.handle('openverse:oauth:revoke', async (event, token) => { ... });
  */
 function registerOAuthHandlers(ipcMainObj, getMainWindow) {
-  ipcMainObj.handle('hermes:oauth:signin', async (_event) => {
+  ipcMainObj.handle('openverse:oauth:signin', async (_event) => {
     const mainWindow = getMainWindow();
     if (!mainWindow) {
       throw new Error('No main window available for OAuth flow');
@@ -212,7 +212,7 @@ function registerOAuthHandlers(ipcMainObj, getMainWindow) {
     return startOAuthFlow(mainWindow);
   });
 
-  ipcMainObj.handle('hermes:oauth:revoke', async (_event, token) => {
+  ipcMainObj.handle('openverse:oauth:revoke', async (_event, token) => {
     try {
       await fetch(`https://oauth2.googleapis.com/revoke?token=${token}`, {
         method: 'POST',
