@@ -232,9 +232,6 @@ export async function listChats() {
 /**
  * Initialize Drive storage for the current authenticated user.
  */
-/**
- * Initialize Drive storage for the current authenticated user.
- */
 async function initDriveStorage() {
   const user = getCurrentUser();
   if (!user) return;
