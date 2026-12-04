@@ -3,6 +3,9 @@ name: Build OPEN-VERSE v1.0.0 Desktop (Windows, macOS, Linux)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-desktop:
     strategy:
