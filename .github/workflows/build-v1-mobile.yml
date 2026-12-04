@@ -49,11 +49,11 @@ jobs:
           cd android && ./gradlew assembleRelease
           cp app/build/outputs/apk/release/app-release.apk ../../../OPEN-VERSE-1.0.0.apk
 
-      - name: Upload Android APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: OPEN-VERSE-1.0.0.apk
-          path: OPEN-VERSE-1.0.0.apk
+      - name: Upload Android APK to Staging Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.0-staging OPEN-VERSE-1.0.0.apk --clobber
 
   build-ios:
     runs-on: macos-latest
@@ -95,8 +95,8 @@ jobs:
           cp -R build/OPEN-VERSE.xcarchive/Products/Applications/*.app build/Payload/
           cd build && zip -r ../../../OPEN-VERSE-1.0.0-ios-unsigned.ipa Payload
 
-      - name: Upload Unsigned IPA Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: OPEN-VERSE-1.0.0-ios-unsigned.ipa
-          path: OPEN-VERSE-1.0.0-ios-unsigned.ipa
+      - name: Upload Unsigned IPA to Staging Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.0-staging OPEN-VERSE-1.0.0-ios-unsigned.ipa --clobber

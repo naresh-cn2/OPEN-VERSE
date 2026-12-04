@@ -77,8 +77,9 @@ jobs:
           npm install --no-save electron electron-builder
           CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --${{ matrix.platform }} --publish never
 
-      - name: Upload Desktop Installer Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: open-verse-desktop-${{ matrix.platform }}
-          path: desktop-dist/dist/OPEN-VERSE-1.0.0-*
+      - name: Upload Desktop Installer to Staging Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          gh release upload v1.0.0-staging desktop-dist/dist/OPEN-VERSE-1.0.0-* --clobber
