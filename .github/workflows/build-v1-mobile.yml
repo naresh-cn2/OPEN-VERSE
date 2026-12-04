@@ -29,6 +29,7 @@ jobs:
             const bgPath = "open-verse-source-codes/mobile/android/app/build.gradle";
             let bg = fs.readFileSync(bgPath, "utf8");
             bg = bg.replace(/applicationId\s+"[^"]+"/, "applicationId \"dev.cn2.openverse\"");
+            bg = bg.replace(/namespace\s+"[^"]+"/, "namespace \"dev.cn2.openverse\"");
             bg = bg.replace(/versionName\s+"[^"]+"/, "versionName \"1.0.0\"");
             bg = bg.replace(/versionCode\s+\d+/, "versionCode 1");
             fs.writeFileSync(bgPath, bg);

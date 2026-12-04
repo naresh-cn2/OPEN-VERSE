@@ -55,7 +55,7 @@ jobs:
           const path = require('path');
           app.whenReady().then(() => {
             const win = new BrowserWindow({ width: 1280, height: 800, title: 'OPEN-VERSE' });
-            win.loadFile(path.join(__dirname, 'dist', 'index.html'));
+            win.loadFile(path.join(__dirname, 'dist', '_index.html'));
           });
           app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
           EOF
