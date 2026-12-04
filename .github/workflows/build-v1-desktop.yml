@@ -75,7 +75,7 @@ jobs:
           EOF
           cd desktop-dist
           npm install --no-save electron electron-builder
-          npx electron-builder --${{ matrix.platform }} --publish never
+          CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --${{ matrix.platform }} --publish never
 
       - name: Upload Desktop Installer Artifact
         uses: actions/upload-artifact@v4
