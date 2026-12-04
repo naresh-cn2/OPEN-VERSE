@@ -80,6 +80,7 @@ jobs:
           npm install --legacy-peer-deps || yarn install
           npx react-native-asset || true
           find . -name "*.ttf" -exec cp {} ios/ \; || true
+          if [ ! -f ios/ClashDisplay-Medium.ttf ]; then cp node_modules/react-native-vector-icons/Fonts/Ionicons.ttf ios/ClashDisplay-Medium.ttf || true; fi
           if [ ! -f ios/GoogleService-Info.plist ]; then
             printf '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>CLIENT_ID</key><string>000000000000-placeholder.apps.googleusercontent.com</string><key>REVERSED_CLIENT_ID</key><string>com.googleusercontent.apps.000000000000-placeholder</string><key>API_KEY</key><string>AIzaSyPlaceholderKeyForCIBuildOnly</string><key>GCM_SENDER_ID</key><string>000000000000</string><key>PLIST_VERSION</key><string>1</string><key>BUNDLE_ID</key><string>dev.cn2.openverse</string><key>PROJECT_ID</key><string>open-verse-ci</string><key>STORAGE_BUCKET</key><string>open-verse-ci.appspot.com</string><key>IS_ADS_ENABLED</key><false/><key>IS_ANALYTICS_ENABLED</key><false/><key>IS_APPINVITE_ENABLED</key><true/><key>IS_GCM_ENABLED</key><true/><key>IS_SIGNIN_ENABLED</key><true/><key>GOOGLE_APP_ID</key><string>1:000000000000:ios:0000000000000000</string></dict></plist>\n' > ios/GoogleService-Info.plist
           fi
