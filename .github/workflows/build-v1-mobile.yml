@@ -75,7 +75,11 @@ jobs:
           "
           # Fix Podfile: use_native_modules!() without any arguments, add use_modular_headers! for Swift pods
           sed -i '' 's/use_native_modules!.*/use_native_modules!()/' Podfile
-          sed -i '' '/use_native_modules!/a\use_modular_headers!' Podfile
+          ruby -e '
+content = File.read("Podfile")
+content.gsub!(/use_native_modules!\(\)/, "use_native_modules!()\nuse_modular_headers!")
+File.write("Podfile", content)
+'
           pod install --repo-update
 
       - name: Build Unsigned iOS Archive & Package IPA
