@@ -32,12 +32,12 @@ jobs:
       - name: Build Frontend
         working-directory: open-verse-source-codes/desktop/frontend
         run: |
-          yarn build --ignore-engines
+          yarn build
 
       - name: Build Desktop Installers
         working-directory: open-verse-source-codes/desktop
         run: |
-          yarn build --ignore-engines
+          yarn build
 
       - name: Verify app.asar Contains Frontend Entry
         working-directory: open-verse-source-codes/desktop
