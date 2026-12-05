@@ -19,25 +19,25 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install Desktop Dependencies
         working-directory: open-verse-source-codes/desktop
         run: |
-          cd server && yarn install --frozen-lockfile || yarn install
-          cd ../collector && yarn install --frozen-lockfile || yarn install
-          cd ../frontend && yarn install --frozen-lockfile || yarn install
-          cd .. && yarn install --frozen-lockfile || yarn install
+          cd server && yarn install --ignore-engines --frozen-lockfile || yarn install --ignore-engines
+          cd ../collector && yarn install --ignore-engines --frozen-lockfile || yarn install --ignore-engines
+          cd ../frontend && yarn install --ignore-engines --frozen-lockfile || yarn install --ignore-engines
+          cd .. && yarn install --ignore-engines --frozen-lockfile || yarn install --ignore-engines
 
       - name: Build Frontend
         working-directory: open-verse-source-codes/desktop/frontend
         run: |
-          yarn build
+          yarn build --ignore-engines
 
       - name: Build Desktop Installers
         working-directory: open-verse-source-codes/desktop
         run: |
-          yarn build
+          yarn build --ignore-engines
 
       - name: Verify app.asar Contains Frontend Entry
         working-directory: open-verse-source-codes/desktop
