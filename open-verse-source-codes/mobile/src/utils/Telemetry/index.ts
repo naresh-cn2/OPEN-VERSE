@@ -1,8 +1,7 @@
-import { getApp } from '@react-native-firebase/app'
-import { getAnalytics, logEvent, setAnalyticsCollectionEnabled } from '@react-native-firebase/analytics'
-import { getCrashlytics, log as logCrashlytics, recordError, setAttributes, setCrashlyticsCollectionEnabled } from '@react-native-firebase/crashlytics'
+import { getApp } from '@react-native-firebase/app';
+import { getAnalytics, logEvent, setAnalyticsCollectionEnabled } from '@react-native-firebase/analytics';
+import { getCrashlytics, log as logCrashlytics, recordError, setAttributes, setCrashlyticsCollectionEnabled } from '@react-native-firebase/crashlytics';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as RNFS from '@dr.pogodin/react-native-fs';
 import { isDebugMode } from '@/utils/constants';
 
 /** AsyncStorage key holding "false" once the user opts out under Settings > Utility > Anonymous telemetry */
@@ -154,7 +153,7 @@ class Telemetry {
         load: () => Promise<T>,
     ): Promise<T> {
         const file = path.split('/').pop() || path;
-        const sizeMb = await RNFS.stat(path).then((s) => Math.round(Number(s.size) / (1024 * 1024))).catch(() => -1);
+        const sizeMb = -1; // RNFS removed to avoid iOS codegen incompatibility
         const extra = Object.fromEntries(Object.entries(details).map(([key, value]) => [`llama_${kind}_${key}`, String(value)]));
         // Awaited so the keys reach the native SDK before the load can crash the process.
         await this.setCrashContext(`llama ${kind}: loading ${file} (${sizeMb}MB)`, {
