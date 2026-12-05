@@ -62,19 +62,19 @@ jobs:
           npm install --legacy-peer-deps || yarn install
           cd ios
           rm -f Podfile.lock
-          # Remove Reanimated from package.json to avoid New Architecture check failure
+          # Remove React Native deps that require New Architecture (unsupported without proper config)
           node -e "
             const fs = require('fs');
             const p = '../package.json';
             let pkg = JSON.parse(fs.readFileSync(p, 'utf8'));
-            if (pkg.dependencies && pkg.dependencies['react-native-reanimated']) {
+            if (pkg.dependencies) {
               delete pkg.dependencies['react-native-reanimated'];
+              delete pkg.dependencies['react-native-worklets'];
               fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
             }
           "
-          # Fix Podfile: use_native_modules!() without invalid :new_arch_enabled argument
-          sed -i '' 's/use_native_modules!.*/config = use_native_modules!/' Podfile
-          export RCT_NEW_ARCH_ENABLED=1
+          # Fix Podfile: use_native_modules!() without any arguments
+          sed -i '' 's/use_native_modules!.*/use_native_modules!()/' Podfile
           pod install --repo-update
 
       - name: Build Unsigned iOS Archive & Package IPA
