@@ -13,8 +13,59 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Clone & Rebrand Mobile (Android)
+        run: |
+          rm -rf open-verse-source-codes/mobile
+          git clone --depth 1 https://github.com/Mintplex-Labs/anythingllm-mobile.git open-verse-source-codes/mobile
+          cp -R assets/icons/android/mipmap-* open-verse-source-codes/mobile/android/app/src/main/res/
+
+      - name: Build Android Release APK
+        working-directory: open-verse-source-codes/mobile
+        run: |
+          npm install --legacy-peer-deps || yarn install
+          sed -i "s/signingConfig signingConfigs.release/signingConfig signingConfigs.debug/g" android/app/build.gradle
+          cd android && ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../../../OPEN-VERSE-1.0.0.apk
+
+      - name: Upload Android APK to Staging Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.0-staging OPEN-VERSE-1.0.0.apk --clobber
 
   build-ios:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Clone & Rebrand Mobile (iOS)
+        run: |
+          rm -rf open-verse-source-codes/mobile
+          git clone --depth 1 https://github.com/Mintplex-Labs/anythingllm-mobile.git open-verse-source-codes/mobile
+          mkdir -p open-verse-source-codes/mobile/ios/AnythingLLM/Images.xcassets/AppIcon.appiconset
+          cp -R assets/icons/ios/AppIcon.appiconset/* open-verse-source-codes/mobile/ios/AnythingLLM/Images.xcassets/AppIcon.appiconset/
+
+      - name: Build Unsigned iOS Archive & Package IPA
+        working-directory: open-verse-source-codes/mobile/ios
+        run: |
+          xcodebuild -workspace AnythingLLM.xcworkspace -scheme AnythingLLM -configuration Release -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO -archivePath build/OPEN-VERSE.xcarchive archive
+          mkdir -p build/Payload
+          cp -R build/OPEN-VERSE.xcarchive/Products/Applications/*.app build/Payload/
+          cd build && zip -r ../../../OPEN-VERSE-1.0.0-ios-unsigned.ipa Payload
+
+      - name: Upload Unsigned IPA to Staging Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.0-staging OPEN-VERSE-1.0.0-ios-unsigned.ipa --clobber
