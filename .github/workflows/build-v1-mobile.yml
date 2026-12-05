@@ -73,13 +73,10 @@ jobs:
               fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
             }
           "
-          # Fix Podfile: use_native_modules!() without any arguments, add use_modular_headers! for Swift pods
+          # Fix Podfile: use_native_modules!() without any arguments
           sed -i '' 's/use_native_modules!.*/use_native_modules!()/' Podfile
-          ruby -e '
-content = File.read("Podfile")
-content.gsub!(/use_native_modules!\(\)/, "use_native_modules!()\nuse_modular_headers!")
-File.write("Podfile", content)
-'
+          # Add use_modular_headers! for Swift Firebase pods
+          echo 'use_modular_headers!' >> Podfile
           pod install --repo-update
 
       - name: Build Unsigned iOS Archive & Package IPA
