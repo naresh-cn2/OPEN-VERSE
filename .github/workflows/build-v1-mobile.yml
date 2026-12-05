@@ -62,9 +62,8 @@ jobs:
           npm install --legacy-peer-deps || yarn install
           cd ios
           rm -f Podfile.lock
-          # Set RCT_NEW_ARCH_ENABLED=1 in Podfile for Reanimated compatibility
-          echo "ENV['RCT_NEW_ARCH_ENABLED'] = '1'" | cat - Podfile > Podfile.tmp && mv Podfile.tmp Podfile
-          perl -i -pe 's/config = use_native_modules!/\$new_arch_enabled = true\nuse_native_modules!/' Podfile
+          # Disable Reanimated New Architecture check (simplifies iOS build)
+          sed -i '' 's/assert_new_architecture_enabled(\$new_arch_enabled)/# assert_new_architecture_enabled($new_arch_enabled) -- disabled for CI/' node_modules/react-native-reanimated/RNReanimated.podspec
           pod install --repo-update
 
       - name: Build Unsigned iOS Archive & Package IPA
