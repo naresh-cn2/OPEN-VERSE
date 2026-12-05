@@ -27,7 +27,6 @@
     "check:fonts": "node scripts/checkBrandFonts.js"
   },
   "dependencies": {
-    "@dr.pogodin/react-native-fs": "^2.40.2",
     "@flyerhq/react-native-link-preview": "^1.6.0",
     "@gorhom/bottom-sheet": "^5.2.14",
     "@hookform/resolvers": "^3.10.0",
@@ -85,7 +84,6 @@
     "react-native-config": "^1.5.1",
     "react-native-device-info": "^14.1.1",
     "react-native-fetch-api": "^3.0.0",
-    "react-native-fs": "2.20.0",
     "react-native-gesture-handler": "^2.32.0",
     "react-native-get-random-values": "^1.11.0",
     "react-native-haptic-feedback": "^2.3.3",
