@@ -65,7 +65,7 @@ jobs:
           # Remove Reanimated from package.json to avoid New Architecture check failure
           node -e "
             const fs = require('fs');
-            const p = 'package.json';
+            const p = '../package.json';
             let pkg = JSON.parse(fs.readFileSync(p, 'utf8'));
             if (pkg.dependencies && pkg.dependencies['react-native-reanimated']) {
               delete pkg.dependencies['react-native-reanimated'];
