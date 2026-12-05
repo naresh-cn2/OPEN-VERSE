@@ -30,10 +30,13 @@ jobs:
           cp -r .github/patches/desktop/electron desktop-src/electron
           cp .github/patches/desktop/package.json desktop-src/package.json
           cp .github/patches/desktop/frontend/index.html desktop-src/frontend/index.html
-          mkdir -p desktop-src/assets/icons/windows desktop-src/assets/icons/macos desktop-src/assets/icons/linux
+          mkdir -p desktop-src/assets/icons/windows
+          mkdir -p desktop-src/assets/icons/macos
+          mkdir -p desktop-src/assets/icons/linux
           cp .github/patches/desktop/icons/linux/512x512.png desktop-src/assets/icons/linux/512x512.png 2>/dev/null || true
           cp .github/patches/desktop/icons/windows/icon.ico desktop-src/assets/icons/windows/icon.ico 2>/dev/null || true
           cp .github/patches/desktop/icons/macos/icon.icns desktop-src/assets/icons/macos/icon.icns 2>/dev/null || true
+        shell: bash
 
       - name: Install Desktop Dependencies
         working-directory: desktop-src
