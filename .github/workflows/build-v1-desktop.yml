@@ -57,9 +57,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: desktop-binaries
-          path: |
-            open-verse-source-codes/desktop/release/OPEN-VERSE-1.0.1-x64-setup.exe
-            open-verse-source-codes/desktop/release/OPEN-VERSE-1.0.1-arm64.dmg
-            open-verse-source-codes/desktop/release/OPEN-VERSE-1.0.1.AppImage
+          path: open-verse-source-codes/desktop/release/
+
+      - name: Upload Windows EXE to Release
+        continue-on-error: true
+        working-directory: open-verse-source-codes/desktop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.1 "release/*.exe" --clobber --repo naresh-cn2/open-verse-releases
 
 
