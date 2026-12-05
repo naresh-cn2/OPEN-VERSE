@@ -20,8 +20,14 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Clone real upstream Mintplex-Labs anything-llm desktop source
+        run: |
+          git clone --depth 1 https://github.com/Mintplex-Labs/anything-llm.git /tmp/upstream-desktop
+          cp -r /tmp/upstream-desktop/* .
+          rm -rf /tmp/upstream-desktop
+
       - name: Install Desktop Dependencies
-        working-directory: open-verse-source-codes/desktop
+        working-directory: .
         run: |
           cd server && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
           cd ../collector && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
@@ -29,25 +35,23 @@ jobs:
           cd .. && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
 
       - name: Build Frontend
-        working-directory: open-verse-source-codes/desktop/frontend
+        working-directory: frontend
         run: |
           yarn build
 
       - name: Build Desktop Installers
-        working-directory: open-verse-source-codes/desktop
         run: |
-          yarn build
+          yarn build:desktop
 
       - name: Upload All Desktop Binaries as Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: desktop-binaries-${{ matrix.os }}
-          path: open-verse-source-codes/desktop/release/
+          path: release/
           retention-days: 5
 
       - name: Upload to Release (continue on error)
         continue-on-error: true
-        working-directory: open-verse-source-codes/desktop
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

@@ -21,8 +21,14 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Clone real upstream Mintplex-Labs anythingllm-mobile source
+        run: |
+          git clone --depth 1 https://github.com/Mintplex-Labs/anythingllm-mobile.git /tmp/upstream-mobile
+          cp -r /tmp/upstream-mobile/* .
+          rm -rf /tmp/upstream-mobile
+
       - name: Build Android Release APK
-        working-directory: open-verse-source-codes/mobile
+        working-directory: .
         run: |
           npm install --legacy-peer-deps || yarn install
           chmod +x android/gradlew
