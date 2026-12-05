@@ -62,6 +62,7 @@ jobs:
           npm install --legacy-peer-deps || yarn install
           cd ios
           rm -f Podfile.lock
+          export RCT_NEW_ARCH_ENABLED=1
           perl -i -pe 's/config = use_native_modules!/\$new_arch_enabled = true\nuse_native_modules!/' Podfile
           pod install --repo-update
 
