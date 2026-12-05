@@ -78,6 +78,7 @@
       }
     ],
     "asar": true,
+    "publish": "never",
     "win": {
       "target": [
         {
