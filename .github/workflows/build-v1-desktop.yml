@@ -46,4 +46,10 @@ jobs:
         run: |
           gh release upload v1.0.1 release/OPEN-VERSE-1.0.1.AppImage --clobber --repo naresh-cn2/open-verse-releases
 
+      - name: Upload Linux Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-appimage
+          path: open-verse-source-codes/desktop/release/OPEN-VERSE-1.0.1.AppImage
+
 
