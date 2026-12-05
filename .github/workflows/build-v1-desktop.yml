@@ -38,28 +38,4 @@ jobs:
         run: |
           yarn build
 
-      - name: Upload Windows Installer as artifact
-        working-directory: open-verse-source-codes/desktop
-        uses: actions/upload-artifact@v4
-        with:
-          name: OPEN-VERSE-1.0.1-windows-exe
-          path: release/OPEN-VERSE-1.0.1-x64-setup.exe
-        continue-on-error: true
-
-      - name: Upload macOS Installer as artifact
-        working-directory: open-verse-source-codes/desktop
-        uses: actions/upload-artifact@v4
-        with:
-          name: OPEN-VERSE-1.0.1-macos-dmg
-          path: release/OPEN-VERSE-1.0.1-arm64.dmg
-        continue-on-error: true
-
-      - name: Upload Linux AppImage as artifact
-        working-directory: open-verse-source-codes/desktop
-        uses: actions/upload-artifact@v4
-        with:
-          name: OPEN-VERSE-1.0.1-linux-appimage
-          path: release/*.AppImage
-        continue-on-error: true
-
 
