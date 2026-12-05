@@ -27,6 +27,18 @@ jobs:
           cp -r /tmp/upstream-desktop/* .
           rm -rf /tmp/upstream-desktop
 
+      - name: Apply OPEN-VERSE rebrand + updater patches
+        run: |
+          cp .github/patches/desktop/electron/main.js electron/main.js
+          cp .github/patches/desktop/electron/preload.js electron/preload.js
+          cp .github/patches/desktop/electron/auto-updater.js electron/auto-updater.js
+          cp .github/patches/desktop/package.json package.json
+          cp .github/patches/desktop/frontend/index.html frontend/index.html
+          mkdir -p assets/icons/windows assets/icons/macos assets/icons/linux
+          cp .github/patches/desktop/icons/linux/512x512.png assets/icons/linux/512x512.png 2>/dev/null || true
+          cp .github/patches/desktop/icons/windows/icon.ico assets/icons/windows/icon.ico 2>/dev/null || true
+          cp .github/patches/desktop/icons/macos/icon.icns assets/icons/macos/icon.icns 2>/dev/null || true
+
       - name: Install Desktop Dependencies
         working-directory: .
         run: |
