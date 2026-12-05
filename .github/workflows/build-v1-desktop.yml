@@ -63,7 +63,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v1.0.1 release/OPEN-VERSE-1.0.1-x64-setup.exe --clobber --repo naresh-cn2/open-verse-releases
+          gh release upload v1.0.1 release/OPEN-VERSE-1.0.1-x64-setup.exe --clobber --repo naresh-cn2/open-verse-releases || true
+
+      - name: Upload Windows Installer as artifact
+        if: matrix.os == 'windows-latest'
+        working-directory: open-verse-source-codes/desktop
+        uses: actions/upload-artifact@v4
+        with:
+          name: OPEN-VERSE-1.0.1-windows-exe
+          path: release/OPEN-VERSE-1.0.1-x64-setup.exe
 
       - name: Upload macOS Installer to Release
         if: matrix.os == 'macos-latest'
@@ -71,7 +79,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v1.0.1 release/OPEN-VERSE-1.0.1-arm64.dmg --clobber --repo naresh-cn2/open-verse-releases
+          gh release upload v1.0.1 release/OPEN-VERSE-1.0.1-arm64.dmg --clobber --repo naresh-cn2/open-verse-releases || true
+
+      - name: Upload macOS Installer as artifact
+        if: matrix.os == 'macos-latest'
+        working-directory: open-verse-source-codes/desktop
+        uses: actions/upload-artifact@v4
+        with:
+          name: OPEN-VERSE-1.0.1-macos-dmg
+          path: release/OPEN-VERSE-1.0.1-arm64.dmg
 
       - name: Upload Linux AppImage to Release
         if: matrix.os == 'ubuntu-latest'
@@ -81,4 +97,12 @@ jobs:
         run: |
           APPIMAGE=$(ls release/*.AppImage 2>/dev/null || ls release/linux/*.AppImage 2>/dev/null)
           echo "Found AppImage: $APPIMAGE"
-          gh release upload v1.0.1 "$APPIMAGE" --clobber --repo naresh-cn2/open-verse-releases
+          gh release upload v1.0.1 "$APPIMAGE" --clobber --repo naresh-cn2/open-verse-releases || true
+
+      - name: Upload Linux AppImage as artifact
+        if: matrix.os == 'ubuntu-latest'
+        working-directory: open-verse-source-codes/desktop
+        uses: actions/upload-artifact@v4
+        with:
+          name: OPEN-VERSE-1.0.1-linux-appimage
+          path: release/*.AppImage
