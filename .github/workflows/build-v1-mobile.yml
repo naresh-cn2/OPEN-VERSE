@@ -73,8 +73,9 @@ jobs:
               fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
             }
           "
-          # Fix Podfile: use_native_modules!() without any arguments
+          # Fix Podfile: use_native_modules!() without any arguments, add use_modular_headers! for Swift pods
           sed -i '' 's/use_native_modules!.*/use_native_modules!()/' Podfile
+          sed -i '' '/use_native_modules!/a\use_modular_headers!' Podfile
           pod install --repo-update
 
       - name: Build Unsigned iOS Archive & Package IPA
