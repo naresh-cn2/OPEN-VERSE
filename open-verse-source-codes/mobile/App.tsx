@@ -34,33 +34,6 @@ import HighlightsHost from '@/components/Highlights/HighlightsHost';
 import ErrorBoundary, { RootErrorFallback } from '@/components/ErrorBoundary';
 import { hydrateLanguage } from '@/i18n';
 
-// ---- OPEN-VERSE Account auth gate (mobile) ----
-import {
-  isAuthenticated as mobileIsAuthenticated,
-  signOut as mobileSignOut,
-  switchAccount as mobileSwitchAccount,
-  signIn as mobileSignIn,
-  onAuthChange as mobileOnAuthChange,
-} from '../../account/mobile';
-
-// Auth state for the mobile app gate
-let mobileAuthReady = false;
-let mobileAuthUser = null;
-
-mobileOnAuthChange((event, data) => {
-  if (event === 'authenticated') {
-    mobileAuthUser = data.user;
-    mobileAuthReady = true;
-  } else if (event === 'signed-out' || event === 'account-switched') {
-    mobileAuthUser = null;
-    mobileAuthReady = true;
-  }
-});
-
-// Initialize mobile auth with @react-native-google-signin/google-signin
-// See account/mobile.js for setup instructions (google-services.json / GoogleService-Info.plist).
-mobileSignIn; // reference to keep import alive
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -69,103 +42,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#040714',
     padding: 24,
   },
-  brand: {
-    alignItems: 'center',
-    marginBottom: 32,
-  },
-  welcome: {
-    fontSize: 24,
-    fontWeight: '800',
-    color: '#fff',
-    marginBottom: 8,
-  },
-  desc: {
-    fontSize: 14,
-    color: '#94a3b8',
-    textAlign: 'center',
-    marginBottom: 32,
-    lineHeight: 20,
-  },
-  signInButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-    maxWidth: 320,
-    height: 50,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.16)',
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  signInButtonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: 600,
-    marginLeft: 8,
-  },
-  foot: {
-    marginTop: 16,
-    fontSize: 12,
-    color: '#64748b',
-    textAlign: 'center',
-    lineHeight: 16,
-  },
 });
-
-const GoogleLogo = () => (
-  <Image
-    source={{
-      uri: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzE0MzdfMTYzMTYpIj4KPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0yMi41NiAxMi4yNUMyMi41NiAxMS40NyAyMi40OSAxMC43MiAyMi4yOSAxMCAxMiAwIDQuOTMgNC45MyAwIDAgMHY0LjI2aDUuOTJjLS4yNiAxLjM3LTEuMDQgMi41My0yLjIxIDMuMzF2Mi43N2gzLjU3YzIuMDgtMS45MiAzLjI4LTQuNzYgMy4yOC04LjA5ek0xMiAyM2MyLjk3IDAgNS40Ni0uOTggNy4yOC0yLjY2bC0zLjU3LTIuNzdjLS45OC42Ni0yLjIzIDEuMDYtMy43MSAxLjA2LTIuODYgMC01LjI5LTEuOTMtNi4xNi00LjUzSDIuMTh2Mi44NEMzLjk5IDIwLjUzIDcuNyAyMyAxMiAyM3oiLz4KPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik01Ljg0IDE0LjA5Yy0uMjItLjY2LS4zNS0xLjM2LS4zNS0yLjA5czAuMTMtMS40MyAuMzUtMi4wOXY3LjA3SDIuMThDMTEuNDMgMjAuNTMgMzkuOTAgMjMuMDggMTIuOTggMjIuNThsMy42Ni0yLjg0eiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTEyIDUuMzhjMS42MiAwIDMuMDYuNTYgNC4yMSAxLjY0bDMuMTUtMy4xNUMxNy40MiAyLjI3IDE0Ljc2IDAgMTIgMGMzLjcgMCA2LjYyIDIuNDcgNi4xNiA0LjU0bDMuNjYgMi44NGMwLjg3LTIuNiAzLjMtNC41NCA2LjE2LTQuNTZ6Ii8+CjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNMTIgNS4zOGMxLjYyIDAgMy4wNi41NiA0LjIxIDEuNjRMMTEuMzUgMi4yNUMxNy40MiAyLjI3IDE0Ljc2IDAgMTIgMCA3LjcgMCAzLjk5IDIuNDcgMi4xOCA1LjA4bDMuNjYgMi44NGMwLjg3LTIuNiAzLjMtNC41NCA2LjE2LTQuNTZ6Ii8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMTQzN18xNjMxNiI+CjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K',
-    }}
-    style={{ width: 20, height: 20 }}
-  />
-);
-
-const GoogleSignInScreen = () => {
-  const handleSignIn = async () => {
-    try {
-      await mobileSignIn();
-    } catch (err) {
-      console.error('[Mobile] Sign-in failed:', err);
-      alert('Sign-in failed. Please try again.');
-    }
-  };
-
-  return (
-    <SafeAreaProvider>
-      <SafeView scrollable={false} containerClassNames="flex h-[100vh] justify-center items-center">
-        <View style={styles.container}>
-          <View style={styles.brand}>
-            <View style={{ width: 34, height: 22, marginBottom: 12 }}>
-              <GoogleLogo />
-            </View>
-            <Text style={styles.welcome}>OPEN-VERSE</Text>
-            <Text style={styles.desc}>Sign in to OPEN-VERSE</Text>
-          </View>
-          <TouchableOpacity style={styles.signInButton} onPress={handleSignIn}>
-            <GoogleLogo />
-            <Text style={styles.signInButtonText}>Sign in with Google</Text>
-          </TouchableOpacity>
-          <Text style={styles.foot}>
-            Your chats are stored privately in your Google Drive appDataFolder.
-            No chat data is stored on shared servers or public device folders.
-          </Text>
-        </View>
-      </SafeView>
-    </SafeAreaProvider>
-  );
-};
 
 const Drawer = createDrawerNavigator();
 const App = observer(() => {
-  // ---- AUTH GATE: unauthenticated users see only the login screen ----
-  if (!mobileAuthReady || !mobileIsAuthenticated()) {
-    return <GoogleSignInScreen />;
-  }
-
   useEnablePushNotifications();
   useNotificationTapNavigation();
   // Files and images other apps share to AnythingLLM open in a new thread with the content attached.
