@@ -1,4 +1,4 @@
-name: Build OPEN-VERSE v1.0.1 Desktop (Windows, macOS, Linux)
+name: Build OPEN-VERSE v1.0.2 Desktop (Windows, macOS, Linux)
 
 on:
   push:
@@ -38,33 +38,27 @@ jobs:
         run: |
           yarn build
 
-      - name: Upload Linux AppImage to Release
-        continue-on-error: true
-        working-directory: open-verse-source-codes/desktop
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release upload v1.0.1 release/OPEN-VERSE-1.0.1.AppImage --clobber --repo naresh-cn2/open-verse-releases
-
-      - name: Upload Linux Artifact
+      - name: Upload All Desktop Binaries as Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: linux-appimage
-          path: open-verse-source-codes/desktop/release/OPEN-VERSE-1.0.1.AppImage
-
-      - name: Upload All Desktop Binaries
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: desktop-binaries
+          name: desktop-binaries-${{ matrix.os }}
           path: open-verse-source-codes/desktop/release/
+          retention-days: 5
 
-      - name: Upload Windows EXE to Release
+      - name: Upload to Release (continue on error)
         continue-on-error: true
         working-directory: open-verse-source-codes/desktop
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v1.0.1 "release/*.exe" --clobber --repo naresh-cn2/open-verse-releases
+          if [ -f "release/OPEN-VERSE Setup 1.0.2.exe" ]; then
+            gh release upload v1.0.2 "release/OPEN-VERSE Setup 1.0.2.exe" --clobber --repo naresh-cn2/open-verse-releases || true
+          fi
+          if [ -f "release/OPEN-VERSE-1.0.2-arm64.dmg" ]; then
+            gh release upload v1.0.2 "release/OPEN-VERSE-1.0.2-arm64.dmg" --clobber --repo naresh-cn2/open-verse-releases || true
+          fi
+          if [ -f "release/OPEN-VERSE-1.0.2.AppImage" ]; then
+            gh release upload v1.0.2 "release/OPEN-VERSE-1.0.2.AppImage" --clobber --repo naresh-cn2/open-verse-releases || true
+          fi
 
 
