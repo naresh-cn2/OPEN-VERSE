@@ -154,7 +154,7 @@ const GoogleSignInScreen = () => {
             No chat data is stored on shared servers or public device folders.
           </Text>
         </View>
-      </SafeAreaProvider>
+      </SafeView>
     </SafeAreaProvider>
   );
 };
