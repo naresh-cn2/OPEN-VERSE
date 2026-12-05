@@ -3,7 +3,6 @@ name: Build OPEN-VERSE v1.0.1 Desktop (Windows, macOS, Linux)
 on:
   push:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: write
