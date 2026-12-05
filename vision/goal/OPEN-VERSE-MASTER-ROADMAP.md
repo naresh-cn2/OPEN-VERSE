@@ -27,13 +27,35 @@
 
 ---
 
+## Execution Strategy & Phased Rollout
+
+### Phase 1 — Open-Source Foundation (AnythingLLM Rebrand & Multi-Platform Distribution)
+- **Why:** Instead of building desktop and mobile apps from scratch, reuse battle-tested open-source repositories (`Mintplex-Labs/anything-llm` and `Mintplex-Labs/anythingllm-mobile`) that already support Windows, macOS, Linux, Android, and iOS/iPadOS.
+- **What:**
+  1. Rebrand to **OPEN-VERSE** (`dev.cn2.openverse`, author `CN2`) with our `assets/` infinity icons and `OPEN-VERSE by CN2` banner.
+  2. Build and publish `v1.0.0` installers to `naresh-cn2/open-verse-releases` and link all platforms on `https://openvers.vercel.app/download.html`.
+  3. Wire `https://openvers.vercel.app/latest.json` in-app auto-updater so every device can upgrade in-place without losing local data.
+
+### Phase 2 — Hermes Agent Replacement & Low-Latency Cloud Offload
+- **What:**
+  1. Replace the AnythingLLM agent core with **Hermes Agent** across all platforms (Windows, macOS, Linux, Android, iOS/iPadOS) and push the upgrade via `latest.json`.
+  2. Deploy the OPEN-VERSE backend/gateway to online servers (keeping the marketing/download website on Vercel) so laptops and mobile devices run smoothly.
+  3. Add **low-latency cloud/VPS offload** so heavy tasks and large models run smoothly even on small laptops or low-spec VPS instances.
+
+### Phase 3+ — Ecosystem Expansion (Skills, Tools, Open-Source Repos & Evolution)
+- **What:**
+  1. Once Hermes Agent is verified working across all devices, integrate open-source repositories, skills, tools, and plugins.
+  2. Continuously evolve OPEN-VERSE through the remaining phases below.
+
+---
+
 ## Complete 14-Phase Roadmap Structure
 
 | Phase | Name | Primary Outcome |
 |---|---|---|
 | **0** | Research, Architecture & Repository Audit | Verified foundation & technical blueprint |
-| **1** | Complete Hermes Agent Foundation & Rebranding | CN2 agent engine (100% rebranded) |
-| **2** | Capability Research & Feature Gap Analysis | Complete feature inventory (Cline, ChatGPT, Gemini, Claude, Codex) |
+| **1** | Open-Source Foundation (AnythingLLM Rebrand & v1.0.0) | Rebranded AnythingLLM builds across all 5 platforms |
+| **2** | Hermes Agent Replacement, Neon pgvector & Cloudflare | Hermes Agent core + Neon Postgres (pgvector) + Cloudflare Pages |
 | **3** | Agent Intelligence, Tools, Skills & Memory | Expandable intelligence & persistent memory system |
 | **4** | Three-Way Model Infrastructure & Smart Routing | Intelligent model selection (Login, API Key, Local) |
 | **5** | Local Runtime & Device Execution | Full local operation |
@@ -66,30 +88,7 @@ Must be completed before modifying core source:
 
 Every phase requires a hard **Definition of Done** gate before moving forward:
 - **Rebrand & Core Gate:** `grep -ri "hermes"` returns zero user-facing matches + full `pytest` suite passes.
-- **Distribution Gate:** All 4 binaries (Windows, macOS, Linux, Android) install cleanly on fresh targets and website download links return `HTTP 200`.
-- **Cross-Device Mesh Gate:** Send a task from Android on mobile data → executes on Windows PC → syncs memory/result back within `< 3s`.
-- **Model Routing Gate:** Kill primary OAuth provider mid-session → router seamlessly switches to fallback provider with zero task failure.
-- **Voice & Security Gate:** Say *"Hey CN2"* hands-free → executes a multi-step desktop + mobile workflow with 3-tier confirmation gates intact.
-
----
-
-## Phase 0 — Architecture, Research, Repository Audit & CI/CD Setup
-
-Must be completed before modifying core source:
-- **Repository Layout Lock:** Define clean separation (`open-verse-core/`, `open-verse-mobile/`, `open-verse-relay/`, `website/`).
-- **Engineering Governance:** Create `AGENTS.md` enforcing the **Open-Source First + REA Skill** rule.
-- **Audit Hermes Agent:** Audit `open-verse-source-codes/` — verify all source code, dependencies, modules, and existing capabilities.
-- **Research & Licenses:** Search GitHub for existing implementations of missing capabilities, inspect competing open-source agents, use `reverse-engineer-anything` when needed, and verify licenses/compatibility.
-- **CI/CD Foundation:** Set up GitHub Actions multi-OS build matrix + automated test suite.
-- **Deliverable:** Evidence-backed technical blueprint, dependency map, and implementation plan.
-
----
-
-## Mandatory Phase Verification & Acceptance Gates
-
-Every phase requires a hard **Definition of Done** gate before moving forward:
-- **Rebrand & Core Gate:** `grep -ri "hermes"` returns zero user-facing matches + full `pytest` suite passes.
-- **Distribution Gate:** All 4 binaries (Windows, macOS, Linux, Android) install cleanly on fresh targets and website download links return `HTTP 200`.
+- **Distribution Gate:** All 5 targets (Windows `.exe`, macOS `.dmg`, Linux `.AppImage`, Android `.apk`, plus unsigned iOS/iPadOS `.ipa` for sideloading/TestFlight) install cleanly on fresh targets and website download links return `HTTP 200`.
 - **Cross-Device Mesh Gate:** Send a task from Android on mobile data → executes on Windows PC → syncs memory/result back within `< 3s`.
 - **Model Routing Gate:** Kill primary OAuth provider mid-session → router seamlessly switches to fallback provider with zero task failure.
 - **Voice & Security Gate:** Say *"Hey CN2"* hands-free → executes a multi-step desktop + mobile workflow with 3-tier confirmation gates intact.
@@ -119,10 +118,10 @@ The CN2 orchestration system must determine:
 - **Local Mode:** Full agent process runs directly on the user's PC/laptop.
 - **Cloud Control-Plane & Relay Server:**
   - Google OAuth alone only proves identity—it does not connect a PC behind home NAT to a phone on mobile data.
-  - Deploy a lightweight **Relay & Device Registry Backend** (Supabase Realtime / WebSockets + encrypted peer tunnel like Tailscale/Headscale) maintaining:
+  - Deploy a lightweight **Relay & Device Registry Backend** (Neon Postgres (`pgvector`) + Cloudflare Workers/Pages WebSockets + encrypted peer tunnel like Tailscale/Headscale) maintaining:
     - **Live Device Presence:** `online/offline`, `battery`, `OS`, `capabilities: [shell, screen, call]`.
     - **Task Routing Logic:** Rules deciding whether a mobile command executes locally on Android, routes to the Windows PC when awake, or fails over to the cloud VPS when the PC is off.
-    - **Cross-Device Memory Sync:** Encrypted SQLite/CRDT or Supabase sync for `MEMORY.md` and `USER.md` so phone and laptop never have split personalities.
+    - **Cross-Device Memory Sync:** Neon Postgres (`pgvector`) + Cloudflare Workers sync for `MEMORY.md` and `USER.md` (permanent free storage without 7-day pausing) so phone and laptop never have split personalities.
 - **Cloud & Server Runtime:**
   - Cloud agent runtime, VPS deployment, containerization, multiple execution hosts, task queues, background workers, automatic recovery, backup/restore, and scaling.
 
@@ -164,7 +163,7 @@ Goal: **Powerful access without uncontrolled access** (protecting against malici
 
 ---
 
-## 5. Core Product Infrastructure
+## 6. Core Product Infrastructure
 
 | Component | Responsibility |
 |---|---|
@@ -279,7 +278,7 @@ For every platform, verify:
 
 ## 2. Automated Build, Signing & Auto-Update Pipeline
 Build the website early, but **only publish download links to verified release artifacts**:
-- **Own Direct Binary Links Only:** Every download button on the OPEN-VERSE website must point to **our own** OPEN-VERSE release binaries (hosted on `naresh-cn2/OPEN-VERSE` GitHub Releases / `open-verse-website.vercel.app`), **never** to upstream/original owner links (`NousResearch/hermes-agent`) and **never** to raw source files. Tapping Download on any device (Windows, macOS, Linux, Android) must directly download the real, compiled, installable app binary (`.exe`, `.dmg`, `.deb`, `.apk`).
+- **Own Direct Binary Links Only:** Every download button on the OPEN-VERSE website must point to **our own** OPEN-VERSE release binaries (hosted on `naresh-cn2/OPEN-VERSE` GitHub Releases / `openvers.vercel.app`), **never** to upstream/original owner links (`NousResearch/hermes-agent`) and **never** to raw source files. Tapping Download on any device (Windows, macOS, Linux, Android) must directly download the real, compiled, installable app binary (`.exe`, `.dmg`, `.deb`, `.apk`).
 - **GitHub Actions CI/CD Release Pipeline:** Automatically builds all 4 targets (Windows `.msixbundle` / fast-install `.exe` matching Hermes Agent's instant installer, macOS `.dmg`, Linux `.deb`/`.AppImage`, Android `.apk`) on every git tag (`v*`), publishes them to GitHub Releases, and updates website download URLs automatically. (Avoid slow LZMA solid-compressed NSIS packages.)
 - **Code Signing & Integrity:** Digital signatures for Windows/macOS/Android to prevent OS security blocks + SHA-256 verification.
 - **In-App Auto-Updater:** Installed desktop and Android apps pull new CN2 skills and patches automatically without manual re-downloads.
@@ -317,8 +316,8 @@ Every feature in OPEN-VERSE must be tracked here so no capability is forgotten, 
 
 | Capability | Source | License | Integration Status | Platform Support | Dependencies | Testing | Limitations | Version |
 |---|---|---|---|---|---|---|---|---|
-| Core Agent Engine & CLI/TUI | `open-verse-source-codes/` (Hermes Agent base, rebranded to CN2) | MIT | In progress | Windows, macOS, Linux | Python, Node.js | Syntax & compile checks | Full runtime parity audit pending (Phase 0/1) | v3.0.0 |
-| Website & Download Portal | `website/` | MIT | Integrated | Web | Vite, React, Vercel | Live HTTP & asset verification | Publish only verified artifacts | v3.0.0 |
+| Core Agent Engine & CLI/TUI | `open-verse-source-codes/` (Phase 1: AnythingLLM `v1.0.0`; Phase 2: Hermes Agent) | MIT | In progress | Windows, macOS, Linux | Python, Node.js | Syntax & compile checks | Full runtime parity audit pending (Phase 0/1) | v1.0.0 |
+| Website & Download Portal | `website/` | MIT | Integrated | Web | Vite, React, Vercel | Live HTTP & asset verification | Publish only verified artifacts | v1.0.0 |
 | Unified Task Orchestration | TBD (Phase 0/3) | TBD | Not started | All | Core Engine, Sync | — | — | — |
 | Persistent Cross-Device Memory | TBD (Phase 3) | TBD | Not started | All | Sync Engine, Storage | — | — | — |
 | Skills, Tools & MCP Ecosystem | `open-verse-source-codes/` + extensions | MIT | In progress | All | MCP, Python | — | — | — |
@@ -334,7 +333,7 @@ Every feature in OPEN-VERSE must be tracked here so no capability is forgotten, 
 
 # OPEN-VERSE Auto-Update Rule — MANDATORY
 
-## Rule: Automatic App Updates on GitHub Push
+## Rule: Automatic App Updates on Version Tags (`v*`) & Manual Dispatch
 
 **This rule is mandatory and must be followed for all OPEN-VERSE releases.**
 
@@ -368,9 +367,9 @@ Whenever code changes are pushed to the `main` branch or a new git tag (`v*`) is
 - Download links must return HTTP 200 with the actual binary installer
 - SHA-256 checksums must be published alongside each download
 
-#### C. Update Distribution Gate (Mandatory)
+#### D. Update Distribution Gate (Mandatory)
 Before any release is considered complete:
-- All 4 binaries must install cleanly on fresh targets
+- All 5 targets (Windows `.exe`, macOS `.dmg`, Linux `.AppImage`, Android `.apk`, and unsigned iOS/iPadOS `.ipa`) must install cleanly on fresh targets
 - Website download links must return HTTP 200
 - Auto-updater must successfully detect and download the new version
 - SHA-256 verification must pass on all downloaded artifacts

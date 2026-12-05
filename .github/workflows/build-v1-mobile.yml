@@ -37,6 +37,7 @@ jobs:
           gh release upload v1.0.1 OPEN-VERSE-1.0.1.apk --clobber --repo naresh-cn2/open-verse-releases
 
   build-ios:
+    if: false
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4

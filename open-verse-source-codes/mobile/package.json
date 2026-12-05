@@ -27,6 +27,7 @@
     "check:fonts": "node scripts/checkBrandFonts.js"
   },
   "dependencies": {
+    "@dr.pogodin/react-native-fs": "^2.40.2",
     "@flyerhq/react-native-link-preview": "^1.6.0",
     "@gorhom/bottom-sheet": "^5.2.14",
     "@hookform/resolvers": "^3.10.0",

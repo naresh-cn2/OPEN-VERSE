@@ -24,10 +24,10 @@ jobs:
       - name: Install Desktop Dependencies
         working-directory: open-verse-source-codes/desktop
         run: |
-          cd server && yarn install --ignore-engines --frozen-lockfile || yarn install --ignore-engines
-          cd ../collector && yarn install --ignore-engines --frozen-lockfile || yarn install --ignore-engines
-          cd ../frontend && yarn install --ignore-engines --frozen-lockfile || yarn install --ignore-engines
-          cd .. && yarn install --ignore-engines --frozen-lockfile || yarn install --ignore-engines
+          cd server && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
+          cd ../collector && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
+          cd ../frontend && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
+          cd .. && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
 
       - name: Build Frontend
         working-directory: open-verse-source-codes/desktop/frontend
