@@ -1,0 +1,125 @@
+{
+  "name": "open-verse",
+  "version": "1.0.1",
+  "description": "OPEN-VERSE Desktop powered by CN2",
+  "main": "electron/main.js",
+    "type": "commonjs",
+  "author": "CN2",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mintplex-labs/anything-llm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mintplex-labs/anything-llm/issues"
+  },
+  "homepage": "https://github.com/mintplex-labs/anything-llm#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "jest",
+    "lint": "cd server && yarn lint && cd ../frontend && yarn lint && cd ../collector && yarn lint",
+    "lint:ci": "cd server && yarn lint:check && cd ../frontend && yarn lint:check && cd ../collector && yarn lint:check",
+    "setup": "cd server && yarn && cd ../collector && yarn && cd ../frontend && yarn && cd .. && yarn setup:envs && yarn prisma:setup && echo \"Please run yarn dev:server, yarn dev:collector, and yarn dev:frontend in separate terminal tabs.\"",
+    "setup:envs": "cp -n ./frontend/.env.example ./frontend/.env; cp -n ./server/.env.example ./server/.env.development; cp -n ./collector/.env.example ./collector/.env; cp -n ./docker/.env.example ./docker/.env; echo \"All ENV files copied!\n\"",
+    "dev:server": "cd server && yarn dev",
+    "dev:collector": "cd collector && yarn dev",
+    "dev:frontend": "cd frontend && yarn dev",
+    "dev": "npx concurrently \"yarn dev:server\" \"yarn dev:frontend\" \"yarn dev:collector\"",
+    "prisma:generate": "cd server && npx prisma generate",
+    "prisma:migrate": "cd server && npx prisma migrate dev --name init",
+    "prisma:seed": "cd server && npx prisma db seed",
+    "prisma:setup": "yarn prisma:generate && yarn prisma:migrate && yarn prisma:seed",
+    "prisma:reset": "node -e \"require('fs').writeFileSync('server/storage/anythingllm.db', '')\" && yarn prisma:migrate",
+    "prod:server": "cd server && yarn start",
+    "prod:frontend": "cd frontend && yarn build",
+    "build:frontend": "cd frontend && yarn build",
+    "build:dir": "electron-builder --dir",
+    "build": "yarn build:frontend && electron-builder",
+    "translations:verify": "cd frontend/src/locales && node verifyTranslations.mjs",
+    "translations:normalize": "cd frontend/src/locales && node normalizeEn.mjs && cd ../../.. && cd frontend && yarn lint && cd .. && yarn translations:verify",
+    "translations:prune": "cd frontend/src/locales && node findUnusedTranslations.mjs --delete && cd ../../../ && yarn translations:normalize",
+    "translations:create": "cd extras/translator && node index.mjs --all && cd ../../frontend && yarn lint && cd ../.."
+  },
+  "private": false,
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "jest": "^29.7.0",
+    "node-fetch": "^2.7.0"
+  },
+  "productName": "OPEN-VERSE",
+  "build": {
+    "appId": "dev.cn2.openverse",
+    "productName": "OPEN-VERSE",
+    "directories": {
+      "app": ".",
+      "buildResources": "assets/icons",
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "collector/**/*",
+      "frontend/dist/**/*",
+      "frontend/index.html",
+      "node_modules/**/*",
+      "package.json",
+      "prisma/**/*",
+      ".env"
+    ],
+    "extraFiles": [
+      {
+        "from": "assets/icons",
+        "to": "assets/icons",
+        "filter": ["**/*"]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "../../assets/icons/windows/icon.ico",
+      "publisherName": "CN2"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64"]
+        }
+      ],
+      "icon": "../../assets/icons/macos/icon.icns",
+      "extendInfo": {
+        "CFBundleDisplayName": "OPEN-VERSE",
+        "CFBundleName": "OPEN-VERSE"
+      }
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x86_64"]
+        }
+      ],
+      "icon": "../../assets/icons/linux/512x512.png",
+      "category": "Utility",
+      "desktop": {
+        "Name": "OPEN-VERSE",
+        "GenericName": "AI Assistant",
+        "Comment": "OPEN-VERSE Desktop powered by CN2"
+      }
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

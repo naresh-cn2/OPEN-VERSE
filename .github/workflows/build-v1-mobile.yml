@@ -1,4 +1,4 @@
-name: Build OPEN-VERSE v1.0.0 Mobile (Android & iOS)
+name: Build OPEN-VERSE v1.0.1 Mobile (Android & iOS)
 
 on:
   push:
@@ -21,25 +21,19 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Clone & Rebrand Mobile (Android)
-        run: |
-          rm -rf open-verse-source-codes/mobile
-          git clone --depth 1 https://github.com/Mintplex-Labs/anythingllm-mobile.git open-verse-source-codes/mobile
-          cp -R assets/icons/android/mipmap-* open-verse-source-codes/mobile/android/app/src/main/res/
-
       - name: Build Android Release APK
         working-directory: open-verse-source-codes/mobile
         run: |
           npm install --legacy-peer-deps || yarn install
           sed -i "s/signingConfig signingConfigs.release/signingConfig signingConfigs.debug/g" android/app/build.gradle
           cd android && ./gradlew assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk ../../../OPEN-VERSE-1.0.0.apk
+          cp app/build/outputs/apk/release/app-release.apk ../../../OPEN-VERSE-1.0.1.apk
 
-      - name: Upload Android APK to Staging Release
+      - name: Upload Android APK to Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v1.0.0-staging OPEN-VERSE-1.0.0.apk --clobber
+          gh release upload v1.0.1 OPEN-VERSE-1.0.1.apk --clobber --repo naresh-cn2/open-verse-releases
 
   build-ios:
     runs-on: macos-latest
@@ -48,13 +42,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Clone & Rebrand Mobile (iOS)
-        run: |
-          rm -rf open-verse-source-codes/mobile
-          git clone --depth 1 https://github.com/Mintplex-Labs/anythingllm-mobile.git open-verse-source-codes/mobile
-          mkdir -p open-verse-source-codes/mobile/ios/AnythingLLM/Images.xcassets/AppIcon.appiconset
-          cp -R assets/icons/ios/AppIcon.appiconset/* open-verse-source-codes/mobile/ios/AnythingLLM/Images.xcassets/AppIcon.appiconset/
 
       - name: Install JS & CocoaPods Dependencies
         working-directory: open-verse-source-codes/mobile
@@ -87,10 +74,10 @@ jobs:
           xcodebuild -workspace AnythingLLM.xcworkspace -scheme AnythingLLM -configuration Release -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO -archivePath build/OPEN-VERSE.xcarchive archive
           mkdir -p build/Payload
           cp -R build/OPEN-VERSE.xcarchive/Products/Applications/*.app build/Payload/
-          cd build && zip -r ../../../OPEN-VERSE-1.0.0-ios-unsigned.ipa Payload
+          cd build && zip -r ../../../OPEN-VERSE-1.0.1-ios-unsigned.ipa Payload
 
-      - name: Upload Unsigned IPA to Staging Release
+      - name: Upload Unsigned IPA to Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v1.0.0-staging OPEN-VERSE-1.0.0-ios-unsigned.ipa --clobber
+          gh release upload v1.0.1 OPEN-VERSE-1.0.1-ios-unsigned.ipa --clobber --repo naresh-cn2/open-verse-releases

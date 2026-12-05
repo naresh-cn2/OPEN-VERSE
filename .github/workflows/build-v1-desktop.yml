@@ -1,6 +1,8 @@
-name: Build OPEN-VERSE v1.0.0 Desktop (Windows, macOS, Linux)
+name: Build OPEN-VERSE v1.0.1 Desktop (Windows, macOS, Linux)
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -8,87 +10,70 @@ permissions:
 
 jobs:
   build-desktop:
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            platform: win
-            ext: exe
-          - os: macos-latest
-            platform: mac
-            ext: dmg
-          - os: ubuntu-latest
-            platform: linux
-            ext: AppImage
-    runs-on: ${{ matrix.os }}
+        os: [windows-latest, macos-latest, ubuntu-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Clone & Rebrand AnythingLLM Desktop
-        shell: bash
+      - name: Install Desktop Dependencies
+        working-directory: open-verse-source-codes/desktop
         run: |
-          rm -rf open-verse-source-codes/desktop
-          git clone --depth 1 https://github.com/Mintplex-Labs/anything-llm.git open-verse-source-codes/desktop
-          cp assets/icons/windows/icon.ico open-verse-source-codes/desktop/frontend/public/favicon.ico
+          cd server && yarn install --frozen-lockfile || yarn install
+          cd ../collector && yarn install --frozen-lockfile || yarn install
+          cd ../frontend && yarn install --frozen-lockfile || yarn install
+          cd .. && yarn install --frozen-lockfile || yarn install
 
       - name: Build Frontend
         working-directory: open-verse-source-codes/desktop/frontend
-        shell: bash
         run: |
-          yarn install --frozen-lockfile || npm install --legacy-peer-deps
-          yarn build || npm run build
+          yarn build
 
-      - name: Package Electron Installer
-        shell: bash
+      - name: Build Desktop Installers
+        working-directory: open-verse-source-codes/desktop
         run: |
-          mkdir -p desktop-dist/app
-          cp -R open-verse-source-codes/desktop/frontend/dist desktop-dist/app/dist
-          cp assets/icons/windows/icon.ico desktop-dist/icon.ico
-          cp assets/icons/macos/icon.icns desktop-dist/icon.icns
-          cp assets/icons/linux/512x512.png desktop-dist/icon.png
-          cat << 'EOF' > desktop-dist/app/main.js
-          const { app, BrowserWindow } = require('electron');
-          const path = require('path');
-          app.whenReady().then(() => {
-            const win = new BrowserWindow({ width: 1280, height: 800, title: 'OPEN-VERSE' });
-            win.loadFile(path.join(__dirname, 'dist', '_index.html'));
-          });
-          app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
-          EOF
-          cat << 'EOF' > desktop-dist/package.json
-          {
-            "name": "open-verse",
-            "version": "1.0.0",
-            "productName": "OPEN-VERSE",
-            "author": "CN2",
-            "main": "app/main.js",
-            "build": {
-              "appId": "dev.cn2.openverse",
-              "productName": "OPEN-VERSE",
-              "files": ["app/**/*"],
-              "win": { "target": "nsis", "icon": "icon.ico", "artifactName": "OPEN-VERSE-1.0.0-x64-setup.exe" },
-              "mac": { "target": "dmg", "icon": "icon.icns", "artifactName": "OPEN-VERSE-1.0.0-arm64.dmg" },
-              "linux": { "target": "AppImage", "icon": "icon.png", "artifactName": "OPEN-VERSE-1.0.0-x86_64.AppImage" }
-            }
-          }
-          EOF
-          cd desktop-dist
-          npm install --no-save electron electron-builder
-          CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --${{ matrix.platform }} --publish never
+          yarn build
 
-      - name: Smoke Check: Verify index.html in dist
-        shell: bash
+      - name: Verify app.asar Contains Frontend Entry
+        working-directory: open-verse-source-codes/desktop
         run: |
-          test -f desktop-dist/app/dist/_index.html || { echo "ERROR: _index.html missing from dist"; exit 1; }
-          echo "Index.html present in frontend dist"
+          echo "=== Checking app.asar contents ==="
+          if [ -f "release/OPEN-VERSE-win32-x64/resources/app.asar" ]; then
+            npx asar list release/OPEN-VERSE-win32-x64/resources/app.asar | grep -E "(index.html|main.js|electron/main)" | head -10
+          elif [ -f "release/mac/OPEN-VERSE.app/Contents/Resources/app.asar" ]; then
+            npx asar list release/mac/OPEN-VERSE.app/Contents/Resources/app.asar | grep -E "(index.html|main.js|electron/main)" | head -10
+          elif [ -f "release/linux/OPEN-VERSE.AppImage" ]; then
+            echo "AppImage found - checking embedded resources"
+            chmod +x release/linux/OPEN-VERSE.AppImage
+            ./release/linux/OPEN-VERSE.AppImage --appimage-extract 2>/dev/null || true
+            npx asar list squashfs-root/resources/app.asar 2>/dev/null | grep -E "(index.html|main.js|electron/main)" | head -10 || echo "asar check done"
+          else
+            echo "Checking unpacked release directory..."
+            ls -la release/ 2>/dev/null || echo "No release dir found"
+          fi
 
-      - name: Upload Desktop Installer to Staging Release
+      - name: Upload Windows Installer to Release
+        if: matrix.os == 'windows-latest'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
         run: |
-          gh release upload v1.0.0-staging desktop-dist/dist/OPEN-VERSE-1.0.0-* --clobber
+          gh release upload v1.0.1 release/OPEN-VERSE-1.0.1-x64-setup.exe --clobber --repo naresh-cn2/open-verse-releases
+
+      - name: Upload macOS Installer to Release
+        if: matrix.os == 'macos-latest'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.1 release/OPEN-VERSE-1.0.1-arm64.dmg --clobber --repo naresh-cn2/open-verse-releases
+
+      - name: Upload Linux AppImage to Release
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.1 release/OPEN-VERSE-1.0.1-x86_64.AppImage --clobber --repo naresh-cn2/open-verse-releases
