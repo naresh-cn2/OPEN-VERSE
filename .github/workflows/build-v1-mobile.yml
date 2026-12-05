@@ -56,6 +56,14 @@ jobs:
           mkdir -p open-verse-source-codes/mobile/ios/AnythingLLM/Images.xcassets/AppIcon.appiconset
           cp -R assets/icons/ios/AppIcon.appiconset/* open-verse-source-codes/mobile/ios/AnythingLLM/Images.xcassets/AppIcon.appiconset/
 
+      - name: Install JS & CocoaPods Dependencies
+        working-directory: open-verse-source-codes/mobile
+        run: |
+          npm install --legacy-peer-deps || yarn install
+          cd ios
+          rm -f Podfile.lock
+          RCT_NEW_ARCH_ENABLED=1 pod install --repo-update
+
       - name: Build Unsigned iOS Archive & Package IPA
         working-directory: open-verse-source-codes/mobile/ios
         run: |
