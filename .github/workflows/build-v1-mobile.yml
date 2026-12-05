@@ -62,7 +62,8 @@ jobs:
           npm install --legacy-peer-deps || yarn install
           cd ios
           rm -f Podfile.lock
-          ruby -e "content = File.read('Podfile'); content = "ENV['RCT_NEW_ARCH_ENABLED'] = '1'\n" + content unless content.include?("RCT_NEW_ARCH_ENABLED"); File.write('Podfile', content)"
+          # Set RCT_NEW_ARCH_ENABLED=1 in Podfile for Reanimated compatibility
+          echo "ENV['RCT_NEW_ARCH_ENABLED'] = '1'" | cat - Podfile > Podfile.tmp && mv Podfile.tmp Podfile
           perl -i -pe 's/config = use_native_modules!/\$new_arch_enabled = true\nuse_native_modules!/' Podfile
           pod install --repo-update
 
