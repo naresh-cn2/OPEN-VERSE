@@ -62,7 +62,8 @@ jobs:
           npm install --legacy-peer-deps || yarn install
           cd ios
           rm -f Podfile.lock
-          sed -i '' 's/use_native_modules!/use_native_modules!(:new_arch_enabled => true)/' Podfile
+          export RCT_NEW_ARCH_ENABLED=1
+          sed -i '' 's/use_native_modules!/config = use_native_modules!/' Podfile
           pod install --repo-update
 
       - name: Build Unsigned iOS Archive & Package IPA
