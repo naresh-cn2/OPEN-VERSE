@@ -1,6 +1,6 @@
 import DeviceInfo from "react-native-device-info";
 import { useEffect, useState } from "react";
-import { Linking, Text, TouchableOpacity, View, ActivityIndicator } from "react-native";
+import { Linking, Text, TouchableOpacity, View, ActivityIndicator, Alert } from "react-native";
 import { WarningCircle, RefreshCw } from "phosphor-react-native";
 import semver from "semver";
 import AwaitableAlert from "@/components/AwaitableAlert";
@@ -13,61 +13,61 @@ export default function ApkVersion() {
   const deviceVersion = DeviceInfo.getVersion();
   const [isOnLatestVersion, setIsOnLatestVersion] = useState<boolean>(true);
   const [remoteVersion, setRemoteVersion] = useState<string>(deviceVersion);
+  const [remoteUrl, setRemoteUrl] = useState<string>("");
   const [checking, setChecking] = useState<boolean>(false);
 
-  useEffect(() => {
-    const fetchRemoteVersion = async () => {
-      try {
-        await fetch(PATHS.remote_version_url, {
-          method: "GET",
-          headers: { "Content-Type": "application/json" },
-        })
-          .then(res => {
-            if (!res.ok) throw new Error("Failed to fetch remote version");
-            return res.json();
-          })
-          .then(data => {
-            const remoteVer = data?.version ? sanitizeVersion(data.version) : "0.0.0";
-            if (!semver.valid(remoteVer)) throw new Error("Invalid remote version");
-            if (semver.lt(deviceVersion, remoteVer)) {
-              setIsOnLatestVersion(false);
-              setRemoteVersion(remoteVer);
-            } else {
-              setIsOnLatestVersion(true);
-              setRemoteVersion(deviceVersion);
-            }
-          });
-      } catch (error) {
-        console.error("fetchRemoteVersion:", error);
+  async function fetchLatestManifest() {
+    try {
+      const res = await fetch(PATHS.remote_version_url, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      });
+      if (!res.ok) throw new Error("Failed to fetch remote version");
+      const data = await res.json();
+      if (data?.version && data?.platforms?.android?.url) {
+        const remoteVer = sanitizeVersion(data.version);
+        if (semver.valid(remoteVer)) {
+          setRemoteVersion(remoteVer);
+          setRemoteUrl(data.platforms.android.url);
+          if (semver.lt(deviceVersion, remoteVer)) {
+            setIsOnLatestVersion(false);
+          } else {
+            setIsOnLatestVersion(true);
+          }
+        }
       }
-    };
-    fetchRemoteVersion();
+    } catch (error) {
+      console.error("fetchLatestManifest:", error);
+    }
+  }
+
+  useEffect(() => {
+    fetchLatestManifest();
   }, []);
 
   async function handleCheckUpdate() {
     setChecking(true);
     try {
       await checkForOpenVerseUpdate();
-      // Re-fetch to refresh UI state
-      const res = await fetch(PATHS.remote_version_url, {
-        method: "GET",
-        headers: { "Content-Type": "application/json" },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const remoteVer = data?.version ? sanitizeVersion(data.version) : deviceVersion;
-        if (semver.lt(deviceVersion, remoteVer)) {
-          setIsOnLatestVersion(false);
-          setRemoteVersion(remoteVer);
-        } else {
-          setIsOnLatestVersion(true);
-          setRemoteVersion(deviceVersion);
-        }
-      }
+      await fetchLatestManifest();
     } catch {
       // checkForOpenVerseUpdate already shows its own alert
     } finally {
       setChecking(false);
+    }
+  }
+
+  async function handleUpdate() {
+    if (!remoteUrl) return;
+    if (Linking.canOpenURL) {
+      try {
+        const canOpen = await Linking.canOpenURL(remoteUrl);
+        if (canOpen) {
+          void Linking.openURL(remoteUrl);
+        }
+      } catch {
+        void Linking.openURL(remoteUrl);
+      }
     }
   }
 
@@ -109,11 +109,13 @@ export default function ApkVersion() {
         <TouchableOpacity
           className="flex flex-row items-center gap-1 px-3 py-1.5 rounded-lg border border-amber-500/30 bg-amber-900/20"
           onPress={async () => {
-            await AwaitableAlert(
+            await Alert.alert(
               t("settings.version.update_available_title"),
               t("settings.version.update_available_message", { version: remoteVersion }),
-              { text: t("settings.version.go_to_app_store"), onPress: () => { Linking.openURL(PATHS.google_play_store) } },
-              { text: t("common.cancel"), onPress: () => { }, style: "cancel" },
+              [
+                { text: t("settings.version.download_update"), onPress: handleUpdate },
+                { text: t("common.cancel"), onPress: () => {}, style: "cancel" },
+              ],
             );
           }}
           disabled={checking}

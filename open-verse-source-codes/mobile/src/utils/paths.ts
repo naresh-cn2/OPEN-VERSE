@@ -17,6 +17,5 @@ export const PATHS = {
   connect_to_instance: 'ConnectToInstance',
 
   remote_version_url: 'https://openvers.vercel.app/latest.json',
-  google_play_store: 'https://play.google.com/store/apps/details?id=dev.cn2.openverse',
   github_new_issue: 'https://github.com/Mintplex-Labs/anythingllm-mobile/issues/new',
 };

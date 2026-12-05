@@ -156,7 +156,8 @@
       "go_to_app_store": "Go to app store",
       "up_to_date": "Up to date",
       "available": "available",
-      "tap_to_update": "Tap to update"
+      "tap_to_update": "Tap to update",
+      "download_update": "Download & Update"
     },
     "telemetry": {
       "enabled_toast": "Anonymous telemetry enabled",
