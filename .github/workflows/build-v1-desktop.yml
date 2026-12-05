@@ -39,9 +39,4 @@ jobs:
         run: |
           yarn build
 
-      - name: Verify app.asar Contains Frontend Entry
-        working-directory: open-verse-source-codes/desktop
-        run: |
-          echo "=== Checking app.asar contents ==="
-          ls -la release/ 2>/dev/null || echo "No release dir found"
-          npx asar list release/*/resources/app.asar 2>/dev/null | grep -E "(index.html|main.js|electron/main)" | head -10 || echo "asar check done"
+
