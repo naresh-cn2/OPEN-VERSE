@@ -41,7 +41,7 @@ jobs:
       - name: Upload Linux AppImage as artifact
         continue-on-error: true
         working-directory: open-verse-source-codes/desktop
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         with:
           name: OPEN-VERSE-1.0.1-linux-appimage
           path: release/OPEN-VERSE-1.0.1.AppImage
