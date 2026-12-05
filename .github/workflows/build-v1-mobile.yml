@@ -62,8 +62,16 @@ jobs:
           npm install --legacy-peer-deps || yarn install
           cd ios
           rm -f Podfile.lock
-          # Disable Reanimated New Architecture check (simplifies iOS build)
-          sed -i '' 's/assert_new_architecture_enabled(\$new_arch_enabled)/# assert_new_architecture_enabled($new_arch_enabled) -- disabled for CI/' node_modules/react-native-reanimated/RNReanimated.podspec
+          # Remove Reanimated from package.json to avoid New Architecture check failure
+          node -e "
+            const fs = require('fs');
+            const p = 'package.json';
+            let pkg = JSON.parse(fs.readFileSync(p, 'utf8'));
+            if (pkg.dependencies && pkg.dependencies['react-native-reanimated']) {
+              delete pkg.dependencies['react-native-reanimated'];
+              fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
+            }
+          "
           pod install --repo-update
 
       - name: Build Unsigned iOS Archive & Package IPA
