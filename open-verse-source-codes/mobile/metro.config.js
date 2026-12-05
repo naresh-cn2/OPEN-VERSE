@@ -40,4 +40,15 @@ const configOptions = {
 };
 
 const config = mergeConfig(getDefaultConfig(__dirname), configOptions);
-module.exports = withNativeWind(config, { input: './global.css' });
+const wrappedConfig = withNativeWind(config, { input: './global.css' });
+module.exports = {
+  ...wrappedConfig,
+  resolver: {
+    ...wrappedConfig.resolver,
+    extraNodeModules: {
+      ...(wrappedConfig.resolver?.extraNodeModules || {}),
+      account: path.resolve(MONOREPO_ROOT, 'account'),
+      '@dr.pogodin/react-native-fs': path.resolve(__dirname, 'src/utils/rnfs-stub'),
+    },
+  },
+};

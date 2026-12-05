@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import { CheckCircle2, Clock, RefreshCw, ShieldCheck, Terminal } from "@phosphor-icons/react";
+import { CheckCircle2, Clock, Refresh, ShieldCheck, Terminal } from "@phosphor-icons/react";
 import { checkForOpenVerseUpdate } from "@/utils/openVerseUpdater";
 
 export default function Settings() {
@@ -91,7 +91,7 @@ export default function Settings() {
               </div>
               <div className="flex items-center justify-between p-3 rounded-lg border border-white/5 bg-zinc-800/50">
                 <div className="flex items-center gap-3">
-                  <RefreshCw size={16} color="#zinc-400" />
+                  <Refresh size={16} color="#zinc-400" />
                   <span className="text-zinc-300 text-sm">{t("settings.about.version", { defaultValue: "Version" })}</span>
                 </div>
                 <span className="text-sm font-mono text-zinc-100">v{APP_VERSION}</span>
@@ -121,7 +121,7 @@ export default function Settings() {
                 {checking ? (
                   <Clock size={14} color="#zinc-400" spin />
                 ) : (
-                  <RefreshCw size={14} color="#zinc-400" />
+                  <Refresh size={14} color="#zinc-400" />
                 )}
                 <span>{checking ? t("common.checking", { defaultValue: "Checking…" }) : t("settings.about.check_for_updates", { defaultValue: "Check for updates" })}</span>
               </button>
