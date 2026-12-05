@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import { CheckCircle2, Clock, ArrowClockwise, ShieldCheck, Terminal } from "@phosphor-icons/react";
+import { Check, Clock, ArrowClockwise, ShieldCheck, Terminal } from "@phosphor-icons/react";
 import { checkForOpenVerseUpdate } from "@/utils/openVerseUpdater";
 
 export default function Settings() {
@@ -128,7 +128,7 @@ export default function Settings() {
             </div>
             {updateAvailable && (
               <div className="mt-4 p-4 rounded-lg border border-amber-500/30 bg-amber-900/20">
-                <CheckCircle2 size={16} color="#fbbf24" />
+                <Check size={16} color="#fbbf24" />
                 <span className="ml-2 text-amber-400 text-sm font-medium">
                   {t("settings.about.update_available", { defaultValue: `Version {remoteVersion} is available.` }).replace("{remoteVersion}", remoteVersion || "")}
                 </span>
