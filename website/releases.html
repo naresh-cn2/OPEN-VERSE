@@ -6,28 +6,18 @@
   <title>Releases | OPEN-VERSE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="bg-canvas"></canvas>
-  <div class="nebula-glow"></div>
-
   <header class="site-nav">
     <div class="nav-inner">
       <a href="index.html" class="brand-link">
-        <svg width="34" height="22" viewBox="0 0 64 36" fill="none">
-          <defs>
-            <linearGradient id="infGrad" x1="0" y1="0" x2="64" y2="36" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#22d3ee" />
-              <stop offset="50%" stop-color="#3b82f6" />
-              <stop offset="100%" stop-color="#a855f7" />
-            </linearGradient>
-          </defs>
-          <path d="M18 8C11.373 8 6 12.477 6 18C6 23.523 11.373 28 18 28C25.5 28 30.5 18 32 18C33.5 18 38.5 8 46 8C52.627 8 58 12.477 58 18C58 23.523 52.627 28 46 28C38.5 28 33.5 18 32 18C30.5 18 25.5 8 18 8Z" stroke="url(#infGrad)" stroke-width="4.5" stroke-linecap="round"/>
-        </svg>
+        <svg class="brand-mark" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M18 8C11.373 8 6 12.477 6 18C6 23.523 11.373 28 18 28C25.5 28 30.5 18 32 18C33.5 18 38.5 8 46 8C52.627 8 58 12.477 58 18C58 23.523 52.627 28 46 28C38.5 28 33.5 18 32 18C30.5 18 25.5 8 18 8Z" stroke="#e8eaed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
         <div>
-          <span class="brand-title">OPEN-VERSE</span>
+          <span class="brand-text">OPEN-VERSE</span>
           <span class="brand-sub">by CN2</span>
         </div>
       </a>
@@ -42,37 +32,64 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="download.html" class="btn-primary nav-cta">Download v3.0.0</a>
+        <a href="download.html" class="btn btn-primary nav-cta">Download v1.0.0</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
       </div>
     </div>
   </header>
 
   <main class="site-main">
-    
     <section class="section">
       <div class="section-header">
-        <h2>Latest Releases</h2>
+        <h2>Releases</h2>
         <p>Verified release history from GitHub</p>
       </div>
-      <div class="card-3d">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
-          <h3>OPEN-VERSE v3.0.0 <span class="pill-badge" style="margin-left:8px;">Latest</span></h3>
-          <a href="https://github.com/naresh-cn2/open-verse-releases/releases/tag/v3.0.0" target="_blank" class="btn-secondary">View on GitHub →</a>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><svg class="card-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M11 4v10M11 14l-3 3M11 14l3 3" stroke="#3b82f6" stroke-width="1.2" stroke-linecap="round"/>
+</svg></div>
+          <h3>OPEN-VERSE v1.0.0 <span class="pill">Latest</span></h3>
+          <a href="https://github.com/naresh-cn2/open-verse-releases/releases/tag/v1.0.0" target="_blank" class="btn btn-sm">View on GitHub</a>
         </div>
-        <ul class="release-list">
-          <li>Full CN2 rebrand across desktop, CLI, and mobile.</li>
-          <li>Verified native binaries for Windows (`.exe`), macOS (`.dmg`), Linux (`.deb`), and Android (`.apk`).</li>
-          <li>Unified 14-phase architecture &amp; 3-way smart model routing roadmap.</li>
-        </ul>
+        <table class="release-table">
+          <thead>
+            <tr>
+              <th style="width:28%">Platform</th>
+              <th style="width:52%">File</th>
+              <th style="width:20%">Checksum (SHA-256)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Windows</td>
+              <td>OPEN-VERSE-1.0.0-x64-setup.exe</td>
+              <td class="mono">67bb2fbe9707355d52c1a9890909f1f02a20700e750e9cf7d0dc6d3ce23b33f3</td>
+            </tr>
+            <tr>
+              <td>macOS</td>
+              <td>OPEN-VERSE-1.0.0_aarch64.dmg</td>
+              <td class="mono">622d7407e1bb78fc644b08f8c48ac43f94b83c772141c4555d0b70649d58620e</td>
+            </tr>
+            <tr>
+              <td>Linux</td>
+              <td>OPEN-VERSE-1.0.0_amd64.deb</td>
+              <td class="mono">1dc02902242fb7d9f48a1f97323182252a576f67e8bf7b25896509c55a2e508f</td>
+            </tr>
+            <tr>
+              <td>Android</td>
+              <td>open-verse-mobile.apk</td>
+              <td class="mono">66908b04280966001166ecc36c455dd0b771baed89cd9a31985d638ab9f770ea</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
-    
   </main>
 
   <footer class="site-footer">
-    <div><strong>OPEN-VERSE</strong> • Powered by CN2 • Built by CN2</div>
-    <div class="muted">MIT License • © 2026 OPEN-VERSE</div>
+    <div>OPEN-VERSE &bull; by CN2</div>
+    <div class="muted">MIT License &bull; &copy; 2026 OPEN-VERSE</div>
   </footer>
 
   <script src="script.js"></script>
