@@ -62,6 +62,10 @@ jobs:
           npm install --legacy-peer-deps || yarn install
           cd ios
           rm -f Podfile.lock
+          # Enable New Architecture for Reanimated compatibility
+          sed -i '' '1i\
+export RCT_NEW_ARCH_ENABLED = true
+' Podfile
           RCT_NEW_ARCH_ENABLED=1 pod install --repo-update
 
       - name: Build Unsigned iOS Archive & Package IPA
