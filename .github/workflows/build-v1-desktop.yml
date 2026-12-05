@@ -43,16 +43,5 @@ jobs:
         working-directory: open-verse-source-codes/desktop
         run: |
           echo "=== Checking app.asar contents ==="
-          if [ -f "release/OPEN-VERSE-win32-x64/resources/app.asar" ]; then
-            npx asar list release/OPEN-VERSE-win32-x64/resources/app.asar | grep -E "(index.html|main.js|electron/main)" | head -10
-          elif [ -f "release/mac/OPEN-VERSE.app/Contents/Resources/app.asar" ]; then
-            npx asar list release/mac/OPEN-VERSE.app/Contents/Resources/app.asar | grep -E "(index.html|main.js|electron/main)" | head -10
-          elif [ -f "release/linux/OPEN-VERSE.AppImage" ]; then
-            echo "AppImage found - checking embedded resources"
-            chmod +x release/linux/OPEN-VERSE.AppImage
-            ./release/linux/OPEN-VERSE.AppImage --appimage-extract 2>/dev/null || true
-            npx asar list squashfs-root/resources/app.asar 2>/dev/null | grep -E "(index.html|main.js|electron/main)" | head -10 || echo "asar check done"
-          else
-            echo "Checking unpacked release directory..."
-            ls -la release/ 2>/dev/null || echo "No release dir found"
-          fi
+          ls -la release/ 2>/dev/null || echo "No release dir found"
+          npx asar list release/*/resources/app.asar 2>/dev/null | grep -E "(index.html|main.js|electron/main)" | head -10 || echo "asar check done"
