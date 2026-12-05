@@ -72,6 +72,9 @@ jobs:
               fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
             }
           "
+          # Fix Podfile: use_native_modules!() without invalid :new_arch_enabled argument
+          sed -i '' 's/use_native_modules!.*/config = use_native_modules!/' Podfile
+          export RCT_NEW_ARCH_ENABLED=1
           pod install --repo-update
 
       - name: Build Unsigned iOS Archive & Package IPA
