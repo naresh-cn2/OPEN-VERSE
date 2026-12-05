@@ -23,26 +23,20 @@ jobs:
 
       - name: Clone real upstream Mintplex-Labs anything-llm desktop source
         run: |
-          git clone --depth 1 https://github.com/Mintplex-Labs/anything-llm.git /tmp/upstream-desktop
-          if [ "$RUNNER_OS" = "Windows" ]; then
-            robocopy /E /XJ /NFL /NDL /NP /Q /tmp/upstream-desktop/ . || true
-          else
-            cp -r /tmp/upstream-desktop/* .
-          fi
-          rm -rf /tmp/upstream-desktop
+          git clone --depth 1 https://github.com/Mintplex-Labs/anything-llm.git desktop-src
 
       - name: Apply OPEN-VERSE rebrand + updater patches
         run: |
-          cp -r .github/patches/desktop/electron electron
-          cp .github/patches/desktop/package.json package.json
-          cp .github/patches/desktop/frontend/index.html frontend/index.html
-          mkdir -p assets/icons/windows assets/icons/macos assets/icons/linux
-          cp .github/patches/desktop/icons/linux/512x512.png assets/icons/linux/512x512.png 2>/dev/null || true
-          cp .github/patches/desktop/icons/windows/icon.ico assets/icons/windows/icon.ico 2>/dev/null || true
-          cp .github/patches/desktop/icons/macos/icon.icns assets/icons/macos/icon.icns 2>/dev/null || true
+          cp -r .github/patches/desktop/electron desktop-src/electron
+          cp .github/patches/desktop/package.json desktop-src/package.json
+          cp .github/patches/desktop/frontend/index.html desktop-src/frontend/index.html
+          mkdir -p desktop-src/assets/icons/windows desktop-src/assets/icons/macos desktop-src/assets/icons/linux
+          cp .github/patches/desktop/icons/linux/512x512.png desktop-src/assets/icons/linux/512x512.png 2>/dev/null || true
+          cp .github/patches/desktop/icons/windows/icon.ico desktop-src/assets/icons/windows/icon.ico 2>/dev/null || true
+          cp .github/patches/desktop/icons/macos/icon.icns desktop-src/assets/icons/macos/icon.icns 2>/dev/null || true
 
       - name: Install Desktop Dependencies
-        working-directory: .
+        working-directory: desktop-src
         run: |
           cd server && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
           cd ../collector && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
@@ -50,11 +44,12 @@ jobs:
           cd .. && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
 
       - name: Build Frontend
-        working-directory: frontend
+        working-directory: desktop-src/frontend
         run: |
           yarn build
 
       - name: Build Desktop Installers
+        working-directory: desktop-src
         run: |
           yarn build:desktop
 
@@ -62,11 +57,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: desktop-binaries-${{ matrix.os }}
-          path: release/
+          path: desktop-src/release/
           retention-days: 5
 
       - name: Upload to Release (continue on error)
         continue-on-error: true
+        working-directory: desktop-src
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -79,5 +75,3 @@ jobs:
           if [ -f "release/OPEN-VERSE-1.0.2.AppImage" ]; then
             gh release upload v1.0.2 "release/OPEN-VERSE-1.0.2.AppImage" --clobber --repo naresh-cn2/open-verse-releases || true
           fi
-
-
