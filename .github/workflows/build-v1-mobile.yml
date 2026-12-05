@@ -98,7 +98,8 @@ jobs:
           fi
           cd ios
           rm -f Podfile.lock
-          sed -i '' "s/ENV\['RCT_NEW_ARCH_ENABLED'\] = '0'/ENV['RCT_NEW_ARCH_ENABLED'] = '1'/g" Podfile
+          plutil -replace IPHONEOS_DEPLOYMENT_TARGET -string "15.0" open-verse-source-codes/mobile/ios/AnythingLLM.xcodeproj/project.pbxproj 2>/dev/null || true
+          sed -i '' "s/ENV['RCT_NEW_ARCH_ENABLED'] = '0'/ENV['RCT_NEW_ARCH_ENABLED'] = '1'/g" Podfile
           sed -i '' "s/prepare_react_native_project!/prepare_react_native_project!\npod 'GoogleUtilities', :modular_headers => true\npod 'FirebaseCore', :modular_headers => true\npod 'FirebaseCoreInternal', :modular_headers => true\npod 'FirebaseCoreExtension', :modular_headers => true\npod 'FirebaseInstallations', :modular_headers => true\npod 'GoogleDataTransport', :modular_headers => true\npod 'nanopb', :modular_headers => true/g" Podfile
           RCT_NEW_ARCH_ENABLED=1 pod install --repo-update
           sed -i '' -E 's/#[[:space:]]*define[[:space:]]+FMT_USE_CONSTEVAL[[:space:]]+1/#define FMT_USE_CONSTEVAL 0/g' Pods/fmt/include/fmt/*.h 2>/dev/null || true
