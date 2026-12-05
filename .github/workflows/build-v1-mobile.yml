@@ -75,8 +75,8 @@ jobs:
           "
           # Fix Podfile: use_native_modules!() without any arguments
           sed -i '' 's/use_native_modules!.*/use_native_modules!()/' Podfile
-          # Set deployment target to 15.0 (Xcode 26 requires min 12.0)
-          sed -i '' 's/platform :ios, .*/platform :ios, '''15.0'''/' Podfile
+          # Set deployment target to 15.1 (React Native 0.81.6 requires iOS 15.1+)
+          sed -i '' 's/platform :ios, .*/platform :ios, '''15.1'''/' Podfile
           # Add use_modular_headers! for Swift Firebase pods
           echo 'use_modular_headers!' >> Podfile
           pod install --repo-update
