@@ -38,12 +38,12 @@ jobs:
         run: |
           yarn build
 
-      - name: Upload Linux AppImage as artifact
+      - name: Upload Linux AppImage to Release
         continue-on-error: true
         working-directory: open-verse-source-codes/desktop
-        uses: actions/upload-artifact@v3
-        with:
-          name: OPEN-VERSE-1.0.1-linux-appimage
-          path: release/OPEN-VERSE-1.0.1.AppImage
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.1 release/OPEN-VERSE-1.0.1.AppImage --clobber --repo naresh-cn2/open-verse-releases
 
 
