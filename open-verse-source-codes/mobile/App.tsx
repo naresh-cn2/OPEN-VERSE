@@ -41,7 +41,7 @@ import {
   switchAccount as mobileSwitchAccount,
   signIn as mobileSignIn,
   onAuthChange as mobileOnAuthChange,
-} from 'account/mobile';
+} from '../../account/mobile';
 
 // Auth state for the mobile app gate
 let mobileAuthReady = false;
