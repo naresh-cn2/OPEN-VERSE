@@ -24,7 +24,11 @@ jobs:
       - name: Clone real upstream Mintplex-Labs anything-llm desktop source
         run: |
           git clone --depth 1 https://github.com/Mintplex-Labs/anything-llm.git /tmp/upstream-desktop
-          cp -r /tmp/upstream-desktop/* .
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            robocopy /E /XJ /NFL /NDL /NP /Q /tmp/upstream-desktop/ . || true
+          else
+            cp -r /tmp/upstream-desktop/* .
+          fi
           rm -rf /tmp/upstream-desktop
 
       - name: Apply OPEN-VERSE rebrand + updater patches
