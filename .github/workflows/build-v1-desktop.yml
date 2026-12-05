@@ -29,9 +29,7 @@ jobs:
 
       - name: Apply OPEN-VERSE rebrand + updater patches
         run: |
-          cp .github/patches/desktop/electron/main.js electron/main.js
-          cp .github/patches/desktop/electron/preload.js electron/preload.js
-          cp .github/patches/desktop/electron/auto-updater.js electron/auto-updater.js
+          cp -r .github/patches/desktop/electron electron
           cp .github/patches/desktop/package.json package.json
           cp .github/patches/desktop/frontend/index.html frontend/index.html
           mkdir -p assets/icons/windows assets/icons/macos assets/icons/linux
