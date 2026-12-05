@@ -76,4 +76,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v1.0.1 release/OPEN-VERSE-1.0.1-x86_64.AppImage --clobber --repo naresh-cn2/open-verse-releases
+          APPIMAGE=$(ls release/*.AppImage 2>/dev/null || ls release/linux/*.AppImage 2>/dev/null)
+          echo "Found AppImage: $APPIMAGE"
+          gh release upload v1.0.1 "$APPIMAGE" --clobber --repo naresh-cn2/open-verse-releases
