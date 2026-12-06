@@ -31,7 +31,7 @@ jobs:
           npm install --legacy-peer-deps || yarn install
           chmod +x android/gradlew
           sed -i "s/signingConfig signingConfigs.release/signingConfig signingConfigs.debug/g" android/app/build.gradle
-          cd android && ./gradlew assembleRelease --no-daemon -Porg.gradle.jvmargs='-Xmx2g'
+          cd android && for i in 1 2 3; do ./gradlew assembleRelease --no-daemon -Porg.gradle.jvmargs='-Xmx2g' && break || (echo "Retry $i in 30s..." && sleep 30); done
           cp app/build/outputs/apk/release/app-release.apk ../../OPEN-VERSE-1.0.2.apk
 
       - name: Upload Android APK as artifact
