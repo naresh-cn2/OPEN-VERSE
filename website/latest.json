@@ -3,7 +3,7 @@
   "releaseNotes": "OPEN-VERSE v1.0.2 — Full rebrand to OPEN-VERSE across all platforms, OPEN-VERSE infinity icons, and in-app auto-updater with direct release downloads.",
   "platforms": {
     "windows": {
-      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.2/OPEN-VERSE%20Setup%201.0.2.exe"
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.2/OPEN-VERSE-1.0.2-x64-setup.exe"
     },
     "macos": {
       "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.2/OPEN-VERSE-1.0.2-arm64.dmg"
