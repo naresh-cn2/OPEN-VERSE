@@ -23,18 +23,16 @@ jobs:
 
       - name: Clone real upstream Mintplex-Labs anythingllm-mobile source
         run: |
-          git clone --depth 1 https://github.com/Mintplex-Labs/anythingllm-mobile.git /tmp/upstream-mobile
-          cp -r /tmp/upstream-mobile/* .
-          rm -rf /tmp/upstream-mobile
+          git clone --depth 1 https://github.com/Mintplex-Labs/anythingllm-mobile.git mobile-src
 
       - name: Build Android Release APK
-        working-directory: .
+        working-directory: mobile-src
         run: |
           npm install --legacy-peer-deps || yarn install
           chmod +x android/gradlew
           sed -i "s/signingConfig signingConfigs.release/signingConfig signingConfigs.debug/g" android/app/build.gradle
-          cd android && ./gradlew assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk ../../../OPEN-VERSE-1.0.2.apk
+          cd android && ./gradlew assembleRelease --no-daemon -Porg.gradle.jvmargs='-Xmx2g'
+          cp app/build/outputs/apk/release/app-release.apk ../../OPEN-VERSE-1.0.2.apk
 
       - name: Upload Android APK as artifact
         uses: actions/upload-artifact@v4
