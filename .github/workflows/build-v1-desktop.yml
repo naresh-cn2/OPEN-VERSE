@@ -44,9 +44,14 @@ jobs:
           # development tooling (eslint, flow-bin, ...) to keep the download
           # small. Everything the app needs at runtime is a production
           # dependency, prisma included.
-          cd server && yarn install --production --ignore-engines --ignore-scripts --frozen-lockfile || true
-          cd ../collector && yarn install --production --ignore-engines --ignore-scripts --frozen-lockfile || true
-          du -sh server/node_modules collector/node_modules
+          # Run each install in a subshell so the working directory of this
+          # step stays at the desktop root (a plain `cd` would leave it in
+          # collector/ and break the relative paths below).
+          ( cd server && yarn install --production --ignore-engines --ignore-scripts --frozen-lockfile ) \
+            || echo "::warning::Could not prune the server development dependencies"
+          ( cd collector && yarn install --production --ignore-engines --ignore-scripts --frozen-lockfile ) \
+            || echo "::warning::Could not prune the collector development dependencies"
+          du -sh ./server/node_modules ./collector/node_modules
 
       - name: Generate Prisma Client
         working-directory: open-verse-source-codes/desktop/server
@@ -104,6 +109,17 @@ jobs:
           "$APPIMAGE" --appimage-extract > /dev/null
           BIN=$(find squashfs-root -maxdepth 1 -type f \( -name 'OPEN-VERSE*' -o -name 'open-verse*' -o -name 'anything-llm*' \) | head -n 1)
           echo "Smoke testing $BIN"
+          # The packaged server and collector need their production
+          # dependencies inside the bundle, otherwise the app dies on boot
+          # with "Cannot find module 'dotenv'".
+          for dep in server/node_modules/dotenv collector/node_modules/dotenv server/node_modules/@prisma/client; do
+            if ! find squashfs-root -type d -path "*/resources/app/$dep" | grep -q .; then
+              echo "::error::Packaged app is missing $dep"
+              find squashfs-root -maxdepth 4 -type d -name resources
+              exit 1
+            fi
+            echo "found $dep"
+          done
           xvfb-run -a "$BIN" --no-sandbox --disable-gpu > /tmp/openverse.log 2>&1 &
           for i in $(seq 1 90); do
             if curl -sf http://localhost:3001/ping > /tmp/ping.json 2>/dev/null; then

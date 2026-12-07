@@ -19,6 +19,30 @@ ENV['RCT_NEW_ARCH_ENABLED'] = '0'
 target 'AnythingLLM' do
   config = use_native_modules!
 
+  # Firebase ships Swift pods that cannot be integrated into a static
+  # library build unless they expose Clang modules, so they need modular
+  # headers. A blanket `use_modular_headers!` would also turn on modular
+  # headers for every React Native pod, and RN's own pods share header
+  # directories (React-jsitooling and React-RuntimeCore both use
+  # "react/runtime"), which makes CocoaPods emit two module maps declaring
+  # `module react_runtime`. Clang then rejects the build with
+  # "Redefinition of module 'react_runtime'" or "Umbrella for module
+  # 'react_runtime' already covers this directory".
+  # See facebook/react-native#44502 and expo/expo#29004.
+  # Scoping modular headers to the Firebase / GoogleUtilities chain keeps
+  # Swift happy without touching React Native's own pods.
+  pod 'FirebaseCore', :modular_headers => true
+  pod 'FirebaseCoreExtension', :modular_headers => true
+  pod 'FirebaseCoreInternal', :modular_headers => true
+  pod 'FirebaseCrashlytics', :modular_headers => true
+  pod 'FirebaseInstallations', :modular_headers => true
+  pod 'FirebaseRemoteConfigInterop', :modular_headers => true
+  pod 'FirebaseSessions', :modular_headers => true
+  pod 'GoogleDataTransport', :modular_headers => true
+  pod 'GoogleUtilities', :modular_headers => true
+  pod 'nanopb', :modular_headers => true
+  pod 'PromisesSwift', :modular_headers => true
+
   use_react_native!(
     :path => config[:reactNativePath],
     # An absolute path to your application root.
