@@ -19,7 +19,7 @@ class Weaviate extends VectorDatabase {
    */
   static className(namespace) {
     const name = camelCase(namespace);
-    return /^[A-Za-z]/.test(name) ? name : `AnythingLLM${name}`;
+    return /^[A-Za-z]/.test(name) ? name : `OPEN-VERSE${name}`;
   }
 
   constructor() {
@@ -235,7 +235,7 @@ class Weaviate extends VectorDatabase {
           if (!weaviateClassExits) {
             await client.collections.createFromSchema({
               class: Weaviate.className(namespace),
-              description: `Class created by AnythingLLM named ${Weaviate.className(namespace)}`,
+              description: `Class created by OPEN-VERSE named ${Weaviate.className(namespace)}`,
               vectorizer: "none",
             });
           }
@@ -335,7 +335,7 @@ class Weaviate extends VectorDatabase {
       if (!weaviateClassExits) {
         await client.collections.createFromSchema({
           class: Weaviate.className(namespace),
-          description: `Class created by AnythingLLM named ${Weaviate.className(namespace)}`,
+          description: `Class created by OPEN-VERSE named ${Weaviate.className(namespace)}`,
           vectorizer: "none",
         });
       }

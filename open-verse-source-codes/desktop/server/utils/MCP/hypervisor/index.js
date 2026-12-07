@@ -32,10 +32,10 @@ const {
  *
  * @notice This class is a singleton.
  * @notice Each MCP tool has dependencies specific to it and this call WILL NOT check for them.
- * For example, if the tools requires `npx` then the context in which AnythingLLM mains process is running will need to access npx.
+ * For example, if the tools requires `npx` then the context in which OPEN-VERSE mains process is running will need to access npx.
  * This is typically not common in our pre-built image so may not function. But this is the case anywhere MCP is used.
  *
- * AnythingLLM will take care of porting MCP servers to agent-callable functions via @agent directive.
+ * OPEN-VERSE will take care of porting MCP servers to agent-callable functions via @agent directive.
  * @see MCPCompatibilityLayer.convertServerToolsToPlugins
  */
 class MCPHypervisor {
@@ -497,7 +497,7 @@ class MCPHypervisor {
    */
   createHttpTransport(server) {
     const url = new URL(server.url);
-    // Reserved X-AnythingLLM-* config headers are only dropped for servers that
+    // Reserved X-OPEN-VERSE-* config headers are only dropped for servers that
     // opt in to identity forwarding - other servers send their headers as-is.
     const forwardsIdentity =
       forwardIdentityFields(server.anythingllm?.forwardIdentity).length > 0;

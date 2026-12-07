@@ -303,7 +303,7 @@ class CreateFilesManager {
   }
 
   /**
-   * Gets the AnythingLLM logo for branding.
+   * Gets the OPEN-VERSE logo for branding.
    * @param {Object} options
    * @param {boolean} [options.forDarkBackground=false] - True to get light logo (for dark backgrounds), false for dark logo (for light backgrounds)
    * @param {"buffer"|"dataUri"} [options.format="buffer"] - Return format: "buffer" for raw Buffer, "dataUri" for base64 data URI

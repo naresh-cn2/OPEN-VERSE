@@ -114,7 +114,7 @@ export default {
 
     /**
      * You.com Search - keyless free tier (100 queries/day per IP, responds 402 once exhausted).
-     * Mirrors the `_youSearch` engine in AnythingLLM core.
+     * Mirrors the `_youSearch` engine in OPEN-VERSE core.
      * Returns `null` on any request failure so the caller can fall back to SearXNG.
      * An empty-but-successful response is returned as-is since SearXNG is unlikely to do better.
      */

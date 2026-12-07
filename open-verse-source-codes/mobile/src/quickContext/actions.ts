@@ -4,7 +4,7 @@
  * The card cannot tell whether the selection sits in an editable field or on a page, so it offers two
  * modes the user switches between:
  *  - Edit: rewrite the selection into text that is copied and pasted straight back over it. Modelled
- *    on the Magic Beacon edit actions in AnythingLLM Desktop (Shorten / Polish). Each prompt insists
+ *    on the Magic Beacon edit actions in OPEN-VERSE Desktop (Shorten / Polish). Each prompt insists
  *    on plain text only, so the reply drops into a message or form unchanged.
  *  - Summarize: understand the selection - summarize, explain, pull out the key points or dig deeper.
  * Each mode has only a handful of chips; anything else goes in the free-form input.

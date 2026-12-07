@@ -18,11 +18,11 @@ const { renderDeck } = require("./render.js");
 
 const SAMPLE_SECTIONS = [
   {
-    title: "Why AnythingLLM",
+    title: "Why OPEN-VERSE",
     intro: "One private workspace for every model and document",
     slides: [
       {
-        title: "What AnythingLLM Is",
+        title: "What OPEN-VERSE Is",
         points: [
           "A desktop and Docker app for chatting with your documents",
           "Works with local models or any cloud provider",
@@ -229,9 +229,9 @@ async function main() {
     const theme = getTheme(name);
     const buffer = await renderDeck(
       {
-        title: "AnythingLLM Features",
+        title: "OPEN-VERSE Features",
         subtitle: "A private AI workspace for every team",
-        author: "AnythingLLM",
+        author: "OPEN-VERSE",
         slides,
       },
       theme

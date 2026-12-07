@@ -8,7 +8,7 @@ import i18n from '@/i18n';
  *
  * Android: the shared Downloads folder (what users expect "download" to mean).
  * iOS: a folder inside the app's Documents directory, which the Files app exposes as
- * "On My iPhone > AnythingLLM". Shared by the thread exporter and the generated-file
+ * "On My iPhone > OPEN-VERSE". Shared by the thread exporter and the generated-file
  * download cards so both land in the same place with the same permission handling.
  */
 

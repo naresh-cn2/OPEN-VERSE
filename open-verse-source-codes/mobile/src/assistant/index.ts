@@ -3,7 +3,7 @@ import uiStore from '@/store/UIStore';
 import { createPersistentSession, discardEmptyQuickContextThread, type FeatureWorkspace, type QuickContextSession } from '@/quickContext';
 
 /**
- * Assistant: AnythingLLM as the device's default assistant app, in the slot Gemini holds out
+ * Assistant: OPEN-VERSE as the device's default assistant app, in the slot Gemini holds out
  * of the box (Android, see the assistant/ package on the native side). The user picks it in Android's
  * settings; from then on the assist gesture (long-press home or the navigation handle, depending on
  * the device) opens an overlay over whatever app is on screen, under an animated color wash like
@@ -79,7 +79,7 @@ export function isAssistantAvailable(): boolean {
     return Platform.OS === 'android' && !!AssistantModule;
 }
 
-/** Whether the user has picked AnythingLLM as the device's digital assistant app. */
+/** Whether the user has picked OPEN-VERSE as the device's digital assistant app. */
 export async function isDefaultAssistant(): Promise<boolean> {
     if (!isAssistantAvailable()) return false;
     return AssistantModule.isDefaultAssistant();

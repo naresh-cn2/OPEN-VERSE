@@ -1,5 +1,5 @@
 /**
- * Port of `collector/utils/extensions/YoutubeTranscript` from AnythingLLM core.
+ * Port of `collector/utils/extensions/YoutubeTranscript` from OPEN-VERSE core.
  *
  * Core leans on `youtube-transcript-plus` + `youtubei.js`, neither of which bundles under Metro
  * (node:fs, node:path, heavy Innertube client). The flow itself is only three fetches, so it lives

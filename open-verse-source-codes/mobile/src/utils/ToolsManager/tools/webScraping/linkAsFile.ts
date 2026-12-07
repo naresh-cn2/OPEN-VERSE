@@ -7,7 +7,7 @@ import AwaitableAlert from '@/components/AwaitableAlert';
 import i18n from '@/i18n';
 
 /**
- * Port of `collector/processLink/helpers/index.js` from AnythingLLM core.
+ * Port of `collector/processLink/helpers/index.js` from OPEN-VERSE core.
  *
  * When the model asks to scrape a URL that actually points at a document we can already parse
  * (PDF, Word, Excel, PowerPoint) we download it, extract the text and return that as the scrape

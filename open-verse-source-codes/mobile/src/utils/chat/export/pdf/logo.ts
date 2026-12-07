@@ -1,5 +1,5 @@
 /**
- * AnythingLLM wordmark (dark text, transparent background) as a base64 PNG.
+ * OPEN-VERSE wordmark (dark text, transparent background) as a base64 PNG.
  * Baked in as a constant so the PDF exporter can embed it without touching the
  * native asset pipeline (bundled images are not readable as files in release builds).
  *

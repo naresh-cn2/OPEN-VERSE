@@ -3,7 +3,7 @@ const path = require("path");
 /**
  * Embedded Lemonade (`embedded_lemonade`) - a built-in lemond engine for the Linux (Docker) server.
  *
- * Everything for this provider lives in this folder so it can be ignored or deleted downstream (eg: AnythingLLM
+ * Everything for this provider lives in this folder so it can be ignored or deleted downstream (eg: OPEN-VERSE
  * Desktop, which has its own built-in engine `anythingllm_lemond`). Nothing here runs outside the Docker image or
  * without ENABLE_BUILT_IN_LLM in the container's start environment - see isEnabled().
  */

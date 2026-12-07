@@ -1,5 +1,5 @@
 /**
- * AnythingLLM wordmark (light text, transparent background) as a base64 PNG - the counterpart
+ * OPEN-VERSE wordmark (light text, transparent background) as a base64 PNG - the counterpart
  * of the dark-text mark in `@/utils/chat/export/pdf/logo.ts`, for branding dark slide backgrounds.
  * Source: server/utils/agents/aibitat/plugins/create-files/assets/anything-llm.png (704x99).
  */

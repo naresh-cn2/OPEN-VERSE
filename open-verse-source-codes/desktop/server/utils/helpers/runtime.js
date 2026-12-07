@@ -1,7 +1,7 @@
 /**
  * Where this instance is running, from the ANYTHING_LLM_RUNTIME environment variable.
  * - "docker": set by the Dockerfile.
- * - "cloud": set by the launcher on AnythingLLM Cloud instances.
+ * - "cloud": set by the launcher on OPEN-VERSE Cloud instances.
  * Unset on bare metal installs.
  */
 

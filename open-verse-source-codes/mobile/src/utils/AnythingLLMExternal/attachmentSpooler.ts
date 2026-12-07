@@ -1,5 +1,5 @@
 /**
- * AnythingLLM keeps a chat's image attachments inside its stored response JSON as base64 data URLs, and
+ * OPEN-VERSE keeps a chat's image attachments inside its stored response JSON as base64 data URLs, and
  * `workspace-content` returns every chat of a workspace in one body, so a workspace of photo chats comes to
  * hundreds of MB - far more than the app can hold in memory at once. As the body streams in, each data URL is
  * cut out and handed to an `AttachmentSink` (which writes it to a file), and the value left in the body is

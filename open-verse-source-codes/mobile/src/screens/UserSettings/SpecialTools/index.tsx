@@ -18,7 +18,7 @@ interface SpecialToolsProps {
 /**
  * Settings > Special tools: the system-level integrations that live outside the app's own screens.
  * Each one can be switched off here so it stops appearing in the OS. Today that is Context awareness,
- * the "Ask with AnythingLLM" entry in other apps' text-selection toolbars (Android).
+ * the "Ask with OPEN-VERSE" entry in other apps' text-selection toolbars (Android).
  */
 export default function SpecialTools({ goToPage }: SpecialToolsProps) {
   const { t } = useTranslation();

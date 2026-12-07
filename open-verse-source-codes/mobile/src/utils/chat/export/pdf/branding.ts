@@ -2,7 +2,7 @@ import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { ANYTHING_LLM_LOGO_PNG_BASE64 } from './logo';
 
 /**
- * Applies AnythingLLM branding to every page of a PDF - a faded wordmark with a
+ * Applies OPEN-VERSE branding to every page of a PDF - a faded wordmark with a
  * small "created with" caption above it, bottom right. Mirrors the desktop
  * `create-files/pdf/utils.js` plugin so exports look the same across platforms.
  */

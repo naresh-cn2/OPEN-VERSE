@@ -50,26 +50,31 @@ target 'AnythingLLM' do
     )
 
     # fmt 9.1.0 (vendored by RCT-Folly) fails to compile with Xcode 16+ because
-    # its consteval checks are rejected by the newer Clang. Force the runtime
-    # (non-consteval) code path for every pod.
+    # its consteval format-string checks are rejected by the newer Clang.
+    # fmt 9.1.0 has no FMT_USE_CONSTEVAL switch, but it does honour a
+    # pre-defined FMT_CONSTEVAL, so define it as empty to force the runtime
+    # path for every pod.
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |build_config|
         definitions = build_config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] || ['$(inherited)']
         definitions = [definitions] if definitions.is_a?(String)
-        definitions << 'FMT_USE_CONSTEVAL=0' unless definitions.include?('FMT_USE_CONSTEVAL=0')
+        definitions << 'FMT_CONSTEVAL=' unless definitions.include?('FMT_CONSTEVAL=')
         build_config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = definitions
       end
     end
 
-    # The define above is not enough: fmt's own pod xcconfig overrides it, so
-    # rewrite the keyword in the vendored headers instead. `FMT_CONSTEVAL` is
-    # uppercase and therefore untouched, and the word boundaries keep feature
+    # Belt and braces for pods whose xcconfig drops the definition above: patch
+    # the vendored headers so FMT_CONSTEVAL expands to nothing and the
+    # compile-time checking branch is disabled. Word boundaries keep feature
     # test macros such as __cpp_consteval intact.
     fmt_headers = Dir.glob(File.join(installer.sandbox.root, 'fmt', 'include', 'fmt', '*.h'))
     fmt_headers.each do |header|
       contents = File.read(header)
-      next unless contents.match?(/\bconsteval\b/)
-      File.write(header, contents.gsub(/\bconsteval\b/, 'constexpr'))
+      patched = contents.gsub(/^(\s*#\s*define\s+FMT_CONSTEVAL\s+)consteval\s*$/, '\1')
+      patched = patched.gsub(/^(\s*#\s*define\s+)FMT_HAS_CONSTEVAL\s*$/, '\1FMT_HAS_CONSTEVAL_DISABLED')
+      patched = patched.gsub(/\bconsteval\b/, 'constexpr')
+      next if patched == contents
+      File.write(header, patched)
     end
   end
 end

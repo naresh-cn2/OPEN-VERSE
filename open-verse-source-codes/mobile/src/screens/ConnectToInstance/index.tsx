@@ -43,9 +43,9 @@ export default function ConnectToInstance() {
 }
 
 /**
- * Unregister a connection from the AnythingLLM instance
+ * Unregister a connection from the OPEN-VERSE instance
  * - Removes the connection from the local storage + the current connection
- * - Sends a command to the AnythingLLM instance to unregister the device (blindly)
+ * - Sends a command to the OPEN-VERSE instance to unregister the device (blindly)
  */
 export async function unregisterConnection(connection: IExternalConnection): Promise<IExternalConnection[]> {
   const connections = await uiStore.getFromStorage('anythingllm_external_connections', []) as IExternalConnection[];

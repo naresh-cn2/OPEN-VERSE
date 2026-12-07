@@ -435,7 +435,7 @@ function addLabel(slide, label, color, w = 1200) {
   addText(slide, text, { x: MARGIN, y: 1000, w, h: 32, size: 22, color });
 }
 
-/** The "Created with AnythingLLM" mark in the bottom-right corner. */
+/** The "Created with OPEN-VERSE" mark in the bottom-right corner. */
 function addBrand(slide, dark) {
   const logo = createFilesLib.getLogo({
     forDarkBackground: dark,
@@ -464,7 +464,7 @@ function addBrand(slide, dark) {
       h: inches(30),
       transparency: 78,
     });
-  else addText(slide, "AnythingLLM", { ...brand, y: 1030, h: 30, size: 16 });
+  else addText(slide, "OPEN-VERSE", { ...brand, y: 1030, h: 30, size: 16 });
 }
 
 /**
@@ -1330,7 +1330,7 @@ async function renderDeck(
   const pptx = new PptxGenJS();
   pptx.layout = "LAYOUT_WIDE";
   pptx.title = title;
-  pptx.company = "AnythingLLM";
+  pptx.company = "OPEN-VERSE";
   if (author) pptx.author = author;
 
   const deck = { title, subtitle, image, credit };

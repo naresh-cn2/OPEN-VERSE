@@ -290,7 +290,7 @@ export function buildIcs(event: CalendarEvent): string {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Mintplex Labs//AnythingLLM Mobile//EN',
+    'PRODID:-//Mintplex Labs//OPEN-VERSE Mobile//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

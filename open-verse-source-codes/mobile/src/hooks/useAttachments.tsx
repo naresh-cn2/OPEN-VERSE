@@ -107,7 +107,7 @@ export interface AttachmentInterface {
      */
     askForImage: (source: ImageSource, options?: { maxDimension?: number }) => Promise<void>;
     /**
-     * Attach files and images another app shared to AnythingLLM (see utils/SharedContent). Documents
+     * Attach files and images another app shared to OPEN-VERSE (see utils/SharedContent). Documents
      * are created in `targetWorkspaceSlug`, which travels with the share so they land in the right
      * workspace even while this screen's route params are still catching up with the navigation.
      */

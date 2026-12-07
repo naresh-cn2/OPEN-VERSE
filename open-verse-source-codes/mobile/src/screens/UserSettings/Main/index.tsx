@@ -268,7 +268,7 @@ export function MainView({ goToPage }: MainViewProps) {
             </View>
           )}
 
-          {/* About AnythingLLM */}
+          {/* About OPEN-VERSE */}
           <View className="w-full flex flex-col" style={{ gap: 12 }}>
             <ApkVersion />
             <View

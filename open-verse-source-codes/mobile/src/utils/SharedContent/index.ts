@@ -12,7 +12,7 @@ import Telemetry from '@/utils/Telemetry';
 import type { ChatRouteParams } from '@/utils/defaultChatRoute';
 
 /**
- * Content other apps share to AnythingLLM through the system share sheet.
+ * Content other apps share to OPEN-VERSE through the system share sheet.
  *
  * The native `SharedContentModule` (Android: ACTION_SEND intents, iOS: document types + openURL)
  * copies every shared file into the app's cache and describes it as a `SharedItem`. This module:

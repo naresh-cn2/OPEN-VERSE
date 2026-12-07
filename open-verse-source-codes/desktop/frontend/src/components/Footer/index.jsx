@@ -74,7 +74,7 @@ export default function Footer() {
               className="transition-all duration-300 p-2 rounded-full bg-theme-sidebar-footer-icon hover:bg-theme-sidebar-footer-icon-hover"
               aria-label="Docs"
               data-tooltip-id="footer-item"
-              data-tooltip-content="Open AnythingLLM help docs"
+              data-tooltip-content="Open OPEN-VERSE help docs"
             >
               <BookOpen
                 weight="fill"
@@ -90,7 +90,7 @@ export default function Footer() {
               className="transition-all duration-300 p-2 rounded-full bg-theme-sidebar-footer-icon hover:bg-theme-sidebar-footer-icon-hover"
               aria-label="Join the discussion on GitHub"
               data-tooltip-id="footer-item"
-              data-tooltip-content="Join the AnythingLLM community discussions"
+              data-tooltip-content="Join the OPEN-VERSE community discussions"
             >
               <ChatsCircle
                 weight="fill"

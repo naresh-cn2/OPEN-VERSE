@@ -30,11 +30,11 @@ export type CommandBodies = {
 
 class AnythingLLMExternal {
     static HEADER_AUTH_TOKEN = 'x-anythingllm-mobile-device-token';
-    /** The connection URL for the AnythingLLM instance */
+    /** The connection URL for the OPEN-VERSE instance */
     readonly connectionUrl: string;
-    /** The device token for the AnythingLLM instance for this mobile device */
+    /** The device token for the OPEN-VERSE instance for this mobile device */
     readonly deviceToken: string;
-    /** The temporary registration token for the AnythingLLM instance for this mobile device Only used for QR code registration */
+    /** The temporary registration token for the OPEN-VERSE instance for this mobile device Only used for QR code registration */
     readonly regToken: string;
 
     constructor(connectionUrl: string, deviceToken?: string, regToken?: string) {
@@ -58,7 +58,7 @@ class AnythingLLMExternal {
     /**
      * Register the device with the instance
      * Will pass through the registration token if it is set via an Authorization header.
-     * AnythingLLM instances typically require a registration token to be passed in the Authorization header so we know
+     * OPEN-VERSE instances typically require a registration token to be passed in the Authorization header so we know
      * that the request is coming from an authorized user.
      */
     async registerDevice(): Promise<{ token: string, platform: 'server' | 'desktop', error?: string }> {

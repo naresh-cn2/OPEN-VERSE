@@ -43,7 +43,7 @@ class Telemetry {
             DOCUMENT_IMPORTED: 'document_added',
             /** An image was attached to a prompt from the gallery, the camera or the share sheet (payload: source) */
             IMAGE_ATTACHED: 'image_attached',
-            /** Another app shared files/images to AnythingLLM through the share sheet (payload: files, images) */
+            /** Another app shared files/images to OPEN-VERSE through the share sheet (payload: files, images) */
             CONTENT_SHARED: 'content_shared',
             /** An anythingllm://pull-hf link (Hugging Face "Use this model") opened the on-device picker (payload: repo, hasFile) */
             HF_PULL_LINK_OPENED: 'hf_pull_link_opened',
@@ -85,9 +85,9 @@ class Telemetry {
             /** The feature highlights carousel was dismissed (payload: audience new_user|upgrade, cards) */
             HIGHLIGHTS_VIEWED: 'highlights_viewed',
 
-            /** The user use the QR code to connect to an AnythingLLM intance */
+            /** The user use the QR code to connect to an OPEN-VERSE intance */
             EXTERNAL_CONNECTION_ESTABLISHED: 'external_connection_established',
-            /** External workspace imported from the AnythingLLM Desktop */
+            /** External workspace imported from the OPEN-VERSE Desktop */
             EXTERNAL_WORKSPACE_IMPORTED: 'external_workspace_imported',
         },
         /** The user switched anonymous telemetry off - the final event we send before going quiet */

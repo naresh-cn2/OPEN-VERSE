@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 
 interface RegisterProps {
     connectionUrl: string; // eg: http://192.168.1.100:3000/api/mobile
-    registrationToken: string; // eg: 1234567890 - temporary registration token from AnythingLLM instance
+    registrationToken: string; // eg: 1234567890 - temporary registration token from OPEN-VERSE instance
     updateStatus: (status: IStatus) => void;
 }
 

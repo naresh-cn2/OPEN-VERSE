@@ -15,7 +15,7 @@ const LABEL_SIZE = 8.5;
  * with any image attachments as a row of thumbnails beneath them;
  * assistant replies go through the markdown renderer so headings, lists, code
  * and tables come out styled. Ends with a light-gray italic "generated with"
- * footer and the AnythingLLM watermark on every page.
+ * footer and the OPEN-VERSE watermark on every page.
  */
 export async function buildThreadPdfBase64(ctx: ThreadExportContext): Promise<string> {
   const { workspace, thread, chats, modelName, exportedAt } = ctx;

@@ -1,7 +1,7 @@
 const { AsyncLocalStorage } = require("async_hooks");
 
 /**
- * Forwards the calling AnythingLLM user and/or workspace to MCP servers that
+ * Forwards the calling OPEN-VERSE user and/or workspace to MCP servers that
  * opt in via `anythingllm.forwardIdentity` in the MCP config file:
  *
  *   "forwardIdentity": true                               // every field
@@ -13,12 +13,12 @@ const { AsyncLocalStorage } = require("async_hooks");
  *
  * Identity is sent on every request made for an agent session (tools/list and
  * tools/call) in two places:
- * - HTTP servers (sse/streamable): `X-AnythingLLM-*` headers.
+ * - HTTP servers (sse/streamable): `X-OPEN-VERSE-*` headers.
  * - All servers (incl. stdio): `params._meta["com.anythingllm/identity"]`.
  *
  * Values are omitted when unavailable - e.g. single-user mode has no user.
  * On servers with forwardIdentity enabled, static config headers starting with
- * `X-AnythingLLM-` are dropped so they can never pose as a forwarded identity.
+ * `X-OPEN-VERSE-` are dropped so they can never pose as a forwarded identity.
  * Servers without it keep their config headers untouched.
  *
  * MCP clients are shared across the whole instance, so per-request headers are
@@ -28,11 +28,11 @@ const { AsyncLocalStorage } = require("async_hooks");
 
 /** Forwardable fields and the header each is sent as. */
 const IDENTITY_FIELDS = {
-  "user.id": "X-AnythingLLM-User-Id",
-  "user.username": "X-AnythingLLM-Username",
-  "user.role": "X-AnythingLLM-User-Role",
-  "workspace.id": "X-AnythingLLM-Workspace-Id",
-  "workspace.slug": "X-AnythingLLM-Workspace-Slug",
+  "user.id": "X-OPEN-VERSE-User-Id",
+  "user.username": "X-OPEN-VERSE-Username",
+  "user.role": "X-OPEN-VERSE-User-Role",
+  "workspace.id": "X-OPEN-VERSE-Workspace-Id",
+  "workspace.slug": "X-OPEN-VERSE-Workspace-Slug",
 };
 const ALL_FIELDS = Object.keys(IDENTITY_FIELDS);
 const RESERVED_HEADER_PREFIX = "x-anythingllm-";
@@ -165,7 +165,7 @@ function identityFetch(url, init = {}) {
 }
 
 /**
- * Drop static config headers in the reserved `X-AnythingLLM-` namespace.
+ * Drop static config headers in the reserved `X-OPEN-VERSE-` namespace.
  * @param {Record<string, string>|undefined} headers
  * @param {(msg: string) => void} [log]
  * @returns {Record<string, string>|undefined}

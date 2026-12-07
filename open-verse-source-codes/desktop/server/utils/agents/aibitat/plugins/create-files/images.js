@@ -125,7 +125,7 @@ function get(url, { signal, isAllowed, accept }) {
           Accept: accept,
           // Some image hosts (Wikimedia among them) refuse clients that do
           // not name themselves.
-          "User-Agent": "AnythingLLM-FileCreator/1.0",
+          "User-Agent": "OPEN-VERSE-FileCreator/1.0",
         },
       },
       resolve

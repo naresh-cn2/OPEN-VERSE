@@ -41,7 +41,7 @@ export default function MemoriesPage({ workspace, onBack }: { workspace: Workspa
   const [editing, setEditing] = useState<MemoryType | null>(null);
   const [saving, setSaving] = useState(false);
 
-  // Remote workspaces are answered by the user's AnythingLLM server, which has no access to these
+  // Remote workspaces are answered by the user's OPEN-VERSE server, which has no access to these
   // memories - so only the global list (used by every local workspace) is offered there.
   useEffect(() => {
     if (isRemote && scope === 'workspace') setScope('global');

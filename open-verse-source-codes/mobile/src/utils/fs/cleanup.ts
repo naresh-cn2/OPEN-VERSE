@@ -17,7 +17,7 @@ import { WORKSPACE_SYNC_ATTACHMENTS_FOLDER } from '@/utils/AnythingLLMExternal';
  *  - image picker temp files react-native-image-picker writes a downscaled copy to the cache dir
  *                            (`rn_image_picker_*`) - we only ever read its base64, so the file is waste
  *  - `tmp/uploads/`          Android copy-before-parse workaround; normally removed after parsing
- *  - `workspace-sync/`       attachments of a workspace being synced from AnythingLLM; removed when the sync ends
+ *  - `workspace-sync/`       attachments of a workspace being synced from OPEN-VERSE; removed when the sync ends
  *
  * The models purge their own files on delete, so this sweep is a safety net for anything that
  * slipped through (crashes mid-delete, installs from before the models cleaned up after themselves).
@@ -189,7 +189,7 @@ export async function runFileSweep(): Promise<void> {
 
 /**
  * Remove every file the app writes for itself, regardless of what references it.
- * Used by "Reset AnythingLLM" and "Clear temporary files". Leaves the user's
+ * Used by "Reset OPEN-VERSE" and "Clear temporary files". Leaves the user's
  * exports (Documents/Exports on iOS, shared Downloads on Android) and installed models alone.
  */
 export async function deleteAllAppFiles(): Promise<void> {

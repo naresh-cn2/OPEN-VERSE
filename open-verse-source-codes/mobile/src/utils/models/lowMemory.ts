@@ -9,7 +9,7 @@ import type { ChatMemoryEstimate } from '@/utils/models/memoryEstimate';
  * "You are about to run a model on 176MB of free RAM" warning.
  *
  * Users regularly start an on-device chat with a handful of apps open and almost no free memory,
- * the OS then kills AnythingLLM mid-reply to reclaim it and it looks like we crashed. `memoryFit`
+ * the OS then kills OPEN-VERSE mid-reply to reclaim it and it looks like we crashed. `memoryFit`
  * only answers "can this phone ever run the model" from total RAM - this answers "is there room
  * right now" from the live free-memory figure.
  */
