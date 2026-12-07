@@ -61,10 +61,26 @@
       "output": "release"
     },
     "files": [
+      {
+        "from": "server/node_modules",
+        "to": "server/node_modules",
+        "filter": [
+          "**/*",
+          "**/.*",
+          "**/.*/**"
+        ]
+      },
+      {
+        "from": "collector/node_modules",
+        "to": "collector/node_modules",
+        "filter": [
+          "**/*",
+          "**/.*",
+          "**/.*/**"
+        ]
+      },
       "electron/**/*",
       "server/**/*",
-      "server/node_modules/.prisma/**/*",
-      "server/node_modules/@prisma/**/*",
       "collector/**/*",
       "frontend/dist/**/*",
       "frontend/index.html",

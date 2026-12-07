@@ -162,14 +162,25 @@ function createWindow() {
   if (process.env.NODE_ENV === 'development') {
     mainWindow.loadURL('http://localhost:3000');
   } else {
-    const indexPath = path.join(APP_ROOT, 'frontend', 'dist', 'index.html');
     waitForServer(SERVER_URL).then((ready) => {
       if (!mainWindow || mainWindow.isDestroyed()) return;
       if (ready) {
         mainWindow.loadURL(SERVER_URL);
       } else {
-        console.error('[Server] did not become ready, loading UI from disk');
-        mainWindow.loadFile(indexPath);
+        // The frontend is only reachable through the local server, so there is
+        // nothing useful to load from disk - show the failure instead of a
+        // blank window.
+        console.error('[Server] did not become ready within 60s');
+        mainWindow.loadURL(
+          "data:text/html;charset=utf-8," +
+            encodeURIComponent(
+              `<!doctype html><html><head><meta charset="utf-8"><title>OPEN-VERSE</title></head>` +
+                `<body style="font-family:system-ui;background:#0b1120;color:#e2e8f0;padding:48px">` +
+                `<h1>OPEN-VERSE could not start its local server</h1>` +
+                `<p>Check the application logs for details, then restart OPEN-VERSE.</p>` +
+                `</body></html>`
+            )
+        );
       }
     });
   }

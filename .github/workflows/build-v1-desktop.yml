@@ -37,6 +37,17 @@ jobs:
           cd ../frontend && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
           cd .. && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
 
+      - name: Prune Development Dependencies
+        working-directory: open-verse-source-codes/desktop
+        run: |
+          # The server and collector ship inside the installer, so drop their
+          # development tooling (eslint, flow-bin, ...) to keep the download
+          # small. Everything the app needs at runtime is a production
+          # dependency, prisma included.
+          cd server && yarn install --production --ignore-engines --ignore-scripts --frozen-lockfile || true
+          cd ../collector && yarn install --production --ignore-engines --ignore-scripts --frozen-lockfile || true
+          du -sh server/node_modules collector/node_modules
+
       - name: Generate Prisma Client
         working-directory: open-verse-source-codes/desktop/server
         run: npx prisma generate
