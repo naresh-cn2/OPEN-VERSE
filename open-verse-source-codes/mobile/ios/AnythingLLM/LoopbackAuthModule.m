@@ -218,14 +218,14 @@ RCT_EXPORT_METHOD(cancel)
 + (NSString *)callbackPage:(BOOL)failed
 {
   NSString *title = failed ? @"Sign in was not completed" : @"You're signed in";
-  NSString *detail = failed ? @"You can close this page and try again in AnythingLLM." : @"You can return to AnythingLLM.";
+  NSString *detail = failed ? @"You can close this page and try again in OPEN-VERSE." : @"You can return to OPEN-VERSE.";
   return [NSString stringWithFormat:
     @"<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-    @"<title>AnythingLLM</title><style>"
+    @"<title>OPEN-VERSE</title><style>"
     @"body{font-family:-apple-system,system-ui,sans-serif;background:#0e0f0f;color:#fff;display:flex;min-height:100vh;margin:0;align-items:center;justify-content:center;text-align:center}"
     @"main{padding:24px}p{color:#9f9fa0}"
     @"a{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:8px;background:#fff;color:#0e0f0f;font-weight:600;text-decoration:none}"
-    @"</style></head><body><main><h2>%@</h2><p>%@</p><a href=\"%@\">Return to AnythingLLM</a></main></body></html>",
+    @"</style></head><body><main><h2>%@</h2><p>%@</p><a href=\"%@\">Return to OPEN-VERSE</a></main></body></html>",
     title, detail, kReturnURL];
 }
 

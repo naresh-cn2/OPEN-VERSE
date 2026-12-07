@@ -210,11 +210,11 @@ class LoopbackAuthModule(private val reactContext: ReactApplicationContext) :
 
         private fun callbackPage(failed: Boolean): String {
             val title = if (failed) "Sign in was not completed" else "You're signed in"
-            val detail = if (failed) "You can close this page and try again in AnythingLLM." else "You can return to AnythingLLM."
+            val detail = if (failed) "You can close this page and try again in OPEN-VERSE." else "You can return to OPEN-VERSE."
             return """
                 <!doctype html>
                 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>AnythingLLM</title>
+                <title>OPEN-VERSE</title>
                 <style>
                   body { font-family: -apple-system, system-ui, sans-serif; background: #0e0f0f; color: #fff; display: flex;
                          min-height: 100vh; margin: 0; align-items: center; justify-content: center; text-align: center; }
@@ -222,7 +222,7 @@ class LoopbackAuthModule(private val reactContext: ReactApplicationContext) :
                   a { display: inline-block; margin-top: 16px; padding: 12px 20px; border-radius: 8px; background: #fff;
                       color: #0e0f0f; font-weight: 600; text-decoration: none; }
                 </style></head>
-                <body><main><h2>$title</h2><p>$detail</p><a href="$RETURN_URL">Return to AnythingLLM</a></main>
+                <body><main><h2>$title</h2><p>$detail</p><a href="$RETURN_URL">Return to OPEN-VERSE</a></main>
                 <script>setTimeout(function () { location.href = "$RETURN_URL"; }, 300);</script>
                 </body></html>
             """.trimIndent()
