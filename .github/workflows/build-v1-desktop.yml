@@ -107,7 +107,12 @@ jobs:
           APPIMAGE=$(ls release/*.AppImage | head -n 1)
           chmod +x "$APPIMAGE"
           "$APPIMAGE" --appimage-extract > /dev/null
-          BIN=$(find squashfs-root -maxdepth 1 -type f \( -name 'OPEN-VERSE*' -o -name 'open-verse*' -o -name 'anything-llm*' \) | head -n 1)
+          # The AppImage entry point is AppRun; fall back to the packaged
+          # executable under usr/bin when AppRun is missing.
+          BIN="squashfs-root/AppRun"
+          if [ ! -x "$BIN" ]; then
+            BIN=$(find squashfs-root/usr/bin -maxdepth 1 -type f \( -name 'OPEN-VERSE*' -o -name 'open-verse*' \) | head -n 1)
+          fi
           echo "Smoke testing $BIN"
           # The packaged server and collector need their production
           # dependencies inside the bundle, otherwise the app dies on boot
@@ -122,13 +127,13 @@ jobs:
           done
           xvfb-run -a "$BIN" --no-sandbox --disable-gpu > /tmp/openverse.log 2>&1 &
           for i in $(seq 1 90); do
-            if curl -sf http://localhost:3001/ping > /tmp/ping.json 2>/dev/null; then
+            if curl -sf http://localhost:3001/api/ping > /tmp/ping.json 2>/dev/null; then
               echo "Server came up after ${i}s: $(cat /tmp/ping.json)"
               break
             fi
             sleep 1
           done
-          if ! curl -sf http://localhost:3001/ping > /dev/null 2>&1; then
+          if ! curl -sf http://localhost:3001/api/ping > /dev/null 2>&1; then
             echo "::error::Packaged app did not start its local server"
             tail -n 80 /tmp/openverse.log
             exit 1
