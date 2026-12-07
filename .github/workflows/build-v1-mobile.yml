@@ -34,12 +34,42 @@ jobs:
         working-directory: open-verse-source-codes/mobile
         run: |
           chmod +x android/gradlew
+          # Hosted runners share IPs and Maven Central answers them with HTTP
+          # 429, which fails classpath resolution before the build starts. Add
+          # Google's official Maven Central mirror to every repository list,
+          # including the included React Native plugin build.
+          mkdir -p "$HOME/.gradle/init.d"
+          cat > "$HOME/.gradle/init.d/openverse-mirror.gradle" <<'GRADLE'
+          def MIRROR = "https://maven-central.storage-download.googleapis.com/maven2/"
+          def addMirror = { repos ->
+            repos.maven { url MIRROR; name "openverseGoogleMavenCentral" }
+          }
+          beforeSettings { settings ->
+            addMirror(settings.pluginManagement.repositories)
+          }
+          gradle.beforeProject { project ->
+            addMirror(project.buildscript.repositories)
+            addMirror(project.repositories)
+          }
+          GRADLE
           # Ship the rebranded build with the debug signing key so it installs on any device.
           sed -i "s/signingConfig signingConfigs.release/signingConfig signingConfigs.debug/g" android/app/build.gradle
           cd android
-          for i in 1 2 3; do
-            ./gradlew assembleRelease --no-daemon -Porg.gradle.jvmargs='-Xmx2g' && break || (echo "Retry $i in 30s..." && sleep 30)
+          built=0
+          for attempt in 1 2 3; do
+            if ./gradlew assembleRelease --no-daemon -Porg.gradle.jvmargs='-Xmx2g'; then
+              built=1
+              break
+            fi
+            echo "::warning::Gradle attempt $attempt failed"
+            if [ "$attempt" -lt 3 ]; then
+              sleep $((attempt * 90))
+            fi
           done
+          if [ "$built" != "1" ]; then
+            echo "::error::Gradle assembleRelease failed after 3 attempts"
+            exit 1
+          fi
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/OPEN-VERSE-1.0.3.apk"
 
       - name: Verify OPEN-VERSE branding in APK

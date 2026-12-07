@@ -5,11 +5,15 @@
  * empty page because /index.js and /index.css are missing.
  *
  * Usage: node scripts/prepare-desktop.js  (also runs automatically before `yarn build:desktop`)
+ *
+ * This file is ESM because desktop/package.json sets "type": "module".
  */
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-const root = path.join(__dirname, '..');
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(here, '..');
 const source = path.join(root, 'frontend', 'dist');
 const destination = path.join(root, 'server', 'public');
 

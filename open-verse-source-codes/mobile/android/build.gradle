@@ -9,6 +9,9 @@ buildscript {
         objectboxVersion = "4.3.0"
     }
     repositories {
+        // Google's Maven Central mirror, tried first: the canonical host
+        // answers HTTP 429 to the shared IPs of hosted CI runners.
+        maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }
         google()
         mavenCentral()
     }

@@ -63,12 +63,13 @@ target 'AnythingLLM' do
 
     # The define above is not enough: fmt's own pod xcconfig overrides it, so
     # rewrite the keyword in the vendored headers instead. `FMT_CONSTEVAL` is
-    # uppercase and therefore untouched by this case-sensitive replacement.
+    # uppercase and therefore untouched, and the word boundaries keep feature
+    # test macros such as __cpp_consteval intact.
     fmt_headers = Dir.glob(File.join(installer.sandbox.root, 'fmt', 'include', 'fmt', '*.h'))
     fmt_headers.each do |header|
       contents = File.read(header)
-      next unless contents.include?('consteval')
-      File.write(header, contents.gsub('consteval', 'constexpr'))
+      next unless contents.match?(/\bconsteval\b/)
+      File.write(header, contents.gsub(/\bconsteval\b/, 'constexpr'))
     end
   end
 end
