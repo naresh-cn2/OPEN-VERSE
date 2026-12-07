@@ -1,4 +1,4 @@
-name: Build OPEN-VERSE v1.0.2 Desktop (Windows, macOS, Linux)
+name: Build OPEN-VERSE v1.0.3 Desktop (Windows, macOS, Linux)
 
 on:
   push:
@@ -7,6 +7,11 @@ on:
 
 permissions:
   contents: write
+
+# All run steps use bash on every runner (Git Bash is available on Windows).
+defaults:
+  run:
+    shell: bash
 
 jobs:
   build-desktop:
@@ -21,25 +26,8 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Clone real upstream Mintplex-Labs anything-llm desktop source
-        run: |
-          git clone --depth 1 https://github.com/Mintplex-Labs/anything-llm.git desktop-src
-
-      - name: Apply OPEN-VERSE rebrand + updater patches
-        run: |
-          cp -r .github/patches/desktop/electron desktop-src/electron
-          cp .github/patches/desktop/package.json desktop-src/package.json
-          cp .github/patches/desktop/frontend/index.html desktop-src/frontend/index.html
-          mkdir -p desktop-src/assets/icons/windows
-          mkdir -p desktop-src/assets/icons/macos
-          mkdir -p desktop-src/assets/icons/linux
-          cp .github/patches/desktop/icons/linux/512x512.png desktop-src/assets/icons/linux/512x512.png 2>/dev/null || true
-          cp .github/patches/desktop/icons/windows/icon.ico desktop-src/assets/icons/windows/icon.ico 2>/dev/null || true
-          cp .github/patches/desktop/icons/macos/icon.icns desktop-src/assets/icons/macos/icon.icns 2>/dev/null || true
-        shell: bash
-
       - name: Install Desktop Dependencies
-        working-directory: desktop-src
+        working-directory: open-verse-source-codes/desktop
         run: |
           cd server && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
           cd ../collector && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
@@ -47,34 +35,41 @@ jobs:
           cd .. && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
 
       - name: Build Frontend
-        working-directory: desktop-src/frontend
-        run: |
-          yarn build
+        working-directory: open-verse-source-codes/desktop/frontend
+        run: yarn build
 
       - name: Build Desktop Installers
-        working-directory: desktop-src
+        working-directory: open-verse-source-codes/desktop
+        run: yarn build:desktop
+
+      - name: Verify OPEN-VERSE branding in artifacts
+        working-directory: open-verse-source-codes/desktop
         run: |
-          yarn build:desktop
+          ls -la release/
+          # Fail loudly if electron-builder ignored productName.
+          for f in release/*.exe release/*.dmg release/*.AppImage; do
+            [ -f "$f" ] || continue
+            case "$f" in
+              *OPEN-VERSE*) echo "branded: $f" ;;
+              *) echo "::error::Unbranded artifact: $f"; exit 1 ;;
+            esac
+          done
 
       - name: Upload All Desktop Binaries as Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: desktop-binaries-${{ matrix.os }}
-          path: desktop-src/release/
+          path: open-verse-source-codes/desktop/release/
           retention-days: 5
 
       - name: Upload to Release (continue on error)
         continue-on-error: true
-        working-directory: desktop-src
+        working-directory: open-verse-source-codes/desktop
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          if [ -f "release/OPEN-VERSE Setup 1.0.2.exe" ]; then
-            gh release upload v1.0.2 "release/OPEN-VERSE Setup 1.0.2.exe" --clobber --repo naresh-cn2/open-verse-releases || true
-          fi
-          if [ -f "release/OPEN-VERSE-1.0.2-arm64.dmg" ]; then
-            gh release upload v1.0.2 "release/OPEN-VERSE-1.0.2-arm64.dmg" --clobber --repo naresh-cn2/open-verse-releases || true
-          fi
-          if [ -f "release/OPEN-VERSE-1.0.2.AppImage" ]; then
-            gh release upload v1.0.2 "release/OPEN-VERSE-1.0.2.AppImage" --clobber --repo naresh-cn2/open-verse-releases || true
-          fi
+          shopt -s nullglob
+          for f in release/*.exe release/*.dmg release/*.AppImage; do
+            [ -f "$f" ] || continue
+            gh release upload v1.0.3 "$f" --clobber --repo naresh-cn2/open-verse-releases || true
+          done

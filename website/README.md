@@ -107,7 +107,7 @@ For detailed documentation about the website's architecture, development process
 
 ## Contributing
 
-We welcome contributions to the website! Please read our [Contributing Guide](https://hermes-agent.nousresearch.com/docs/developer-guide/contributing) for guidelines on how to contribute.
+We welcome contributions to the website! Please open a pull request or issue on the [OPEN-VERSE repository](https://github.com/naresh-cn2/OPEN-VERSE) for guidelines on how to contribute.
 
 ## License
 

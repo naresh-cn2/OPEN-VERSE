@@ -1,6 +1,6 @@
 {
   "name": "open-verse-mobile",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "private": true,
   "license": "GPL-3.0-or-later",
   "scripts": {
@@ -27,6 +27,7 @@
     "check:fonts": "node scripts/checkBrandFonts.js"
   },
   "dependencies": {
+    "@dr.pogodin/react-native-fs": "^2.40.2",
     "@flyerhq/react-native-link-preview": "^1.6.0",
     "@gorhom/bottom-sheet": "^5.2.14",
     "@hookform/resolvers": "^3.10.0",
@@ -44,7 +45,6 @@
     "@react-native-firebase/analytics": "^23.3.1",
     "@react-native-firebase/app": "^23.3.1",
     "@react-native-firebase/crashlytics": "23.3.1",
-    "@react-native-google-signin/google-signin": "^11.0.0",
     "@react-native-masked-view/masked-view": "^0.3.1",
     "@react-native-voice/voice": "^3.2.4",
     "@react-navigation/drawer": "^7.13.10",
@@ -84,6 +84,7 @@
     "react-native-config": "^1.5.1",
     "react-native-device-info": "^14.1.1",
     "react-native-fetch-api": "^3.0.0",
+    "react-native-fs": "2.20.0",
     "react-native-gesture-handler": "^2.32.0",
     "react-native-get-random-values": "^1.11.0",
     "react-native-haptic-feedback": "^2.3.3",

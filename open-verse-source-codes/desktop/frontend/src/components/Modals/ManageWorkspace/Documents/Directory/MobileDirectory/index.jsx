@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   CircleNotch,
-  Folder,
+  FolderNotch,
   FolderPlus,
   MagnifyingGlass,
   Trash,
@@ -196,7 +196,7 @@ export default function MobileDirectory({
         {folders.map((folder) => (
           <MobileSheetOption
             key={folder.name}
-            icon={Folder}
+            icon={FolderNotch}
             label={folder.name}
             onClick={() => {
               setShowFolderSheet(false);

@@ -1,7 +1,7 @@
 import { Alert, Linking, Platform } from 'react-native';
+import DeviceInfo from 'react-native-device-info';
 
 const LATEST_JSON_URL = 'https://openvers.vercel.app/latest.json';
-const CURRENT_VERSION = '1.0.0';
 
 interface LatestManifest {
   version: string;
@@ -44,7 +44,10 @@ export async function checkForOpenVerseUpdate(): Promise<void> {
     const res = await fetch(LATEST_JSON_URL, { cache: 'no-store' });
     if (!res.ok) return;
     const manifest: LatestManifest = await res.json();
-    if (!manifest.version || !isNewerVersion(manifest.version, CURRENT_VERSION)) {
+    if (
+      !manifest.version ||
+      !isNewerVersion(manifest.version, DeviceInfo.getVersion())
+    ) {
       return;
     }
 

@@ -41,11 +41,11 @@ android {
 
     namespace "com.anythingllm"
     defaultConfig {
-        applicationId "dev.cn2.openverse"
+        applicationId "com.anythingllm"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.0.1"
+        versionCode 103
+        versionName "1.0.3"
         ndk {
             abiFilters "arm64-v8a"
         }
@@ -109,19 +109,6 @@ android {
             useLegacyPackaging = true
         }
     }
-}
-
-configurations.all {
-    resolutionStrategy.force 'androidx.versionedparcelable:versionedparcelable:1.1.1'
-    exclude group: 'com.android.support', module: 'support-compat'
-    exclude group: 'com.android.support', module: 'support-v4'
-    exclude group: 'com.android.support', module: 'support-fragment'
-    exclude group: 'com.android.support', module: 'support-core-ui'
-    exclude group: 'com.android.support', module: 'support-core-utils'
-    exclude group: 'com.android.support', module: 'support-media-compat'
-    exclude group: 'com.android.support', module: 'support-annotations'
-    exclude group: 'com.android.support', module: 'support-vector-drawable'
-    exclude group: 'com.android.support', module: 'animated-vector-drawable'
 }
 
 dependencies {

@@ -219,11 +219,15 @@ html, body {
   .nav-links.open { display: flex; }
   .mobile-menu-btn { display: grid; place-items: center; }
   .nav-cta { display: none; }
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-4, .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-2 { grid-template-columns: 1fr; }
   .site-main { padding: 20px 16px 64px; }
 }
 @media (max-width: 520px) {
-  .grid-4 { grid-template-columns: 1fr; }
+  .grid-4, .grid-3, .grid-2, .dl-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+  .hero-actions { flex-direction: column; width: 100%; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+  .card, .dl-card { min-width: 0; overflow-wrap: break-word; }
 }

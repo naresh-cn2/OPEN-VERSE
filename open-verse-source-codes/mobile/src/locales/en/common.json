@@ -153,11 +153,7 @@
       "about": "About AnythingLLM",
       "update_available_title": "Update Available",
       "update_available_message": "Version {{version}} is available. Please update to the latest version.",
-      "go_to_app_store": "Go to app store",
-      "up_to_date": "Up to date",
-      "available": "available",
-      "tap_to_update": "Tap to update",
-      "download_update": "Download & Update"
+      "go_to_app_store": "Go to app store"
     },
     "telemetry": {
       "enabled_toast": "Anonymous telemetry enabled",
@@ -1073,8 +1069,8 @@
   },
   "onboarding": {
     "welcome": {
-      "title": "Welcome to OPEN-VERSE",
-            "description": "OPEN-VERSE is your personal AI universe. Run locally or in the cloud across all your devices — with full device control, smart model routing, and per-user chat persistence.",
+      "title": "Welcome",
+      "description": "An AI agent that lives on your phone. Chat with documents, search the web, and integrate into your apps.",
       "get_started": "Get Started",
       "back_blocked": "Please proceed through the onboarding flow to continue."
     },
@@ -1098,8 +1094,8 @@
       "url_must_be_gguf": "The url must end with .gguf"
     },
     "survey": {
-      "title": "What can OPEN-VERSE help you with?",
-            "description": "Select the one that most applies to you.",
+      "title": "What can AnythingLLM help you with?",
+      "description": "Select the one that most applies to you.",
       "options": {
         "productivity": "Increase Productivity",
         "privacy": "Privacy Focused chats",
@@ -1110,14 +1106,14 @@
     },
     "data_handling": {
       "title": "Data Handling & Privacy",
-      "description": "With OPEN-VERSE, all chats, documents, and other data is processed and stored on your device.",
+      "description": "With AnythingLLM, all chats, documents, and other data is processed and stored on your device.",
       "local_chats_title": "Fully Local Chats",
       "local_chats_description": "All chats are stored on your device.",
       "embedding_title": "Document Embedding",
       "embedding_description": "All documents and processing are done on your device.",
       "agents_title": "AI Agents",
       "agents_description": "All agents are run on your device and only use the internet when required (eg: Web search)",
-      "experience": "Experience OPEN-VERSE",
+      "experience": "Experience AnythingLLM",
       "setting_up": "Setting up your first workspace",
       "default_workspace_name": "My Workspace"
     }

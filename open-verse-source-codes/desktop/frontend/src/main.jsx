@@ -436,13 +436,6 @@ const router = createBrowserRouter([
           };
         },
       },
-      {
-        path: "/settings",
-        lazy: async () => {
-          const { default: Settings } = await import("@/pages/Settings");
-          return { element: <Settings /> };
-        },
-      },
       // Catch-all route for 404s
       {
         path: "*",

@@ -22,7 +22,7 @@ function fetchLatestJson() {
 async function checkForOpenVerseUpdate(mainWindow) {
   try {
     const latest = await fetchLatestJson();
-    const currentVersion = require('../../package.json').version || '1.0.0';
+    const currentVersion = require('../package.json').version || '1.0.0';
     const latestVersion = latest.version || '1.0.0';
 
     const currentParts = currentVersion.split('.').map(Number);

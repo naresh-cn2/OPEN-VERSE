@@ -1,10 +1,10 @@
 {
   "name": "anything-llm",
-  "version": "1.0.2",
-  "description": "The best solution for turning private documents into a chat bot using off-the-shelf tools and commercially viable AI technologies.",
+  "version": "1.0.3",
+  "description": "OPEN-VERSE - One AI. Every Device. Infinite Possibilities. A personal, autonomous AI universe powered by CN2.",
   "main": "electron/main.js",
   "type": "module",
-  "author": "Timothy Carambat (Mintplex Labs)",
+  "author": "CN2 (BUKYA NARESH)",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -87,7 +87,8 @@
         }
       ],
       "icon": "assets/icons/windows/icon.ico",
-      "publisherName": "CN2"
+      "publisherName": "CN2",
+      "artifactName": "OPEN-VERSE-${version}-${arch}-setup.${ext}"
     },
     "mac": {
       "target": [
@@ -97,6 +98,7 @@
         }
       ],
       "icon": "assets/icons/macos/icon.icns",
+      "artifactName": "OPEN-VERSE-${version}-${arch}.${ext}",
       "extendInfo": {
         "CFBundleDisplayName": "OPEN-VERSE",
         "CFBundleName": "OPEN-VERSE"
@@ -110,6 +112,7 @@
         }
       ],
       "icon": "assets/icons/linux/512x512.png",
+      "artifactName": "OPEN-VERSE-${version}.${ext}",
       "category": "Utility",
       "desktop": {
         "Name": "OPEN-VERSE",

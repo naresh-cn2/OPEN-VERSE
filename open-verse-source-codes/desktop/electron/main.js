@@ -5,6 +5,8 @@ const { checkForOpenVerseUpdate } = require('./auto-updater');
 
 let mainWindow = null;
 let serverProcess = null;
+let collectorProcess = null;
+let isQuitting = false;
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -18,7 +20,7 @@ function createWindow() {
       contextIsolation: true,
       preload: path.join(__dirname, 'preload.js'),
     },
-    icon: path.join(__dirname, '../assets/icons/windows/icon.ico'),
+    icon: path.join(__dirname, '..', 'assets', 'icons', 'windows', 'icon.ico'),
   });
 
   mainWindow.once('ready-to-show', () => {
@@ -29,6 +31,11 @@ function createWindow() {
     mainWindow = null;
   });
 
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    shell.openExternal(url);
+    return { action: 'deny' };
+  });
+
   // In production, load the built frontend from app.asar
   // In development, load from the Vite dev server
   if (process.env.NODE_ENV === 'development') {
@@ -37,15 +44,10 @@ function createWindow() {
     const indexPath = path.join(__dirname, '..', 'frontend', 'dist', 'index.html');
     mainWindow.loadFile(indexPath);
   }
-
-  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
-    return { action: 'deny' };
-  });
 }
 
 function startServer() {
-  serverProcess = spawn('node', [path.join(__dirname, 'server', 'index.js')], {
+  serverProcess = spawn('node', [path.join(__dirname, '..', 'server', 'index.js')], {
     cwd: path.join(__dirname, '..'),
     stdio: 'pipe',
     env: { ...process.env, NODE_ENV: 'production' },
@@ -61,14 +63,35 @@ function startServer() {
 
   serverProcess.on('close', (code) => {
     console.log(`[Server] exited with code ${code}`);
-    if (code !== null && code !== 0 && app.isRunning()) {
+    if (code !== null && code !== 0 && !isQuitting) {
       app.quit();
     }
   });
 }
 
+function startCollector() {
+  collectorProcess = spawn('node', [path.join(__dirname, '..', 'collector', 'index.js')], {
+    cwd: path.join(__dirname, '..'),
+    stdio: 'pipe',
+    env: { ...process.env, NODE_ENV: 'production' },
+  });
+
+  collectorProcess.stdout.on('data', (data) => {
+    console.log(`[Collector] ${data}`);
+  });
+
+  collectorProcess.stderr.on('data', (data) => {
+    console.error(`[Collector] ${data}`);
+  });
+
+  collectorProcess.on('close', (code) => {
+    console.log(`[Collector] exited with code ${code}`);
+  });
+}
+
 app.whenReady().then(() => {
   startServer();
+  startCollector();
   createWindow();
 
   // Check for updates after a brief delay
@@ -87,20 +110,23 @@ app.on('window-all-closed', () => {
   if (serverProcess) {
     serverProcess.kill();
   }
+  if (collectorProcess) {
+    collectorProcess.kill();
+  }
   if (process.platform !== 'darwin') {
     app.quit();
   }
 });
 
 app.on('before-quit', () => {
+  isQuitting = true;
   if (serverProcess) {
     serverProcess.kill();
   }
+  if (collectorProcess) {
+    collectorProcess.kill();
+  }
 });
-
-app.isRunning = () => {
-  return !app.isQuitting;
-};
 
 ipcMain.handle('app:get-version', () => {
   return app.getVersion();

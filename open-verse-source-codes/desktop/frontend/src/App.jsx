@@ -1,5 +1,4 @@
-import React, { Suspense, useEffect } from "react";
-import { checkForOpenVerseUpdate } from "./utils/openVerseUpdater";
+import React, { Suspense } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { I18nextProvider } from "react-i18next";
 import { AuthProvider } from "@/AuthContext";
@@ -19,9 +18,6 @@ import ErrorBoundaryFallback from "./components/ErrorBoundaryFallback";
 
 export default function App() {
   const location = useLocation();
-  useEffect(() => {
-    checkForOpenVerseUpdate();
-  }, []);
   return (
     <ErrorBoundary
       FallbackComponent={ErrorBoundaryFallback}

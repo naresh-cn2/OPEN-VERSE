@@ -1,18 +1,18 @@
 {
-  "version": "1.0.2",
-  "releaseNotes": "OPEN-VERSE v1.0.2 — Full rebrand to OPEN-VERSE across all platforms, OPEN-VERSE infinity icons, and in-app auto-updater with direct release downloads.",
+  "version": "1.0.3",
+  "releaseNotes": "OPEN-VERSE v1.0.3 — OPEN-VERSE app name and infinity icon across desktop, Android and iOS, fixed in-app auto-updater, and unified v1.0.3 installers.",
   "platforms": {
     "windows": {
-      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.2/OPEN-VERSE-1.0.2-x64-setup.exe"
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.3/OPEN-VERSE-1.0.3-x64-setup.exe"
     },
     "macos": {
-      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.2/OPEN-VERSE-1.0.2-arm64.dmg"
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.3/OPEN-VERSE-1.0.3-arm64.dmg"
     },
     "linux": {
-      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.2/OPEN-VERSE-1.0.2.AppImage"
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.3/OPEN-VERSE-1.0.3.AppImage"
     },
     "android": {
-      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.2/OPEN-VERSE-1.0.2.apk"
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.3/OPEN-VERSE-1.0.3.apk"
     }
   }
 }

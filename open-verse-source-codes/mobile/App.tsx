@@ -1,9 +1,8 @@
 import * as React from 'react';
-import { checkForOpenVerseUpdate } from '@/services/openVerseUpdater';
 import { observer } from 'mobx-react';
 import { NavigationContainer } from '@react-navigation/native';
 import { ActivityIndicator, Provider as PaperProvider } from 'react-native-paper';
-import { StatusBar, View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native';
+import { StatusBar } from 'react-native';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import {
@@ -33,16 +32,7 @@ import { useDeepLinkNavigation } from '@/utils/DeepLinks';
 import HighlightsHost from '@/components/Highlights/HighlightsHost';
 import ErrorBoundary, { RootErrorFallback } from '@/components/ErrorBoundary';
 import { hydrateLanguage } from '@/i18n';
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#040714',
-    padding: 24,
-  },
-});
+import { checkForOpenVerseUpdate } from '@/services/openVerseUpdater';
 
 const Drawer = createDrawerNavigator();
 const App = observer(() => {
@@ -63,6 +53,11 @@ const App = observer(() => {
   React.useEffect(() => { hydrateLanguage().finally(() => setLanguageReady(true)); }, []);
   // Sweep processed text, generated documents and picker temp files nothing references anymore.
   React.useEffect(() => { purgeOrphanedFiles(); }, []);
+  // Ask the OPEN-VERSE release manifest whether a newer build exists (never blocks the first frame).
+  React.useEffect(() => {
+    const timer = setTimeout(() => { void checkForOpenVerseUpdate(); }, 8000);
+    return () => clearTimeout(timer);
+  }, []);
   // Once onboarding completes its screens are removed from the drawer, but initialRoute was
   // resolved at launch and may still name one of them. React Navigation 7 throws on an unknown
   // initialRouteName (v6 ignored it), so fall back to Home in that case.
@@ -76,10 +71,7 @@ const App = observer(() => {
       : initialRoute.path;
 
   if (isLoading || loadingOnboardingCompleted || !languageReady)
-    React.useEffect(() => {
-    checkForOpenVerseUpdate();
-  }, []);
-  return (
+    return (
       <SafeAreaProvider>
         <SafeView
           scrollable={false}
@@ -94,9 +86,6 @@ const App = observer(() => {
     );
 
   // console.log('initialRoute', initialRoute);
-  React.useEffect(() => {
-    checkForOpenVerseUpdate();
-  }, []);
   return (
     <BottomSheetProvider>
       <Suspense fallback={<ActivityIndicator />}>

@@ -29,12 +29,13 @@
 
 ## Execution Strategy & Phased Rollout
 
-### Phase 1 — Open-Source Foundation (AnythingLLM Rebrand & Multi-Platform Distribution)
-- **Why:** Instead of building desktop and mobile apps from scratch, reuse battle-tested open-source repositories (`Mintplex-Labs/anything-llm` and `Mintplex-Labs/anythingllm-mobile`) that already support Windows, macOS, Linux, Android, and iOS/iPadOS.
+### Phase 1 — Open-Source Foundation (Pull AnythingLLM, Rebrand & Publish to Website)
+- **Why:** Instead of building desktop and mobile apps from scratch, pull the battle-tested open-source AnythingLLM repositories (`Mintplex-Labs/anything-llm` and `Mintplex-Labs/anythingllm-mobile`) for all devices using the same codebase (Windows, macOS, Linux, Android, and iOS/iPadOS).
 - **What:**
-  1. Rebrand to **OPEN-VERSE** (`dev.cn2.openverse`, author `CN2`) with our `assets/` infinity icons and `OPEN-VERSE by CN2` banner.
-  2. Build and publish `v1.0.0` installers to `naresh-cn2/open-verse-releases` and link all platforms on `https://openvers.vercel.app/download.html`.
-  3. Wire `https://openvers.vercel.app/latest.json` in-app auto-updater so every device can upgrade in-place without losing local data.
+  1. Pull `Mintplex-Labs/anything-llm` (`open-verse-source-codes/desktop`) and `Mintplex-Labs/anythingllm-mobile` (`open-verse-source-codes/mobile`) for all 5 platforms.
+  2. Rebrand to **OPEN-VERSE** (`dev.cn2.openverse`, author `CN2`) with our `assets/` infinity icons and `OPEN-VERSE by CN2` banner.
+  3. Build and publish `v1.0.0` installers to `naresh-cn2/open-verse-releases` and our website (`https://openvers.vercel.app/download.html` & `releases.html`) so users can download and install directly from our website.
+  4. Wire `https://openvers.vercel.app/latest.json` in-app auto-updater so every device can upgrade in-place without losing local data.
 
 ### Phase 2 — Hermes Agent Replacement & Low-Latency Cloud Offload
 - **What:**

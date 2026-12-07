@@ -1,56 +1,67 @@
-const { app, dialog, shell } = require('electron');
-const fetch = require('node-fetch');
+const { shell } = require('electron');
+const https = require('https');
 
 const LATEST_JSON_URL = 'https://openvers.vercel.app/latest.json';
-const RELEASE_BASE = 'https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.1';
 
-const CURRENT_VERSION = app.getVersion();
-
-function isNewerVersion(remote, local) {
-  const r = String(remote || '').replace(/^v/, '').split('.').map(Number);
-  const l = String(local || '').split('.').map(Number);
-  for (let i = 0; i < Math.max(r.length, l.length); i++) {
-    const rv = r[i] || 0;
-    const lv = l[i] || 0;
-    if (rv > lv) return true;
-    if (rv < lv) return false;
-  }
-  return false;
+function fetchLatestJson() {
+  return new Promise((resolve, reject) => {
+    https.get(LATEST_JSON_URL, (res) => {
+      let data = '';
+      res.on('data', (chunk) => (data += chunk));
+      res.on('end', () => {
+        try {
+          resolve(JSON.parse(data));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }).on('error', reject);
+  });
 }
 
 async function checkForOpenVerseUpdate(mainWindow) {
   try {
-    const res = await fetch(LATEST_JSON_URL, { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = await res.json();
-    if (!data?.version || !isNewerVersion(data.version, CURRENT_VERSION)) {
-      return;
+    const latest = await fetchLatestJson();
+    const currentVersion = require('../package.json').version || '1.0.0';
+    const latestVersion = latest.version || '1.0.0';
+
+    const currentParts = currentVersion.split('.').map(Number);
+    const latestParts = latestVersion.split('.').map(Number);
+
+    let updateAvailable = false;
+    for (let i = 0; i < 3; i++) {
+      if (latestParts[i] > currentParts[i]) {
+        updateAvailable = true;
+        break;
+      } else if (latestParts[i] < currentParts[i]) {
+        break;
+      }
     }
 
-    const platform = process.platform;
-    let assetFile;
-    if (platform === 'win32') assetFile = 'OPEN-VERSE-1.0.1-x64-setup.exe';
-    else if (platform === 'darwin') assetFile = 'OPEN-VERSE-1.0.1-arm64.dmg';
-    else if (platform === 'linux') assetFile = 'OPEN-VERSE-1.0.1-x86_64.AppImage';
-    else return;
+    if (updateAvailable && mainWindow) {
+      const platform = process.platform;
+      const platformKey =
+        platform === 'win32'
+          ? 'windows'
+          : platform === 'darwin'
+            ? 'macos'
+            : platform === 'linux'
+              ? 'linux'
+              : 'android';
+      const assetUrl = latest.platforms?.[platformKey]?.url;
 
-    const downloadUrl = `${RELEASE_BASE}/${assetFile}`;
-
-    const choice = await dialog.showMessageBox(mainWindow, {
-      type: 'info',
-      title: 'OPEN-VERSE Update Available',
-      message: `Version ${data.version} is available`,
-      detail: `Current version: ${CURRENT_VERSION}. Download and install the update now?`,
-      buttons: ['Download & Update', 'Later'],
-      defaultId: 0,
-      cancelId: 1,
-    });
-
-    if (choice.response === 0) {
-      await shell.openExternal(downloadUrl);
+      mainWindow.webContents.send('update:available', {
+        version: latestVersion,
+        currentVersion,
+        downloadUrl: assetUrl,
+        releaseNotes: latest.releaseNotes || '',
+      });
     }
-  } catch {
-    // Fail silently
+
+    return { updateAvailable, currentVersion, latestVersion };
+  } catch (err) {
+    console.error('[Auto-Updater] Failed to check for updates:', err.message);
+    return { updateAvailable: false, error: err.message };
   }
 }
 
