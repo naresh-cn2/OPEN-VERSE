@@ -138,12 +138,24 @@ jobs:
           # module maps that each declare `module react_runtime`. Clang rejects
           # the duplicate ("Redefinition of module 'react_runtime'"), so give
           # the jsitooling map its own module name. Nothing imports it by name.
-          JSITOOLING_MAP="Pods/Headers/Public/react_runtime/React-jsitooling.modulemap"
-          if [ -f "$JSITOOLING_MAP" ]; then
-            echo "::notice::Renaming duplicate react_runtime module map"
-            sed -i '' 's/^module react_runtime\([ {]\)/module react_jsitooling\1/' "$JSITOOLING_MAP"
-            cat "$JSITOOLING_MAP"
-          fi
+          # The map in Headers/Public is a symlink, so patch the real file.
+          python3 - <<'PY'
+          import os
+          import re
+
+          path = "Pods/Headers/Public/react_runtime/React-jsitooling.modulemap"
+          real = os.path.realpath(path)
+          if not os.path.isfile(real):
+              print(f"::notice::module map not found at {path}")
+              raise SystemExit(0)
+          text = open(real, encoding="utf-8").read()
+          patched = re.sub(r"^module react_runtime\b", "module react_jsitooling", text, flags=re.M)
+          if patched == text:
+              print(f"::notice::no react_runtime module declaration in {real}")
+          else:
+              open(real, "w", encoding="utf-8").write(patched)
+              print(f"::notice::patched {real}")
+          PY
 
       - name: Build Unsigned iOS Archive & Package IPA
         working-directory: open-verse-source-codes/mobile/ios
