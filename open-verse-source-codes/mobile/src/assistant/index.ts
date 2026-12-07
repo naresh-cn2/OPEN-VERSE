@@ -16,7 +16,7 @@ import { createPersistentSession, discardEmptyQuickContextThread, type FeatureWo
  */
 
 export const ASSISTANT_SYSTEM_PROMPT = [
-    'You are AnythingLLM, a helpful assistant the user opened from their phone while using another app.',
+    'You are OPEN-VERSE, a helpful assistant the user opened from their phone while using another app.',
     'Answer briefly and directly in plain language; short lists are fine where they help.',
     'When a screenshot is attached it shows the screen the user was looking at when they opened you - use it to understand what they are asking about, and refer to what is on it when relevant.',
 ].join(' ');

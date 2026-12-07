@@ -77,27 +77,27 @@
     },
     "special_tools": {
       "title": "Ferramentas Especiais",
-      "ask_with_anythingllm": "\"Perguntar com AnythingLLM\"",
+      "ask_with_anythingllm": "\"Perguntar com OPEN-VERSE\"",
       "page_title": "Ferramentas especiais",
-      "added_toast": "Perguntar com AnythingLLM adicionado aos menus de seleção de texto",
-      "removed_toast": "Perguntar com AnythingLLM removido dos menus de seleção de texto",
+      "added_toast": "Perguntar com OPEN-VERSE adicionado aos menus de seleção de texto",
+      "removed_toast": "Perguntar com OPEN-VERSE removido dos menus de seleção de texto",
       "context_awareness": "Conscientização de contexto",
-      "ask_with_anythingllm_toggle": "Perguntar com AnythingLLM",
+      "ask_with_anythingllm_toggle": "Perguntar com OPEN-VERSE",
       "android_only": "Apenas Android",
-      "description_available": "Adiciona \"Perguntar com AnythingLLM\" ao menu que aparece quando você seleciona texto em qualquer aplicativo. Use-o para polir, encurtar ou corrigir o que está escrevendo, ou para resumir, explicar e pesquisar o que está lendo - com o modelo que você selecionou aqui.",
-      "description_unavailable": "No Android, AnythingLLM pode aparecer no menu que mostra quando você seleciona texto em qualquer aplicativo, para editar ou resumir com seu modelo escolhido. iOS não oferece aos aplicativos esse gancho.",
+      "description_available": "Adiciona \"Perguntar com OPEN-VERSE\" ao menu que aparece quando você seleciona texto em qualquer aplicativo. Use-o para polir, encurtar ou corrigir o que está escrevendo, ou para resumir, explicar e pesquisar o que está lendo - com o modelo que você selecionou aqui.",
+      "description_unavailable": "No Android, OPEN-VERSE pode aparecer no menu que mostra quando você seleciona texto em qualquer aplicativo, para editar ou resumir com seu modelo escolhido. iOS não oferece aos aplicativos esse gancho.",
       "assistant": "Assistente do dispositivo"
     },
     "assistant": {
       "page_title": "Assistente do dispositivo",
       "status_title": "Assistente padrão",
-      "status_on": "AnythingLLM é seu assistente padrão",
-      "status_off": "AnythingLLM não é seu assistente padrão",
+      "status_on": "OPEN-VERSE é seu assistente padrão",
+      "status_off": "OPEN-VERSE não é seu assistente padrão",
       "set_up": "Configurar",
       "change": "Alterar",
-      "setup_steps": "Nas configurações Android que abrir, toque em \"Aplicativo de assistente digital padrão\" e selecione AnythingLLM. A página pode estar em \"Aplicativos > Aplicativos padrão\". Retorne aqui quando terminar.",
-      "description": "Abra AnythingLLM em qualquer aplicativo usando o gesto do assistente do seu telefone (geralmente um toque longo no botão de início ou na barra de navegação) e faça a pergunta com o modelo selecionado, seja no dispositivo ou no seu próprio servidor. Substitui a função Gemini. Você pode reverter para a configuração Android a qualquer momento.",
-      "description_unavailable": "Em Android, AnythingLLM pode ser o assistente do seu telefone, substituindo o Gemini, que é acessado através de qualquer aplicativo com o gesto do assistente. iOS impede que aplicativos substituam o Siri.",
+      "setup_steps": "Nas configurações Android que abrir, toque em \"Aplicativo de assistente digital padrão\" e selecione OPEN-VERSE. A página pode estar em \"Aplicativos > Aplicativos padrão\". Retorne aqui quando terminar.",
+      "description": "Abra OPEN-VERSE em qualquer aplicativo usando o gesto do assistente do seu telefone (geralmente um toque longo no botão de início ou na barra de navegação) e faça a pergunta com o modelo selecionado, seja no dispositivo ou no seu próprio servidor. Substitui a função Gemini. Você pode reverter para a configuração Android a qualquer momento.",
+      "description_unavailable": "Em Android, OPEN-VERSE pode ser o assistente do seu telefone, substituindo o Gemini, que é acessado através de qualquer aplicativo com o gesto do assistente. iOS impede que aplicativos substituam o Siri.",
       "need_help": "Precisa de ajuda para configurar?",
       "circle_to_search_note": "Se tocar e manter pressionado o botão de início abrir o Circule para Pesquisar, desative-o em Configurações do Android > Tela > Barra de navegação. Enquanto estiver ativado, o Android sempre atribui esse gesto ao Google, independentemente do assistente escolhido.",
       "open_settings_failed": "Não foi possível abrir as configurações de Android",
@@ -144,13 +144,13 @@
       "privacy": "Política de Privacidade"
     },
     "reset": {
-      "title": "Redefinir AnythingLLM",
-      "confirm_message": "Tem certeza de que deseja redefinir AnythingLLM? Isso excluirá todos os seus espaços de trabalho, chats, modelos instalados e preferências.",
+      "title": "Redefinir OPEN-VERSE",
+      "confirm_message": "Tem certeza de que deseja redefinir OPEN-VERSE? Isso excluirá todos os seus espaços de trabalho, chats, modelos instalados e preferências.",
       "confirm_button": "Sim, Redefinir Tudo"
     },
     "update_failed": "Não foi possível atualizar a configuração",
     "version": {
-      "about": "Sobre AnythingLLM",
+      "about": "Sobre OPEN-VERSE",
       "update_available_title": "Atualização Disponível",
       "update_available_message": "Versão {{version}} está disponível. Por favor, atualize para a versão mais recente.",
       "go_to_app_store": "Ir para app store"
@@ -160,7 +160,7 @@
       "disabled_toast": "Telemetria anônima desativada",
       "usage_data": "Dados de uso",
       "share_toggle": "Compartilhar telemetria anônima",
-      "description_events": "AnythingLLM envia um pequeno número de eventos anônimos, como \"um chat foi concluído\" ou \"uma ferramenta foi usada\", para vermos quais recursos importam e onde as coisas quebram.",
+      "description_events": "OPEN-VERSE envia um pequeno número de eventos anônimos, como \"um chat foi concluído\" ou \"uma ferramenta foi usada\", para vermos quais recursos importam e onde as coisas quebram.",
       "description_privacy": "Isso nunca inclui seus chats, documentos, prompts ou nada específico sobre como você usa o aplicativo. Não há conta e nada que o identifique.",
       "description_opt_out": "Deixar isso ativado nos ajuda a construir um aplicativo melhor. Você pode desativar a qualquer momento e nada mais será enviado."
     },
@@ -334,7 +334,7 @@
       "all_day": "Durante todo o dia",
       "open_failed": "Não foi possível abrir o aplicativo de calendário.",
       "saved": "Adicionado ao seu calendário",
-      "permission_denied": "Permita o acesso ao calendário para AnythingLLM nas configurações para adicionar eventos.",
+      "permission_denied": "Permita o acesso ao calendário para OPEN-VERSE nas configurações para adicionar eventos.",
       "add_with": "Adicionar",
       "save_ics": "Salvar arquivo .ics",
       "save_failed": "Não foi possível salvar o arquivo do evento.",
@@ -455,8 +455,8 @@
     },
     "could_not_start": "Não foi possível iniciar Ações Rápidas",
     "dismiss": "Descartar",
-    "setup_needed": "Termine de configurar AnythingLLM para usá-lo no menu de seleção.",
-    "open_anythingllm": "Abrir AnythingLLM",
+    "setup_needed": "Termine de configurar OPEN-VERSE para usá-lo no menu de seleção.",
+    "open_anythingllm": "Abrir OPEN-VERSE",
     "select_model": "Selecione um modelo acima para começar.",
     "copied_paste": "Copiado - cole sobre sua seleção",
     "copy_and_close": "Copiar e fechar",
@@ -471,10 +471,10 @@
   "assistant": {
     "could_not_start": "Não foi possível iniciar o assistente",
     "dismiss": "Cancelar",
-    "setup_needed": "Termine de configurar o AnythingLLM para usá-lo como seu assistente.",
-    "open_anythingllm": "Abrir AnythingLLM",
+    "setup_needed": "Termine de configurar o OPEN-VERSE para usá-lo como seu assistente.",
+    "open_anythingllm": "Abrir OPEN-VERSE",
     "select_model": "Selecione um modelo acima para começar.",
-    "placeholder": "Pergunte AnythingLLM",
+    "placeholder": "Pergunte OPEN-VERSE",
     "placeholder_followup": "Faça uma pergunta adicional…",
     "listening": "Tocando…",
     "share_screen": "Compartilhar tela",
@@ -515,19 +515,19 @@
     "play_video": "Reproduzir vídeo",
     "pause_video": "Pausar vídeo",
     "whats_new": "Novidades",
-    "tour_title": "O que AnythingLLM pode fazer",
+    "tour_title": "O que OPEN-VERSE pode fazer",
     "device_assistant": {
       "title": "Substitua Gemini pelo seu próprio modelo de IA",
-      "body": "Torne o AnythingLLM o assistente do seu celular e abra-o em qualquer aplicativo com o mesmo gesto que você usa para o Gemini. Pergunte sobre o que está na tela - respondido pelo modelo que você escolheu.",
+      "body": "Torne o OPEN-VERSE o assistente do seu celular e abra-o em qualquer aplicativo com o mesmo gesto que você usa para o Gemini. Pergunte sobre o que está na tela - respondido pelo modelo que você escolheu.",
       "cta": "Configurar Assistente de Dispositivo"
     },
     "quick_actions": {
-      "title": "Pergunte com AnythingLLM em qualquer lugar",
-      "body": "Selecione texto em qualquer aplicativo e toque em \"Perguntar com AnythingLLM\" para polir, encurtar, resumir ou explicar com seu modelo. Desative a qualquer momento em Configurações > Ferramentas especiais."
+      "title": "Pergunte com OPEN-VERSE em qualquer lugar",
+      "body": "Selecione texto em qualquer aplicativo e toque em \"Perguntar com OPEN-VERSE\" para polir, encurtar, resumir ou explicar com seu modelo. Desative a qualquer momento em Configurações > Ferramentas especiais."
     },
     "share_sheet": {
       "title": "Compartilhe qualquer coisa em um chat",
-      "body": "Envie fotos, documentos e links de qualquer aplicativo diretamente para AnythingLLM. Eles chegam em uma nova thread, anexados e prontos para perguntar."
+      "body": "Envie fotos, documentos e links de qualquer aplicativo diretamente para OPEN-VERSE. Eles chegam em uma nova thread, anexados e prontos para perguntar."
     },
     "scheduled_jobs": {
       "title": "Trabalhos agendados",
@@ -550,13 +550,13 @@
     },
     "location": {
       "downloads": "Downloads",
-      "ios_exports": "Arquivos > Em Meu iPhone > AnythingLLM > Exportações",
+      "ios_exports": "Arquivos > Em Meu iPhone > OPEN-VERSE > Exportações",
       "open_downloads": "Abrir em Downloads",
       "open_files": "Abrir em Arquivos"
     },
     "storage_permission": {
       "title": "Salvar em Downloads",
-      "message": "AnythingLLM precisa de acesso ao armazenamento para salvar o arquivo em sua pasta Downloads."
+      "message": "OPEN-VERSE precisa de acesso ao armazenamento para salvar o arquivo em sua pasta Downloads."
     },
     "export": {
       "text_label": "Texto",
@@ -642,7 +642,7 @@
     "calendar_event_reading": {
       "name": "Ler Calendário",
       "description": "Use o assistente para ler seus eventos de calendário.",
-      "permission_denied": "O acesso ao calendário não está permitido. Ative-o para AnythingLLM nas configurações do seu telefone para visualizar seu calendário.",
+      "permission_denied": "O acesso ao calendário não está permitido. Ative-o para OPEN-VERSE nas configurações do seu telefone para visualizar seu calendário.",
       "status_date": "Lendo seu calendário para {{date}}",
       "status_today": "Lendo seu calendário para hoje",
       "status_tomorrow": "Lendo seu calendário para amanhã",
@@ -709,7 +709,7 @@
       "name": "Alarmes e lembretes",
       "description": "Defina alarmes e temporizadores no seu aplicativo de relógio, após a aprovação. Lembretes com mais de um dia de antecedência são adicionados ao seu calendário.",
       "default_label": "Lembrete",
-      "calendar_notes": "Lembrete definido a partir de AnythingLLM",
+      "calendar_notes": "Lembrete definido a partir de OPEN-VERSE",
       "status_asking": "Pedindo para definir o lembrete \"{{label}}\"",
       "approval_alarm": "Definir um alarme \"{{label}}\" para {{when}}?",
       "approval_timer": "Iniciar um timer de {{duration}} \"{{label}}\"? Ele termina {{when}}.",
@@ -834,7 +834,7 @@
       "delete_title": "Limpar memória?",
       "enable": "Ativar lembranças",
       "enable_description": "Permite adicionar informações sobre você ou sobre este espaço de trabalho.",
-      "remote_notice": "Este espaço de trabalho é respondido pelo seu servidor AnythingLLM, portanto as memórias não são usadas em seus chats. As memórias globais ainda se aplicam aos seus espaços de trabalho em dispositivo e em nuvem.",
+      "remote_notice": "Este espaço de trabalho é respondido pelo seu servidor OPEN-VERSE, portanto as memórias não são usadas em seus chats. As memórias globais ainda se aplicam aos seus espaços de trabalho em dispositivo e em nuvem.",
       "edit_memory": "Editar memória",
       "new_memory": "Nova memória",
       "delete_memory": "Excluir memória"
@@ -902,7 +902,7 @@
     },
     "speech_to_text": {
       "permission_title": "Acesso ao microfone",
-      "permission_message": "AnythingLLM precisa de acesso ao microfone para transcrever sua fala em um prompt.",
+      "permission_message": "OPEN-VERSE precisa de acesso ao microfone para transcrever sua fala em um prompt.",
       "permission_required_title": "Acesso ao microfone necessário",
       "permission_required_message": "Ative o acesso ao microfone nas configurações do seu dispositivo para usar fala para texto."
     },
@@ -918,7 +918,7 @@
       "attach": "Anexar",
       "create_failed": "Falha ao criar documento para anexo",
       "camera_permission_title": "Acesso à câmera",
-      "camera_permission_message": "AnythingLLM precisa da câmera para tirar uma foto para seu prompt.",
+      "camera_permission_message": "OPEN-VERSE precisa da câmera para tirar uma foto para seu prompt.",
       "max_reached_many": "Você pode anexar até {{count}} itens por prompt",
       "max_reached_one": "Você pode anexar até {{count}} item por prompt",
       "max_reached_other": "Você pode anexar até {{count}} itens por prompt",
@@ -947,7 +947,7 @@
     },
     "low_memory": {
       "title": "Pouca memória",
-      "advice": "Quando a memória acaba, o seu telefone pode fechar AnythingLLM no meio da resposta para liberar espaço, o que pode parecer um erro. Feche outros aplicativos ou use uma conexão remota para obter respostas mais confiáveis.",
+      "advice": "Quando a memória acaba, o seu telefone pode fechar OPEN-VERSE no meio da resposta para liberar espaço, o que pode parecer um erro. Feche outros aplicativos ou use uma conexão remota para obter respostas mais confiáveis.",
       "free": "Livre",
       "total": "Total",
       "model_loaded": "Modelo (carregado)",
@@ -1052,7 +1052,7 @@
       "plan_hint": "Requer um plano ChatGPT Plus ou Pro. O uso conta para os limites do seu plano.",
       "experimental_note": "Experimental: o suporte da OpenAI para usar seu plano do ChatGPT em outros apps ainda está em prévia e pode mudar ou parar de funcionar.",
       "notice_title": "Use seu plano do ChatGPT",
-      "notice_body": "Solicitações de IA elegíveis no AnythingLLM usarão seu plano do ChatGPT. Você pode gerenciar o uso a qualquer momento nas configurações do ChatGPT.",
+      "notice_body": "Solicitações de IA elegíveis no OPEN-VERSE usarão seu plano do ChatGPT. Você pode gerenciar o uso a qualquer momento nas configurações do ChatGPT.",
       "notice_confirm": "Entendi",
       "signed_in_as": "Conectado como {{email}}",
       "your_account": "sua conta do ChatGPT",
@@ -1064,7 +1064,7 @@
       "denied": "A conexão com o ChatGPT não foi permitida. Se o ChatGPT informou que uma permissão necessária não está disponível, seu plano não pode ser usado aqui - o login com o ChatGPT requer um plano Plus ou Pro.",
       "errors": {
         "not_eligible": "Sua conta do ChatGPT não pode ser usada aqui. O login com o ChatGPT requer um plano Plus ou Pro.",
-        "usage_limit": "Você atingiu o limite de uso do AnythingLLM no seu plano do ChatGPT. Gerencie o uso em {{url}}",
+        "usage_limit": "Você atingiu o limite de uso do OPEN-VERSE no seu plano do ChatGPT. Gerencie o uso em {{url}}",
         "usage_unavailable": "O uso do plano do ChatGPT está temporariamente indisponível. Tente novamente em instantes.",
         "unsupported": "Esta solicitação usa um recurso que não está disponível no seu plano do ChatGPT."
       }
@@ -1135,7 +1135,7 @@
       "url_must_be_gguf": "A URL deve terminar com .gguf"
     },
     "survey": {
-      "title": "Como o AnythingLLM pode ajud�-lo?",
+      "title": "Como o OPEN-VERSE pode ajud�-lo?",
       "description": "Selecione a opção que melhor se aplica a você.",
       "options": {
         "productivity": "Aumente a produtividade",
@@ -1147,14 +1147,14 @@
     },
     "data_handling": {
       "title": "Gerenciamento de dados e privacidade",
-      "description": "Com AnythingLLM, todas as conversas, documentos e outros dados são processados e armazenados no seu dispositivo.",
+      "description": "Com OPEN-VERSE, todas as conversas, documentos e outros dados são processados e armazenados no seu dispositivo.",
       "local_chats_title": "Chats locais",
       "local_chats_description": "Todas as conversas são armazenadas no seu dispositivo.",
       "embedding_title": "Incorporação de documentos",
       "embedding_description": "Todos os documentos e processos são realizados no seu dispositivo.",
       "agents_title": "Agentes de IA",
       "agents_description": "Todos os agentes funcionam no seu dispositivo e utilizam a internet apenas quando necessário (ex: pesquisa na web)",
-      "experience": "Experimente o AnythingLLM",
+      "experience": "Experimente o OPEN-VERSE",
       "setting_up": "Configurar seu primeiro espaço de trabalho",
       "default_workspace_name": "Meu espaço de trabalho"
     }
@@ -1222,8 +1222,8 @@
     }
   },
   "connect": {
-    "title": "Conectar a AnythingLLM",
-    "scan_description": "Escaneie o código QR para sua instância ou cliente AnythingLLM para sincronizar seus dados neste dispositivo móvel para IA em movimento!",
+    "title": "Conectar a OPEN-VERSE",
+    "scan_description": "Escaneie o código QR para sua instância ou cliente OPEN-VERSE para sincronizar seus dados neste dispositivo móvel para IA em movimento!",
     "previous_connections": "Conexões Anteriores",
     "verify": {
       "title": "Verificar Conexão",
@@ -1231,14 +1231,14 @@
       "registering": "Registrando seu dispositivo...",
       "few_seconds": "Isso pode levar alguns segundos...",
       "awaiting_approval": "Aguardando aprovação...",
-      "approve_in_app": "Aprove o dispositivo no aplicativo AnythingLLM...",
+      "approve_in_app": "Aprove o dispositivo no aplicativo OPEN-VERSE...",
       "collecting_data": "Coletando dados de instância...",
       "register_failed": "Falha ao registrar dispositivo. Tente novamente.",
       "register_failed_reason": "Falha ao registrar dispositivo: {{reason}}",
       "approval_failed": "Falha ao registrar ou aprovar dispositivo. Tente novamente."
     },
     "import": {
-      "connection_expired": "Sua conexão existente com AnythingLLM Desktop expirou.",
+      "connection_expired": "Sua conexão existente com OPEN-VERSE Desktop expirou.",
       "refresh_failed": "Falha ao atualizar espaços de trabalho",
       "go_home": "Voltar para casa",
       "thread_count_many": "{{formatted}} Threads",
@@ -1253,10 +1253,10 @@
       "sync_workspace_failed": "Falha ao sincronizar espaço de trabalho {{name}}",
       "sync_workspace_too_large": null,
       "workspaces": "Espaços de trabalho",
-      "platform_desktop": "AnythingLLM Desktop",
-      "platform_server": "AnythingLLM Server",
+      "platform_desktop": "OPEN-VERSE Desktop",
+      "platform_server": "OPEN-VERSE Server",
       "empty_title": "Nenhum espaço de trabalho encontrado",
-      "empty_body": "Crie um espaço de trabalho em AnythingLLM, depois arraste para atualizar.",
+      "empty_body": "Crie um espaço de trabalho em OPEN-VERSE, depois arraste para atualizar.",
       "sync_explainer": "Sincronização: copia as conversas e chats do seu espaço de trabalho para este dispositivo. A sincronização novamente substitui essa cópia. As conversas na thread padrão não são sincronizadas."
     }
   },
@@ -1456,13 +1456,13 @@
     "channels": {
       "download_progress": "Progresso do Download",
       "chat_replies": "Respostas de Chat",
-      "chat_replies_description": "Alertas quando uma resposta termina enquanto AnythingLLM está em segundo plano",
+      "chat_replies_description": "Alertas quando uma resposta termina enquanto OPEN-VERSE está em segundo plano",
       "scheduled_jobs": "Trabalhos Agendados",
       "scheduled_jobs_description": "Alertas quando um trabalho agendado termina de ser executado"
     },
     "blocked_nudge": {
       "title": "Seja notificado quando as respostas terminarem",
-      "message": "As notificações estão desativadas para AnythingLLM. Ative-as para receber um aviso quando uma resposta terminar enquanto seu telefone está bloqueado.",
+      "message": "As notificações estão desativadas para OPEN-VERSE. Ative-as para receber um aviso quando uma resposta terminar enquanto seu telefone está bloqueado.",
       "not_now": "Não agora",
       "open_settings": "Abrir configurações"
     },
@@ -1478,17 +1478,17 @@
     }
   },
   "home": {
-    "welcome_title": "Bem-vindo a AnythingLLM",
+    "welcome_title": "Bem-vindo a OPEN-VERSE",
     "get_started": "Comece criando um novo espaço de trabalho.",
     "create_workspace": "Criar Espaço de Trabalho",
     "default_workspace_name": "Meu Espaço de Trabalho"
   },
   "share": {
-    "unsupported_content": "Apenas arquivos, imagens e links podem ser compartilhados com AnythingLLM",
-    "finish_onboarding": "Termine de configurar AnythingLLM antes de compartilhar com ele",
+    "unsupported_content": "Apenas arquivos, imagens e links podem ser compartilhados com OPEN-VERSE",
+    "finish_onboarding": "Termine de configurar OPEN-VERSE antes de compartilhar com ele",
     "open_failed": "Não foi possível abrir o conteúdo compartilhado"
   },
   "deep_links": {
-    "finish_onboarding": "Termine de configurar AnythingLLM antes de abrir links para ele"
+    "finish_onboarding": "Termine de configurar OPEN-VERSE antes de abrir links para ele"
   }
 }

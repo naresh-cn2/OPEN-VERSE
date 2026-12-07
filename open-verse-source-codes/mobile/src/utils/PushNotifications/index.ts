@@ -82,7 +82,7 @@ class PushNotifications {
         // Primary notification channel
         notifee.createChannel({
             id: 'anythingllm-channel',
-            name: 'AnythingLLM',
+            name: 'OPEN-VERSE',
         }).then(createdChannelId => this.channels.primary = createdChannelId);
 
         // Progress channel to prevent vibration/sounds

@@ -67,7 +67,7 @@ class OpenRouterProvider extends BaseOpenAILikeProvider {
       // https://openrouter.ai/docs/api-reference/overview#headers
       defaultHeaders: {
         'HTTP-Referer': 'https://anythingllm.com',
-        'X-Title': 'AnythingLLM Mobile',
+        'X-Title': 'OPEN-VERSE Mobile',
       },
     });
     this.log(`${this.connectionProvider} initialized with model ${this.model}`);

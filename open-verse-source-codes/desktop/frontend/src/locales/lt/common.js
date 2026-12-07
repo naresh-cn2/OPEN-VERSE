@@ -8,7 +8,7 @@ const TRANSLATIONS = {
     llm: {
       title: "LLM pasirinkimas",
       description:
-        "AnythingLLM gali dirbti su daugeliu LLM tiekėjų. Ši paslauga bus atsakinga už pokalbių valdymą.",
+        "OPEN-VERSE gali dirbti su daugeliu LLM tiekėjų. Ši paslauga bus atsakinga už pokalbių valdymą.",
     },
     userSetup: {
       title: "Vartotojo nustatymas",
@@ -34,15 +34,15 @@ const TRANSLATIONS = {
       settingsHint: "Šiuos nustatymus bet kada galite pakeisti nustatymuose.",
     },
     survey: {
-      title: "Sveiki atvykę į AnythingLLM",
+      title: "Sveiki atvykę į OPEN-VERSE",
       description:
-        "Padėkite mums pritaikyti AnythingLLM jūsų poreikiams. Neprivaloma.",
+        "Padėkite mums pritaikyti OPEN-VERSE jūsų poreikiams. Neprivaloma.",
       email: "Koks jūsų el. pašto adresas?",
-      useCase: "Kam naudosite AnythingLLM?",
+      useCase: "Kam naudosite OPEN-VERSE?",
       useCaseWork: "Darbui",
       useCasePersonal: "Asmeniniam naudojimui",
       useCaseOther: "Kita",
-      comment: "Kaip sužinojote apie AnythingLLM?",
+      comment: "Kaip sužinojote apie OPEN-VERSE?",
       commentPlaceholder:
         "Reddit, Twitter, GitHub, YouTube ir kt. - Praneškite, kaip mus radote!",
       skip: "Praleisti apklausą",
@@ -112,7 +112,7 @@ const TRANSLATIONS = {
     "experimental-features": "Eksperimentinės funkcijos",
     contact: "Susisiekti su pagalba",
     "browser-extension": "Naršyklės plėtinys",
-    "mobile-app": "AnythingLLM mobiliesiems",
+    "mobile-app": "OPEN-VERSE mobiliesiems",
     channels: "Kanalai",
     "available-channels": {
       telegram: "„Telegram“",
@@ -203,7 +203,7 @@ const TRANSLATIONS = {
       add: "Pridėti naują žinutę",
       save: "Išsaugoti žinutes",
       heading: "Paaiškink man",
-      body: "AnythingLLM naudą",
+      body: "OPEN-VERSE naudą",
     },
     delete: {
       title: "Ištrinti darbo sritį",
@@ -818,7 +818,7 @@ const TRANSLATIONS = {
       "intelligent-skill-selection": {
         title: "Išmanusis įgūdžių pasirinkimas",
         description:
-          "Įjunkite neribotą kiekį įrankių ir sumažinkite žetonų (tokens) naudojimą iki 80 % vienai užklausai — AnythingLLM automatiškai parinks tinkamus įgūdžiai kiekvienai užklausai.",
+          "Įjunkite neribotą kiekį įrankių ir sumažinkite žetonų (tokens) naudojimą iki 80 % vienai užklausai — OPEN-VERSE automatiškai parinks tinkamus įgūdžiai kiekvienai užklausai.",
         "max-tools": {
           title: "Maksimalus įrankių kiekis",
           description:
@@ -855,12 +855,12 @@ const TRANSLATIONS = {
   customization: {
     interface: {
       title: "Sąsajos nustatymai",
-      description: "Nustatykite savo AnythingLLM sąsajos nustatymus.",
+      description: "Nustatykite savo OPEN-VERSE sąsajos nustatymus.",
     },
     branding: {
       title: "Prekės ženklas",
       description:
-        "Pritaikykite savo AnythingLLM instanciją naudodami savo prekės ženklą.",
+        "Pritaikykite savo OPEN-VERSE instanciją naudodami savo prekės ženklą.",
       tabs: {
         identity: "Identitetas",
         colors: "Spalvos",
@@ -870,7 +870,7 @@ const TRANSLATIONS = {
     },
     chat: {
       title: "Pokalbiai",
-      description: "Nustatykite savo AnythingLLM pokalbių nustatymus.",
+      description: "Nustatykite savo OPEN-VERSE pokalbių nustatymus.",
       auto_submit: {
         title: "Automatinis balso įvesties pateikimas",
         description: "Automatiškai pateikti balso įvestį po tylos periodo",
@@ -907,7 +907,7 @@ const TRANSLATIONS = {
       "display-language": {
         title: "Rodymo kalba",
         description:
-          "Pasirinkite pageidaujamą AnythingLLM sąsajos kalbą (jei yra vertimai).",
+          "Pasirinkite pageidaujamą OPEN-VERSE sąsajos kalbą (jei yra vertimai).",
       },
       logo: {
         title: "Prekės ženklo logotipas",
@@ -984,7 +984,7 @@ const TRANSLATIONS = {
   api: {
     title: "API raktai",
     description:
-      "API raktai leidžia programiškai pasiekti ir valdyti šią AnythingLLM instanciją.",
+      "API raktai leidžia programiškai pasiekti ir valdyti šią OPEN-VERSE instanciją.",
     link: "Skaityti API dokumentaciją",
     generate: "Generuoti naują API raktą",
     empty: "API raktų nerasta",
@@ -998,7 +998,7 @@ const TRANSLATIONS = {
       close: "Uždaryti",
       create: "Sukurti API raktą",
       helper:
-        "Sukūrus API raktą, jį galima naudoti programiškai pasiekti ir konfigūruoti šį AnythingLLM egzempliorių.",
+        "Sukūrus API raktą, jį galima naudoti programiškai pasiekti ir konfigūruoti šį OPEN-VERSE egzempliorių.",
       name: {
         label: "Pavadinimas",
         placeholder: "Produkcinė integracija",
@@ -1023,7 +1023,7 @@ const TRANSLATIONS = {
   llm: {
     title: "LLM pasirinkimas",
     description:
-      "Tai jūsų pasirinkto LLM pokalbių ir vektorių kūrimo tiekėjo duomenys ir nustatymai. Svarbu, kad šie raktai būtų aktualūs ir teisingi, kitaip AnythingLLM neveiks tinkamai.",
+      "Tai jūsų pasirinkto LLM pokalbių ir vektorių kūrimo tiekėjo duomenys ir nustatymai. Svarbu, kad šie raktai būtų aktualūs ir teisingi, kitaip OPEN-VERSE neveiks tinkamai.",
     provider: "LLM tiekėjas",
     providers: {
       azure_openai: {
@@ -1050,7 +1050,7 @@ const TRANSLATIONS = {
       "Tai jūsų pageidaujamo transkripcijos modelio tiekėjo duomenys ir nustatymai. Svarbu, kad šie raktai būtų aktualūs ir teisingi, kitaip medijos failai ir garsas nebus transkribuojami.",
     provider: "Transkripcijos tiekėjas",
     "warn-start":
-      "Naudojant vietinį Whisper modelį įrenginiuose su ribotu RAM ar CPU kiekiu, AnythingLLM gali sulėtėti apdorojant medijos failus.",
+      "Naudojant vietinį Whisper modelį įrenginiuose su ribotu RAM ar CPU kiekiu, OPEN-VERSE gali sulėtėti apdorojant medijos failus.",
     "warn-recommend": "Rekomenduojame bent 2 GB RAM ir įkelti failus <10 MB.",
     "warn-end":
       "Integruotas modelis bus automatiškai atsisiųstas pirmo naudojimo metu.",
@@ -1060,7 +1060,7 @@ const TRANSLATIONS = {
     "desc-start":
       "Naudojant LLM, kuris natūraliai nepalaiko vektorių kūrimo variklio - jums gali tekti papildomai nurodyti duomenis tekstui paversti vektoriais.",
     "desc-end":
-      "Vektorių kūrimas (embedding) yra procesas, paverčiantis tekstą skaitmeniniais vektoriais. Šie duomenys reikalingi norint paversti jūsų failus ir užklausas į formatą, kurį AnythingLLM gali apdoroti.",
+      "Vektorių kūrimas (embedding) yra procesas, paverčiantis tekstą skaitmeniniais vektoriais. Šie duomenys reikalingi norint paversti jūsų failus ir užklausas į formatą, kurį OPEN-VERSE gali apdoroti.",
     provider: {
       title: "Vektorių tiekėjas",
     },
@@ -1086,7 +1086,7 @@ const TRANSLATIONS = {
   vector: {
     title: "Vektorių duomenų bazė",
     description:
-      "Tai nustatymai, kaip veiks jūsų AnythingLLM instancija. Svarbu, kad šie duomenys būtų aktualūs ir teisingi.",
+      "Tai nustatymai, kaip veiks jūsų OPEN-VERSE instancija. Svarbu, kad šie duomenys būtų aktualūs ir teisingi.",
     provider: {
       title: "Vektorių duomenų bazės tiekėjas",
       description: "LanceDB papildomos konfigūracijos nereikia.",
@@ -1135,7 +1135,7 @@ const TRANSLATIONS = {
     password: {
       title: "Apsauga slaptažodžiu",
       description:
-        "Apsaugokite savo AnythingLLM instanciją slaptažodžiu. Jei jį pamiršite, atkūrimo būdo nėra, todėl būtinai jį išsisaugokite.",
+        "Apsaugokite savo OPEN-VERSE instanciją slaptažodžiu. Jei jį pamiršite, atkūrimo būdo nėra, todėl būtinai jį išsisaugokite.",
       "password-label": "Sistemos slaptažodis",
     },
   },
@@ -1153,7 +1153,7 @@ const TRANSLATIONS = {
   privacy: {
     title: "Privatumas ir duomenų tvarkymas",
     description:
-      "Tai jūsų konfigūracija, kaip prijungti trečiųjų šalių tiekėjai ir AnythingLLM tvarko jūsų duomenis.",
+      "Tai jūsų konfigūracija, kaip prijungti trečiųjų šalių tiekėjai ir OPEN-VERSE tvarko jūsų duomenis.",
     anonymous: "Anoniminė telemetrija įjungta",
   },
   connectors: {
@@ -1339,22 +1339,22 @@ const TRANSLATIONS = {
       fetching: "Atsiunčiama...",
       "fetch-website": "Gauti svetainę",
       "privacy-notice":
-        "Šie failai bus įkelti į dokumentų procesorių, veikiantį šioje AnythingLLM instancijoje. Šie failai nėra siunčiami ar bendrinami su trečiosiomis šalimis.",
+        "Šie failai bus įkelti į dokumentų procesorių, veikiantį šioje OPEN-VERSE instancijoje. Šie failai nėra siunčiami ar bendrinami su trečiosiomis šalimis.",
     },
     pinning: {
       what_pinning: "Kas yra dokumento prisegimas?",
       pin_explained_block1:
-        "Kai <b>prisegate</b> dokumentą AnythingLLM sistemoje, mes įtrauksime visą dokumento turinį į jūsų užklausos langą, kad jūsų LLM jį visiškai suprastų.",
+        "Kai <b>prisegate</b> dokumentą OPEN-VERSE sistemoje, mes įtrauksime visą dokumento turinį į jūsų užklausos langą, kad jūsų LLM jį visiškai suprastų.",
       pin_explained_block2:
         "Tai geriausiai veikia su <b>didelio konteksto modeliais</b> arba mažais failais, kurie yra labai svarbūs žinių bazei.",
       pin_explained_block3:
-        "Jei pagal numatytuosius nustatymus negaunate pageidaujamų atsakymų iš AnythingLLM, prisegimas yra puikus būdas gauti aukštesnės kokybės atsakymus vienu spustelėjimu.",
+        "Jei pagal numatytuosius nustatymus negaunate pageidaujamų atsakymų iš OPEN-VERSE, prisegimas yra puikus būdas gauti aukštesnės kokybės atsakymus vienu spustelėjimu.",
       accept: "Gerai, supratau",
     },
     watching: {
       what_watching: "Ką daro dokumento stebėjimas?",
       watch_explained_block1:
-        "Kai <b>stebite</b> dokumentą AnythingLLM sistemoje, mes <i>automatiškai</i> sinchronizuosime jūsų dokumento turinį iš originalaus šaltinio reguliariais intervalais. Tai automatiškai atnaujins turinį kiekvienoje darbo srityje, kurioje šis failas yra valdomas.",
+        "Kai <b>stebite</b> dokumentą OPEN-VERSE sistemoje, mes <i>automatiškai</i> sinchronizuosime jūsų dokumento turinį iš originalaus šaltinio reguliariais intervalais. Tai automatiškai atnaujins turinį kiekvienoje darbo srityje, kurioje šis failas yra valdomas.",
       watch_explained_block2:
         "Ši funkcija šiuo metu palaiko internetinį turinį ir nebus prieinama rankiniu būdu įkeltiems dokumentams.",
       watch_explained_block3_start:
@@ -1550,7 +1550,7 @@ const TRANSLATIONS = {
         edit_description: "Atnaujink šios informacijos turinį.",
         label: "Atmintis",
         placeholder:
-          "Pavyzdžiui, vartotojo vardas yra Joe, vartotojas dirba „AnythingLLM“ sistemoje ir pan.",
+          "Pavyzdžiui, vartotojo vardas yra Joe, vartotojas dirba „OPEN-VERSE“ sistemoje ir pan.",
         create: "Sukurti",
         save: "Įrašyti",
         cancel: "Atšaukti",
@@ -1697,7 +1697,7 @@ const TRANSLATIONS = {
         unauthenticated: {
           title: "Reikalinga autentifikacija",
           description:
-            "Prieš skelbdami elementus, turite prisijungti prie AnythingLLM bendruomenės centro.",
+            "Prieš skelbdami elementus, turite prisijungti prie OPEN-VERSE bendruomenės centro.",
           button: "Prisijungti prie bendruomenės centro",
         },
       },
@@ -1706,7 +1706,7 @@ const TRANSLATIONS = {
   telegram: {
     title: "Telegram robotas",
     description:
-      "Prisijunkite savo „AnythingLLM“ instanciją prie „Telegram“, kad galėtumėte kalbėti su savo darbo vietomis iš bet kurio įrenginio.",
+      "Prisijunkite savo „OPEN-VERSE“ instanciją prie „Telegram“, kad galėtumėte kalbėti su savo darbo vietomis iš bet kurio įrenginio.",
     setup: {
       step1: {
         title: "1 žingsnis: Sukurkite savo Telegram botą",

@@ -53,7 +53,7 @@ export async function applyBranding(pdfDoc: PDFDocument): Promise<void> {
         opacity: 0.6,
       });
     } else {
-      const fallbackText = 'Created with AnythingLLM';
+      const fallbackText = 'Created with OPEN-VERSE';
       const fontSize = 9;
       const textWidth = font.widthOfTextAtSize(fallbackText, fontSize);
       page.drawText(fallbackText, {
