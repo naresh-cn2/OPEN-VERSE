@@ -34,6 +34,10 @@ jobs:
           cd ../frontend && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
           cd .. && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
 
+      - name: Generate Prisma Client
+        working-directory: open-verse-source-codes/desktop/server
+        run: npx prisma generate
+
       - name: Build Frontend
         working-directory: open-verse-source-codes/desktop/frontend
         run: yarn build

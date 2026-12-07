@@ -1,12 +1,128 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
 const path = require('path');
-const { spawn } = require('child_process');
+const fs = require('fs');
+const http = require('http');
+const crypto = require('crypto');
+const { spawn, execFile } = require('child_process');
 const { checkForOpenVerseUpdate } = require('./auto-updater');
+
+const APP_ROOT = path.join(__dirname, '..');
+const SERVER_PORT = process.env.SERVER_PORT || 3001;
+const SERVER_URL = `http://localhost:${SERVER_PORT}`;
+const USER_DATA_DIR = app.getPath('userData');
+const STORAGE_DIR = path.join(USER_DATA_DIR, 'storage');
 
 let mainWindow = null;
 let serverProcess = null;
 let collectorProcess = null;
 let isQuitting = false;
+
+function windowIcon() {
+  const icons = path.join(APP_ROOT, 'assets', 'icons');
+  if (process.platform === 'win32') return path.join(icons, 'windows', 'icon.ico');
+  if (process.platform === 'darwin') return path.join(icons, 'macos', 'icon.icns');
+  return path.join(icons, 'linux', '512x512.png');
+}
+
+// Electron ships its own Node runtime, so child processes run through it
+// (ELECTRON_RUN_AS_NODE) instead of requiring Node to be installed on the machine.
+// It also guarantees native modules match the ABI they were built against.
+function spawnNode(scriptPath, extraEnv = {}) {
+  return spawn(process.execPath, [scriptPath], {
+    cwd: USER_DATA_DIR,
+    stdio: 'pipe',
+    env: {
+      ...process.env,
+      NODE_ENV: 'production',
+      ELECTRON_RUN_AS_NODE: '1',
+      SERVER_PORT: String(SERVER_PORT),
+      STORAGE_DIR,
+      ...extraEnv,
+    },
+  });
+}
+
+function pipeLogs(process, label) {
+  process.stdout.on('data', (data) => console.log(`[${label}] ${data}`));
+  process.stderr.on('data', (data) => console.error(`[${label}] ${data}`));
+}
+
+// Everything writable (database, documents, secrets) lives in the per-user app
+// data directory: the install directory is read-only on Windows and macOS.
+function ensureEnvironment() {
+  fs.mkdirSync(STORAGE_DIR, { recursive: true });
+  const envPath = path.join(USER_DATA_DIR, '.env');
+  if (fs.existsSync(envPath)) return;
+
+  const secret = () => crypto.randomBytes(24).toString('hex');
+  const databaseUrl = `file:${path.join(STORAGE_DIR, 'anythingllm.db').replace(/\\/g, '/')}`;
+  fs.writeFileSync(
+    envPath,
+    [
+      `SERVER_PORT=${SERVER_PORT}`,
+      `STORAGE_DIR="${STORAGE_DIR}"`,
+      `DATABASE_URL="${databaseUrl}"`,
+      `JWT_SECRET="${secret()}"`,
+      `SIG_KEY="${secret()}"`,
+      `SIG_SALT="${secret()}"`,
+      '',
+    ].join('\n')
+  );
+  console.log('[Bootstrap] wrote', envPath);
+}
+
+// Create/upgrade the SQLite schema before the server opens it.
+function runMigrations() {
+  const prismaCli = path.join(APP_ROOT, 'server', 'node_modules', 'prisma', 'build', 'index.js');
+  const schema = path.join(APP_ROOT, 'server', 'prisma', 'schema.prisma');
+  if (!fs.existsSync(prismaCli)) {
+    console.warn('[Bootstrap] prisma CLI not found, skipping migrations');
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve) => {
+    execFile(
+      process.execPath,
+      [prismaCli, 'migrate', 'deploy', '--schema', schema],
+      {
+        cwd: USER_DATA_DIR,
+        env: {
+          ...process.env,
+          ELECTRON_RUN_AS_NODE: '1',
+          STORAGE_DIR,
+          DATABASE_URL: `file:${path.join(STORAGE_DIR, 'anythingllm.db').replace(/\\/g, '/')}`,
+        },
+        timeout: 120000,
+      },
+      (error, stdout, stderr) => {
+        if (stdout) console.log(`[Prisma] ${stdout}`);
+        if (stderr) console.error(`[Prisma] ${stderr}`);
+        if (error) console.error('[Prisma] migration failed:', error.message);
+        resolve();
+      }
+    );
+  });
+}
+
+// The server serves the built frontend and the API, so the window can only load
+// once it is listening. Poll /api/ping until it answers or we give up.
+function waitForServer(url, timeoutMs = 60000) {
+  const deadline = Date.now() + timeoutMs;
+  return new Promise((resolve) => {
+    const attempt = () => {
+      const request = http.get(`${url}/api/ping`, (response) => {
+        response.resume();
+        resolve(true);
+      });
+      request.setTimeout(2000, () => request.destroy());
+      request.on('error', () => {
+        if (Date.now() > deadline) return resolve(false);
+        setTimeout(attempt, 500);
+      });
+    };
+    attempt();
+  });
+}
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -15,12 +131,13 @@ function createWindow() {
     minWidth: 900,
     minHeight: 600,
     show: false,
+    title: 'OPEN-VERSE',
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
       preload: path.join(__dirname, 'preload.js'),
     },
-    icon: path.join(__dirname, '..', 'assets', 'icons', 'windows', 'icon.ico'),
+    icon: windowIcon(),
   });
 
   mainWindow.once('ready-to-show', () => {
@@ -36,30 +153,28 @@ function createWindow() {
     return { action: 'deny' };
   });
 
-  // In production, load the built frontend from app.asar
-  // In development, load from the Vite dev server
+  // In production the server serves the built frontend at SERVER_URL, so the
+  // window talks to the same origin as the API. In development, load the Vite
+  // dev server instead.
   if (process.env.NODE_ENV === 'development') {
     mainWindow.loadURL('http://localhost:3000');
   } else {
-    const indexPath = path.join(__dirname, '..', 'frontend', 'dist', 'index.html');
-    mainWindow.loadFile(indexPath);
+    const indexPath = path.join(APP_ROOT, 'frontend', 'dist', 'index.html');
+    waitForServer(SERVER_URL).then((ready) => {
+      if (!mainWindow || mainWindow.isDestroyed()) return;
+      if (ready) {
+        mainWindow.loadURL(SERVER_URL);
+      } else {
+        console.error('[Server] did not become ready, loading UI from disk');
+        mainWindow.loadFile(indexPath);
+      }
+    });
   }
 }
 
 function startServer() {
-  serverProcess = spawn('node', [path.join(__dirname, '..', 'server', 'index.js')], {
-    cwd: path.join(__dirname, '..'),
-    stdio: 'pipe',
-    env: { ...process.env, NODE_ENV: 'production' },
-  });
-
-  serverProcess.stdout.on('data', (data) => {
-    console.log(`[Server] ${data}`);
-  });
-
-  serverProcess.stderr.on('data', (data) => {
-    console.error(`[Server] ${data}`);
-  });
+  serverProcess = spawnNode(path.join(APP_ROOT, 'server', 'index.js'));
+  pipeLogs(serverProcess, 'Server');
 
   serverProcess.on('close', (code) => {
     console.log(`[Server] exited with code ${code}`);
@@ -70,26 +185,17 @@ function startServer() {
 }
 
 function startCollector() {
-  collectorProcess = spawn('node', [path.join(__dirname, '..', 'collector', 'index.js')], {
-    cwd: path.join(__dirname, '..'),
-    stdio: 'pipe',
-    env: { ...process.env, NODE_ENV: 'production' },
-  });
-
-  collectorProcess.stdout.on('data', (data) => {
-    console.log(`[Collector] ${data}`);
-  });
-
-  collectorProcess.stderr.on('data', (data) => {
-    console.error(`[Collector] ${data}`);
-  });
+  collectorProcess = spawnNode(path.join(APP_ROOT, 'collector', 'index.js'));
+  pipeLogs(collectorProcess, 'Collector');
 
   collectorProcess.on('close', (code) => {
     console.log(`[Collector] exited with code ${code}`);
   });
 }
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
+  ensureEnvironment();
+  await runMigrations();
   startServer();
   startCollector();
   createWindow();
