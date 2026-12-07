@@ -286,8 +286,8 @@ health output says `gpu` for any Vulkan backend, so it does not tell you whether
 
 ## Build locally from source _not recommended for casual use_
 
-- `git clone` this repo and `cd anything-llm` to get to the root directory.
-- `touch server/storage/anythingllm.db` to create empty SQLite DB file.
+- `git clone` this repo and `cd open-verse` to get to the root directory.
+- `touch server/storage/open-verse.db` to create empty SQLite DB file.
 - `cd docker/`
 - `cp .env.example .env` **you must do this before building**
 - `docker-compose up -d --build` to build the image - this will take a few moments.

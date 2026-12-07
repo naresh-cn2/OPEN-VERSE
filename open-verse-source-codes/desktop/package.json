@@ -1,5 +1,5 @@
 {
-  "name": "anything-llm",
+  "name": "open-verse",
   "productName": "OPEN-VERSE",
   "version": "1.0.3",
   "description": "OPEN-VERSE - One AI. Every Device. Infinite Possibilities. A personal, autonomous AI universe powered by CN2.",
@@ -32,7 +32,7 @@
     "prisma:migrate": "cd server && npx prisma migrate dev --name init",
     "prisma:seed": "cd server && npx prisma db seed",
     "prisma:setup": "yarn prisma:generate && yarn prisma:migrate && yarn prisma:seed",
-    "prisma:reset": "node -e \"require('fs').writeFileSync('server/storage/anythingllm.db', '')\" && yarn prisma:migrate",
+    "prisma:reset": "node -e \"require('fs').writeFileSync('server/storage/open-verse.db', '')\" && yarn prisma:migrate",
     "prod:server": "cd server && yarn start",
     "prod:frontend": "cd frontend && yarn build",
     "build:frontend": "cd frontend && yarn build",
@@ -145,6 +145,7 @@
       "icon": "assets/icons/linux/512x512.png",
       "artifactName": "OPEN-VERSE-${version}.${ext}",
       "category": "Utility",
+      "executableName": "open-verse",
       "desktop": {
         "Name": "OPEN-VERSE",
         "GenericName": "AI Assistant",

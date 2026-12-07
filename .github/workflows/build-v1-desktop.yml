@@ -107,13 +107,31 @@ jobs:
           APPIMAGE=$(ls release/*.AppImage | head -n 1)
           chmod +x "$APPIMAGE"
           "$APPIMAGE" --appimage-extract > /dev/null
-          # The AppImage entry point is AppRun; fall back to the packaged
-          # executable under usr/bin when AppRun is missing.
+          # The AppImage runtime exports $APPDIR before it hands over to
+          # AppRun. When the extracted AppRun is launched directly that
+          # variable is missing and the template's fallback walks the path up
+          # until it is empty, which leaves $BIN pointing at "/open-verse".
+          # Export it ourselves so the launcher resolves the packaged binary
+          # exactly like it does when a user double clicks the AppImage.
+          export APPDIR="$PWD/squashfs-root"
           BIN="squashfs-root/AppRun"
-          if [ ! -x "$BIN" ]; then
-            BIN=$(find squashfs-root/usr/bin -maxdepth 1 -type f \( -name 'OPEN-VERSE*' -o -name 'open-verse*' \) | head -n 1)
-          fi
           echo "Smoke testing $BIN"
+          # The packaged binary and the launcher's $BIN must agree.
+          if [ ! -x "squashfs-root/open-verse" ]; then
+            echo "::error::Packaged Linux binary is missing"
+            ls -la squashfs-root
+            exit 1
+          fi
+          if ! grep -q 'BIN="$APPDIR/open-verse"' squashfs-root/AppRun; then
+            echo "::error::AppRun does not point at the packaged binary"
+            grep -n 'BIN=' squashfs-root/AppRun
+            exit 1
+          fi
+          # No AnythingLLM branding may survive in the Linux package.
+          if [ -e "squashfs-root/anything-llm" ]; then
+            echo "::error::Packaged app still ships an anything-llm binary"
+            exit 1
+          fi
           # The packaged server and collector need their production
           # dependencies inside the bundle, otherwise the app dies on boot
           # with "Cannot find module 'dotenv'".
@@ -143,5 +161,5 @@ jobs:
             tail -n 40 /tmp/openverse.log
             exit 1
           fi
-          pkill -f "$BIN" || true
+          pkill -f "squashfs-root/open-verse" || true
           echo "Packaged app booted and served the UI"

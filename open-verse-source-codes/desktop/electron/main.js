@@ -58,7 +58,7 @@ function ensureEnvironment() {
   if (fs.existsSync(envPath)) return;
 
   const secret = () => crypto.randomBytes(24).toString('hex');
-  const databaseUrl = `file:${path.join(STORAGE_DIR, 'anythingllm.db').replace(/\\/g, '/')}`;
+  const databaseUrl = `file:${path.join(STORAGE_DIR, 'open-verse.db').replace(/\\/g, '/')}`;
   fs.writeFileSync(
     envPath,
     [
@@ -93,7 +93,7 @@ function runMigrations() {
           ...process.env,
           ELECTRON_RUN_AS_NODE: '1',
           STORAGE_DIR,
-          DATABASE_URL: `file:${path.join(STORAGE_DIR, 'anythingllm.db').replace(/\\/g, '/')}`,
+          DATABASE_URL: `file:${path.join(STORAGE_DIR, 'open-verse.db').replace(/\\/g, '/')}`,
         },
         timeout: 120000,
       },
