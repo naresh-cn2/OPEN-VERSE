@@ -4,7 +4,7 @@
   "version": "1.0.3",
   "description": "OPEN-VERSE - One AI. Every Device. Infinite Possibilities. A personal, autonomous AI universe powered by CN2.",
   "main": "electron/main.js",
-  "type": "module",
+  "type": "commonjs",
   "author": "CN2 (BUKYA NARESH)",
   "license": "MIT",
   "repository": {

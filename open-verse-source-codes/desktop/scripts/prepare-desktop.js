@@ -6,14 +6,13 @@
  *
  * Usage: node scripts/prepare-desktop.js  (also runs automatically before `yarn build:desktop`)
  *
- * This file is ESM because desktop/package.json sets "type": "module".
+ * CommonJS, because desktop/package.json is "type": "commonjs" - the Electron
+ * main process (electron/main.js) is CommonJS too.
  */
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+const fs = require('fs');
+const path = require('path');
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.join(here, '..');
+const root = path.join(__dirname, '..');
 const source = path.join(root, 'frontend', 'dist');
 const destination = path.join(root, 'server', 'public');
 

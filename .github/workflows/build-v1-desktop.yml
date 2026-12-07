@@ -80,3 +80,36 @@ jobs:
             [ -f "$f" ] || continue
             gh release upload v1.0.3 "$f" --clobber --repo naresh-cn2/open-verse-releases || true
           done
+
+      # Runs after the upload so a failure here never blocks publishing, but a
+      # packaged app that cannot boot still shows up as a red step.
+      - name: Smoke test the packaged app (Linux)
+        if: matrix.os == 'ubuntu-latest'
+        working-directory: open-verse-source-codes/desktop
+        run: |
+          set -uo pipefail
+          APPIMAGE=$(ls release/*.AppImage | head -n 1)
+          chmod +x "$APPIMAGE"
+          "$APPIMAGE" --appimage-extract > /dev/null
+          BIN=$(find squashfs-root -maxdepth 1 -type f \( -name 'OPEN-VERSE*' -o -name 'open-verse*' -o -name 'anything-llm*' \) | head -n 1)
+          echo "Smoke testing $BIN"
+          xvfb-run -a "$BIN" --no-sandbox --disable-gpu > /tmp/openverse.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf http://localhost:3001/ping > /tmp/ping.json 2>/dev/null; then
+              echo "Server came up after ${i}s: $(cat /tmp/ping.json)"
+              break
+            fi
+            sleep 1
+          done
+          if ! curl -sf http://localhost:3001/ping > /dev/null 2>&1; then
+            echo "::error::Packaged app did not start its local server"
+            tail -n 80 /tmp/openverse.log
+            exit 1
+          fi
+          if ! curl -sf http://localhost:3001/ | grep -q 'id="root"'; then
+            echo "::error::Packaged app did not serve the frontend shell"
+            tail -n 40 /tmp/openverse.log
+            exit 1
+          fi
+          pkill -f "$BIN" || true
+          echo "Packaged app booted and served the UI"
