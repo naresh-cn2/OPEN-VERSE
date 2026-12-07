@@ -18,7 +18,10 @@ let collectorProcess = null;
 let isQuitting = false;
 
 function windowIcon() {
-  const icons = path.join(APP_ROOT, 'assets', 'icons');
+  // assets/icons is shipped next to the app bundle via extraFiles.
+  const icons = app.isPackaged
+    ? path.join(process.resourcesPath, 'assets', 'icons')
+    : path.join(APP_ROOT, 'assets', 'icons');
   if (process.platform === 'win32') return path.join(icons, 'windows', 'icon.ico');
   if (process.platform === 'darwin') return path.join(icons, 'macos', 'icon.icns');
   return path.join(icons, 'linux', '512x512.png');

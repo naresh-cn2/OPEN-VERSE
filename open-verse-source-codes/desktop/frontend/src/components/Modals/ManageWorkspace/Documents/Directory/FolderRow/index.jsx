@@ -1,6 +1,6 @@
 import { useState } from "react";
 import FileRow from "../FileRow";
-import { CaretDown, FolderNotch, CircleNotch } from "@phosphor-icons/react";
+import { CaretDown, FolderSimple, CircleNotch } from "@phosphor-icons/react";
 import { middleTruncate } from "@/utils/directories";
 import { useTranslation } from "react-i18next";
 
@@ -130,7 +130,7 @@ export default function FolderRow({
           >
             <CaretDown className="text-base font-bold w-4 h-4" />
           </div>
-          <FolderNotch
+          <FolderSimple
             className="shrink-0 text-base font-bold w-4 h-4 mr-[3px]"
             weight="fill"
           />

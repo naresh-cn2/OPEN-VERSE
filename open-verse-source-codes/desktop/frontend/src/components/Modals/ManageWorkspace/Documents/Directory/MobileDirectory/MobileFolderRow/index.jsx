@@ -4,7 +4,7 @@ import {
   CaretRight,
   CircleNotch,
   File,
-  FolderNotch,
+  FolderSimple,
 } from "@phosphor-icons/react";
 import {
   formatDateTimeAsMoment,
@@ -47,7 +47,7 @@ export default function MobileFolderRow({
           label={item.name}
           onToggle={() => onToggleFolder(item, files)}
         />
-        <FolderNotch
+        <FolderSimple
           weight="fill"
           className="w-5 h-5 shrink-0 text-zinc-400 light:text-slate-400"
         />

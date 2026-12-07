@@ -62,6 +62,8 @@
     "files": [
       "electron/**/*",
       "server/**/*",
+      "server/node_modules/.prisma/**/*",
+      "server/node_modules/@prisma/**/*",
       "collector/**/*",
       "frontend/dist/**/*",
       "frontend/index.html",
