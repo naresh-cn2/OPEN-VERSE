@@ -133,6 +133,17 @@ jobs:
           sed -i '' 's/platform :ios, .*/platform :ios, '"'"'15.1'"'"'/' Podfile
           echo 'use_modular_headers!' >> Podfile
           pod install --repo-update
+          # React-RuntimeCore and React-jsitooling both publish their headers
+          # into the same `react/runtime` directory, so CocoaPods writes two
+          # module maps that each declare `module react_runtime`. Clang rejects
+          # the duplicate ("Redefinition of module 'react_runtime'"), so give
+          # the jsitooling map its own module name. Nothing imports it by name.
+          JSITOOLING_MAP="Pods/Headers/Public/react_runtime/React-jsitooling.modulemap"
+          if [ -f "$JSITOOLING_MAP" ]; then
+            echo "::notice::Renaming duplicate react_runtime module map"
+            sed -i '' 's/^module react_runtime\([ {]\)/module react_jsitooling\1/' "$JSITOOLING_MAP"
+            cat "$JSITOOLING_MAP"
+          fi
 
       - name: Build Unsigned iOS Archive & Package IPA
         working-directory: open-verse-source-codes/mobile/ios
