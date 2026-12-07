@@ -60,5 +60,15 @@ target 'AnythingLLM' do
         build_config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = definitions
       end
     end
+
+    # The define above is not enough: fmt's own pod xcconfig overrides it, so
+    # rewrite the keyword in the vendored headers instead. `FMT_CONSTEVAL` is
+    # uppercase and therefore untouched by this case-sensitive replacement.
+    fmt_headers = Dir.glob(File.join(installer.sandbox.root, 'fmt', 'include', 'fmt', '*.h'))
+    fmt_headers.each do |header|
+      contents = File.read(header)
+      next unless contents.include?('consteval')
+      File.write(header, contents.gsub('consteval', 'constexpr'))
+    end
   end
 end
