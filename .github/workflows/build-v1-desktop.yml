@@ -3,6 +3,9 @@ name: Build OPEN-VERSE v1.0.3 Desktop (Windows, macOS, Linux)
 on:
   push:
     branches: [main]
+    paths:
+      - 'open-verse-source-codes/desktop/**'
+      - '.github/workflows/build-v1-desktop.yml'
   workflow_dispatch:
 
 permissions:

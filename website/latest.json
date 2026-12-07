@@ -13,6 +13,9 @@
     },
     "android": {
       "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.3/OPEN-VERSE-1.0.3.apk"
+    },
+    "ios": {
+      "url": "https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.3/OPEN-VERSE-1.0.3-ios-unsigned.ipa"
     }
   }
 }

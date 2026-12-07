@@ -3,6 +3,9 @@ name: Build OPEN-VERSE v1.0.3 Mobile (Android & iOS)
 on:
   push:
     branches: [main]
+    paths:
+      - 'open-verse-source-codes/mobile/**'
+      - '.github/workflows/build-v1-mobile.yml'
   workflow_dispatch:
 
 permissions:
