@@ -6,12 +6,13 @@ on:
     paths:
       - 'mobile-shell/**'
       - '.github/workflows/build-v2-mobile.yml'
-    # Website and documentation edits never change a binary - keep them out of CI.
-    paths-ignore:
-      - 'website/**'
-      - 'website-new/**'
-      - 'assets/**'
-      - '*.md'
+      # Website and documentation edits never change a binary - keep them out of CI.
+      # GitHub does not allow `paths` and `paths-ignore` on the same event, so the
+      # ignored paths are excluded with a negative pattern instead.
+      - '!website/**'
+      - '!website-new/**'
+      - '!assets/**'
+      - '!*.md'
   workflow_dispatch:
 
 permissions:
