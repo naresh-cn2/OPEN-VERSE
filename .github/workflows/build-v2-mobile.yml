@@ -1,18 +1,8 @@
 name: Build OPEN-VERSE v2.0.0 Mobile (Android & iOS)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'mobile-shell/**'
-      - '.github/workflows/build-v2-mobile.yml'
-      # Website and documentation edits never change a binary - keep them out of CI.
-      # GitHub does not allow `paths` and `paths-ignore` on the same event, so the
-      # ignored paths are excluded with a negative pattern instead.
-      - '!website/**'
-      - '!website-new/**'
-      - '!assets/**'
-      - '!*.md'
+  # Manual runs only. The mobile companion is built on demand so a push to the
+  # repository never burns CI minutes on a release that is not wanted yet.
   workflow_dispatch:
 
 permissions:

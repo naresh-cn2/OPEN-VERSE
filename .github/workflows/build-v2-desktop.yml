@@ -1,18 +1,8 @@
 name: Build OPEN-VERSE v2.0.0 Desktop (Windows, macOS, Linux)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'open-verse-source-codes/desktop/**'
-      - '.github/workflows/build-v2-desktop.yml'
-      # Website and documentation edits never change a binary - keep them out of CI.
-      # GitHub does not allow `paths` and `paths-ignore` on the same event, so the
-      # ignored paths are excluded with a negative pattern instead.
-      - '!website/**'
-      - '!website-new/**'
-      - '!assets/**'
-      - '!*.md'
+  # Manual runs only. The desktop installers are built on demand so a push to
+  # the repository never burns CI minutes on a release that is not wanted yet.
   workflow_dispatch:
 
 permissions:
