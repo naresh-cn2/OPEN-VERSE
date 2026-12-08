@@ -49,6 +49,15 @@ jobs:
           ( cd collector && yarn install --production --ignore-engines --ignore-scripts --frozen-lockfile ) \
             || echo "::warning::Could not prune the collector development dependencies"
           du -sh ./server/node_modules ./collector/node_modules
+          # Fail fast with a clear message if the production tree is missing a
+          # runtime dependency. A resolution that does not come from the
+          # committed lockfile hoists some transitive packages differently
+          # (express then cannot find content-type) and the packaged app dies
+          # on boot with "Cannot find module 'content-type'".
+          ( cd server && node -e "require('express')" ) \
+            || { echo "::error::The pruned server dependencies are incomplete"; exit 1; }
+          ( cd collector && node -e "require('dotenv')" ) \
+            || { echo "::error::The pruned collector dependencies are incomplete"; exit 1; }
 
       - name: Generate Prisma Client
         working-directory: open-verse-source-codes/desktop/server
