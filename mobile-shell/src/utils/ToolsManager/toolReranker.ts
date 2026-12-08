@@ -1,7 +1,7 @@
 import { RERANKER_MODEL, resolveDestinationPathFromGGUFUrl } from "@/utils/models/defaults";
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import { downloadFileAtomic } from "@/utils/fs/atomicDownload";
-import { initLlama, LlamaContext } from "llama.rn";
+import { initLlama, LlamaContext } from "@/utils/vendor/llamaRn";
 import Telemetry from "@/utils/Telemetry";
 import NetInfo from "@react-native-community/netinfo";
 import { Alert } from "react-native";

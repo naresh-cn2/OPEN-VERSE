@@ -1,6 +1,6 @@
 import { RERANKER_MODEL, resolveDestinationPathFromGGUFUrl } from "@/utils/models/defaults";
 import * as RNFS from '@dr.pogodin/react-native-fs';
-import { initLlama, LlamaContext } from "llama.rn";
+import { initLlama, LlamaContext } from "@/utils/vendor/llamaRn";
 import Telemetry from "@/utils/Telemetry";
 import type { SemanticSearchResult } from "@/utils/VectorDB";
 

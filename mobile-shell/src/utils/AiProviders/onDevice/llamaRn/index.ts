@@ -4,7 +4,7 @@ import {
   type CompletionParams,
   type NativeCompletionResult,
   type TokenData,
-} from 'llama.rn';
+} from '@/utils/vendor/llamaRn';
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import { Model } from '@/utils/types';
 import { defaultModels } from '@/utils/models';

@@ -40,7 +40,7 @@ export default function ActionMenu({ isFullScreen, chatHandler, speechToText, ..
                     >
                         <Stop size={25} color="#FFF" weight='fill' />
                     </TouchableOpacity>
-                ) : speechToText.isListening ? (
+                ) : speechToText.available && speechToText.isListening ? (
                     <TouchableOpacity
                         onPress={speechToText.stopListening}
                         accessibilityLabel={t('chat.prompt_input.stop_recording')}
@@ -49,14 +49,18 @@ export default function ActionMenu({ isFullScreen, chatHandler, speechToText, ..
                         <VoiceRecordingIndicator volume={speechToText.volume} />
                     </TouchableOpacity>
                 ) : promptIsEmpty ? (
-                    <TouchableOpacity
-                        onPress={speechToText.startListening}
-                        disabled={chatHandler.promptDisabled}
-                        accessibilityLabel={t('chat.prompt_input.voice_input')}
-                        className='flex flex-row items-center gap-x-2 disabled:opacity-50'
-                    >
-                        <Microphone size={25} color="#FFF" weight='fill' />
-                    </TouchableOpacity>
+                    // Dictation is a desktop-only capability - the mobile companion
+                    // shows no microphone instead of one that cannot work.
+                    speechToText.available ? (
+                        <TouchableOpacity
+                            onPress={speechToText.startListening}
+                            disabled={chatHandler.promptDisabled}
+                            accessibilityLabel={t('chat.prompt_input.voice_input')}
+                            className='flex flex-row items-center gap-x-2 disabled:opacity-50'
+                        >
+                            <Microphone size={25} color="#FFF" weight='fill' />
+                        </TouchableOpacity>
+                    ) : null
                 ) : (
                     <TouchableOpacity
                         onLongPress={chatHandler.reset}

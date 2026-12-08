@@ -2,7 +2,7 @@ import { EMBEDDING_MODEL, resolveDestinationPathFromGGUFUrl } from "@/utils/mode
 import TextSplitter, { TextSplitterConfig } from "@/utils/TextSplitter";
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import { downloadFileAtomic } from "@/utils/fs/atomicDownload";
-import { initLlama, LlamaContext, NativeEmbeddingResult } from "llama.rn";
+import { initLlama, LlamaContext, NativeEmbeddingResult } from "@/utils/vendor/llamaRn";
 import Telemetry from "@/utils/Telemetry";
 
 type EmbedderPrefixType = 'query' | 'embed_document';

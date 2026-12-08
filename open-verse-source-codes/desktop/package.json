@@ -1,7 +1,7 @@
 {
   "name": "open-verse",
   "productName": "OPEN-VERSE",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "description": "OPEN-VERSE - One AI. Every Device. Infinite Possibilities. A personal, autonomous AI universe powered by CN2.",
   "main": "electron/main.js",
   "type": "commonjs",
@@ -44,7 +44,6 @@
     "translations:create": "cd extras/translator && node index.mjs --all && cd ../../frontend && yarn lint && cd ../.."
   },
   "private": false,
-  "productName": "OPEN-VERSE",
   "appId": "dev.cn2.openverse",
   "devDependencies": {
     "concurrently": "^9.1.2",
@@ -115,7 +114,7 @@
       ],
       "icon": "assets/icons/windows/icon.ico",
       "publisherName": "CN2",
-      "artifactName": "OPEN-VERSE-${version}-${arch}-setup.${ext}"
+      "artifactName": "OPEN-VERSE-${version}-win64-setup.${ext}"
     },
     "mac": {
       "target": [
@@ -156,9 +155,6 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true
-    },
-    "config": {
-      "includeSubNodeModules": true
     }
   }
 }

@@ -5,6 +5,14 @@ type ChangelogEntry = {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '2.0.0',
+    content: [
+      '- **Lightweight mobile companion** — the app is now a fast QR remote for your desktop OPEN-VERSE (Hermes / CN2) host instead of a full local AI client',
+      '- **On-device models and dictation moved to the desktop** — inference, embeddings and speech-to-text now run on the paired desktop host, which keeps the mobile build small and the app quick to install',
+      '- **Renamed release train** — the Android and iOS artifacts are now published as OPEN-VERSE 2.0.0',
+    ].join('\n'),
+  },
+  {
     version: '1.3.2',
     content: [
       '- **Onboarding fix** — if setup was interrupted, the app now picks up where you left off instead of skipping the last step',

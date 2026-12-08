@@ -1,5 +1,5 @@
 import uiStore from "@/store/UIStore";
-import { NativeCompletionResult } from "llama.rn";
+import { NativeCompletionResult } from "@/utils/vendor/llamaRn";
 import { generateUUID } from "../constants";
 import { ICompleteResponse, IStreamCallback, IStreamEvent } from "../AiProviders/baseOpenAILikeProvider";
 import Tools from './tools';

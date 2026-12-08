@@ -1,4 +1,4 @@
-import { addNativeLogListener, loadLlamaModelInfo, toggleNativeLog } from 'llama.rn';
+import { addNativeLogListener, loadLlamaModelInfo, toggleNativeLog } from '@/utils/vendor/llamaRn';
 
 /**
  * Estimates how much RAM an on-device chat needs, per model, before anything is loaded.

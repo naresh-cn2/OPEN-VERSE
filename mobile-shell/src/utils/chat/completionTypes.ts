@@ -1,4 +1,4 @@
-import { CompletionParams as LlamaRNCompletionParams } from 'llama.rn';
+import { CompletionParams as LlamaRNCompletionParams } from '@/utils/vendor/llamaRn';
 
 // Alias allows flexibility to switch API providers later
 // We should move towards OpenAI Compatible API Params

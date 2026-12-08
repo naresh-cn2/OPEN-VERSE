@@ -1,11 +1,17 @@
-name: Build OPEN-VERSE v1.0.3 Mobile (Android & iOS)
+name: Build OPEN-VERSE v2.0.0 Mobile (Android & iOS)
 
 on:
   push:
     branches: [main]
     paths:
       - 'mobile-shell/**'
-      - '.github/workflows/build-v1-mobile.yml'
+      - '.github/workflows/build-v2-mobile.yml'
+    # Website and documentation edits never change a binary - keep them out of CI.
+    paths-ignore:
+      - 'website/**'
+      - 'website-new/**'
+      - 'assets/**'
+      - '*.md'
   workflow_dispatch:
 
 permissions:
@@ -73,17 +79,17 @@ jobs:
             echo "::error::Gradle assembleRelease failed after 3 attempts"
             exit 1
           fi
-          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/OPEN-VERSE-1.0.3.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/OPEN-VERSE-2.0.0.apk"
 
       - name: Verify OPEN-VERSE branding in APK
         run: |
           set -e
           echo "Checking app label and version in resources.arsc..."
-          if ! unzip -p OPEN-VERSE-1.0.3.apk resources.arsc | grep -a -q "OPEN-VERSE"; then
+          if ! unzip -p OPEN-VERSE-2.0.0.apk resources.arsc | grep -a -q "OPEN-VERSE"; then
             echo "::error::APK is not branded OPEN-VERSE"
             exit 1
           fi
-          if unzip -p OPEN-VERSE-1.0.3.apk resources.arsc | grep -a -q "AnythingLLM"; then
+          if unzip -p OPEN-VERSE-2.0.0.apk resources.arsc | grep -a -q "AnythingLLM"; then
             echo "::error::APK still contains AnythingLLM branding"
             exit 1
           fi
@@ -92,14 +98,24 @@ jobs:
       - name: Upload Android APK as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OPEN-VERSE-1.0.3-apk
-          path: OPEN-VERSE-1.0.3.apk
+          name: OPEN-VERSE-2.0.0-apk
+          path: OPEN-VERSE-2.0.0.apk
 
       - name: Upload Android APK to Release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v1.0.3 OPEN-VERSE-1.0.3.apk --clobber --repo naresh-cn2/open-verse-releases
+          set -euo pipefail
+          REPO="naresh-cn2/open-verse-releases"
+          TAG="v2.0.0"
+          # The release is created here so a fresh tag never blocks the upload.
+          if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
+            gh release create "$TAG" --repo "$REPO" --target main \
+              --title "OPEN-VERSE v2.0.0" \
+              --notes "OPEN-VERSE v2.0.0 - the mobile companion is now a lightweight QR remote for the desktop Hermes (CN2) host." \
+              || echo "::warning::Release $TAG already exists (created by a parallel run)"
+          fi
+          gh release upload "$TAG" OPEN-VERSE-2.0.0.apk --clobber --repo "$REPO"
 
   build-ios:
     # Unsigned IPA for sideloading / TestFlight import. Runs independently of Android.
@@ -141,10 +157,19 @@ jobs:
             -archivePath build/OPEN-VERSE.xcarchive archive
           mkdir -p build/Payload
           cp -R build/OPEN-VERSE.xcarchive/Products/Applications/*.app build/Payload/
-          cd build && zip -r "$GITHUB_WORKSPACE/OPEN-VERSE-1.0.3-ios-unsigned.ipa" Payload
+          cd build && zip -r "$GITHUB_WORKSPACE/OPEN-VERSE-2.0.0-ios-unsigned.ipa" Payload
 
       - name: Upload Unsigned IPA to Release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v1.0.3 OPEN-VERSE-1.0.3-ios-unsigned.ipa --clobber --repo naresh-cn2/open-verse-releases
+          set -euo pipefail
+          REPO="naresh-cn2/open-verse-releases"
+          TAG="v2.0.0"
+          if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
+            gh release create "$TAG" --repo "$REPO" --target main \
+              --title "OPEN-VERSE v2.0.0" \
+              --notes "OPEN-VERSE v2.0.0 - the mobile companion is now a lightweight QR remote for the desktop Hermes (CN2) host." \
+              || echo "::warning::Release $TAG already exists (created by a parallel run)"
+          fi
+          gh release upload "$TAG" OPEN-VERSE-2.0.0-ios-unsigned.ipa --clobber --repo "$REPO"

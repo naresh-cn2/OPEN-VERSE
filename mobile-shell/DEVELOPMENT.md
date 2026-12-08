@@ -27,22 +27,14 @@ cd ios && pod install && cd ..
 npx react-native run-ios
 ```
 
-## On-device runtime (llama.rn)
+## On-device runtime
 
-On-device inference uses [llama.rn](https://github.com/mybigday/llama.rn), which requires the React Native
-**New Architecture** (`newArchEnabled=true` in `android/gradle.properties`). During `yarn install` its
-postinstall script downloads the prebuilt `librnllama*.so` libraries from the matching GitHub release into
-`node_modules/llama.rn/android/src/main/jniLibs`.
+The on-device GGUF runtime was removed in v2.0.0. The mobile companion is now a lightweight QR remote for the
+desktop Hermes (CN2) host, so it no longer bundles [llama.rn](https://github.com/mybigday/llama.rn) (the
+llama.cpp bindings) or the native speech recognizer. Inference - and dictation - happen on the paired desktop.
 
-If that download fails (no network, or on Windows when `yarn` runs inside Git Bash where GNU `tar` mis-reads
-the `C:` drive letter as a remote host) re-run it from PowerShell / cmd:
-
-```bash
-node ./node_modules/llama.rn/install/download-native-artifacts.js --force
-```
-
-On-device inference is CPU-only by design. GPU and NPU offload paths were removed after measuring them slower
-than CPU on the devices we target, so please do not reintroduce them.
+The call sites still exist and are routed through `src/utils/vendor/llamaRn.ts`, a stub that fails with an
+actionable message instead of a missing-module crash. Use the desktop app for on-device models.
 
 ## Building for Release
 
@@ -63,7 +55,7 @@ This is a React Native application targeting Android (with iOS support planned).
 - **NativeWind / Tailwind CSS** — Styling
 - **MobX** — State management
 - **WatermelonDB** — Local database
-- **llama.rn** — On-device LLM inference (llama.cpp bindings)
+- **Hermes (CN2) host** — All inference runs on the paired desktop; the phone is the remote
 - **React Navigation** — Routing and navigation
 
 ### Project Structure

@@ -5,6 +5,7 @@ import { ArrowLeft, CaretDown, CaretRight, CheckCircle, FilmStrip, Microphone, S
 import SafeView from '@/components/SafeView';
 import ToggleSwitch from '@/components/ToggleSwitch';
 import useHighjackBackButtonPress from '@/hooks/useHighjackBackButtonPress';
+import { SPEECH_TO_TEXT_AVAILABLE } from '@/hooks/useSpeechToText';
 import { showToast } from '@/utils/Notification';
 import Telemetry from '@/utils/Telemetry';
 import {
@@ -192,13 +193,16 @@ function AssistantBehavior() {
     <View className="w-full flex flex-col" style={{ gap: 12 }}>
       <Text style={{ color: '#9F9FA0' }} className="text-sm uppercase">{t('settings.assistant.behavior_title')}</Text>
       <View className="flex flex-col rounded-lg" style={{ backgroundColor: '#1B1B1E', padding: 14, gap: 18 }}>
-        <BehaviorRow
-          icon={<Microphone size={20} color="#FFF" />}
-          label={t('settings.assistant.auto_listen')}
-          description={t('settings.assistant.auto_listen_description')}
-          isOn={!!preferences?.autoListen}
-          onToggle={() => toggle('autoListen')}
-        />
+        {/* Dictation is desktop-only, so the auto-listen toggle only exists where a recognizer does. */}
+        {SPEECH_TO_TEXT_AVAILABLE ? (
+          <BehaviorRow
+            icon={<Microphone size={20} color="#FFF" />}
+            label={t('settings.assistant.auto_listen')}
+            description={t('settings.assistant.auto_listen_description')}
+            isOn={!!preferences?.autoListen}
+            onToggle={() => toggle('autoListen')}
+          />
+        ) : null}
         <BehaviorRow
           icon={<Screencast size={20} color="#FFF" />}
           label={t('settings.assistant.auto_screenshot')}

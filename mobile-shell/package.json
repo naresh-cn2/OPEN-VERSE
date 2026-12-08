@@ -1,6 +1,6 @@
 {
   "name": "open-verse-mobile",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "private": true,
   "license": "GPL-3.0-or-later",
   "scripts": {
@@ -46,7 +46,6 @@
     "@react-native-firebase/app": "^23.3.1",
     "@react-native-firebase/crashlytics": "23.3.1",
     "@react-native-masked-view/masked-view": "^0.3.1",
-    "@react-native-voice/voice": "^3.2.4",
     "@react-navigation/drawer": "^7.13.10",
     "@react-navigation/native": "^7.3.18",
     "@stardazed/streams-text-encoding": "^1.0.2",
@@ -66,7 +65,6 @@
     "intl-pluralrules": "^2.0.1",
     "js-tiktoken": "^1.0.8",
     "jszip": "3.10.2",
-    "llama.rn": "0.12.9",
     "mammoth": "^1.12.3",
     "marked": "^5.0.5",
     "mobx": "^6.12.3",

@@ -463,18 +463,20 @@ function InputRow({ value, onChange, disabled, working, placeholder, onSend, onS
                 <Stop size={25} color="#FFF" weight="fill" />
             </TouchableOpacity>
         );
-    } else if (speechToText.isListening) {
+    } else if (speechToText.available && speechToText.isListening) {
         control = (
             <TouchableOpacity onPress={speechToText.stopListening} accessibilityLabel={t('chat.prompt_input.stop_recording')}>
                 <VoiceRecordingIndicator volume={speechToText.volume} />
             </TouchableOpacity>
         );
     } else if (!hasDraft) {
-        control = (
+        // Dictation is a desktop-only capability - the mobile companion shows no
+        // microphone instead of one that cannot work.
+        control = speechToText.available ? (
             <TouchableOpacity onPress={speechToText.startListening} disabled={disabled} accessibilityLabel={t('chat.prompt_input.voice_input')} style={{ opacity: disabled ? 0.4 : 1 }}>
                 <Microphone size={25} color="#FFF" weight="fill" />
             </TouchableOpacity>
-        );
+        ) : null;
     } else {
         control = (
             <TouchableOpacity onPress={onSend} disabled={!canSend} accessibilityLabel={t('chat.prompt_input.send_prompt')} style={{ opacity: canSend ? 1 : 0.4 }}>

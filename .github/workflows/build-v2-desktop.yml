@@ -1,11 +1,17 @@
-name: Build OPEN-VERSE v1.0.3 Desktop (Windows, macOS, Linux)
+name: Build OPEN-VERSE v2.0.0 Desktop (Windows, macOS, Linux)
 
 on:
   push:
     branches: [main]
     paths:
       - 'open-verse-source-codes/desktop/**'
-      - '.github/workflows/build-v1-desktop.yml'
+      - '.github/workflows/build-v2-desktop.yml'
+    # Website and documentation edits never change a binary - keep them out of CI.
+    paths-ignore:
+      - 'website/**'
+      - 'website-new/**'
+      - 'assets/**'
+      - '*.md'
   workflow_dispatch:
 
 permissions:
@@ -85,18 +91,6 @@ jobs:
           path: open-verse-source-codes/desktop/release/
           retention-days: 5
 
-      - name: Upload to Release (continue on error)
-        continue-on-error: true
-        working-directory: open-verse-source-codes/desktop
-        env:
-          GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
-        run: |
-          shopt -s nullglob
-          for f in release/*.exe release/*.dmg release/*.AppImage; do
-            [ -f "$f" ] || continue
-            gh release upload v1.0.3 "$f" --clobber --repo naresh-cn2/open-verse-releases || true
-          done
-
       # Runs after the upload so a failure here never blocks publishing, but a
       # packaged app that cannot boot still shows up as a red step.
       - name: Smoke test the packaged app (Linux)
@@ -163,3 +157,55 @@ jobs:
           fi
           pkill -f "squashfs-root/open-verse" || true
           echo "Packaged app booted and served the UI"
+
+  # Publishing happens in one place so the release always carries the complete
+  # v2.0.0 asset set (Windows, macOS and Linux) plus a matching checksum file.
+  publish-release:
+    needs: build-desktop
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-binaries-*
+          merge-multiple: true
+          path: dist
+
+      - name: Generate SHA256SUMS.txt
+        working-directory: dist
+        run: |
+          shopt -s nullglob
+          : > SHA256SUMS.txt
+          for f in *.exe *.dmg *.AppImage; do
+            [ -f "$f" ] || continue
+            sha256sum "$f" >> SHA256SUMS.txt
+          done
+          if [ ! -s SHA256SUMS.txt ]; then
+            echo "::error::No desktop binaries were found to checksum"
+            ls -la
+            exit 1
+          fi
+          cat SHA256SUMS.txt
+
+      - name: Publish the v2.0.0 release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REPO="naresh-cn2/open-verse-releases"
+          TAG="v2.0.0"
+          # The release is created here so a fresh tag never blocks the upload.
+          if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
+            gh release create "$TAG" --repo "$REPO" --target main \
+              --title "OPEN-VERSE v2.0.0" \
+              --notes "OPEN-VERSE v2.0.0 - the desktop app rebuilt on the Hermes (CN2) host, rebranded end to end with the Neon Cosmic identity. Windows, macOS and Linux installers ship with a self-contained runtime, so no separate Python install is required." \
+              || echo "::warning::Release $TAG already exists (created by a parallel run)"
+          fi
+          shopt -s nullglob
+          cd dist
+          for f in *.exe *.dmg *.AppImage SHA256SUMS.txt; do
+            [ -f "$f" ] || continue
+            echo "Uploading $f"
+            gh release upload "$TAG" "$f" --clobber --repo "$REPO"
+          done
+          echo "Published $TAG:"
+          gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name'
