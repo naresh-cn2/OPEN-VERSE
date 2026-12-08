@@ -3,107 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home | OPEN-VERSE</title>
+  <meta name="theme-color" content="#05070D" />
+  <meta name="description" content="OPEN-VERSE v1.0.1 — One AI Assistant. Infinite Possibilities. Run autonomous multi-model AI agents, local LLMs, and BYOK providers privately across Linux, macOS, Windows, and Android." />
+  <title>OPEN-VERSE — One AI Assistant. Infinite Possibilities.</title>
+  <meta property="og:title" content="OPEN-VERSE — One AI Assistant. Infinite Possibilities." />
+  <meta property="og:description" content="Run autonomous multi-model AI agents, local LLMs, and BYOK providers privately across Linux, macOS, Windows, and Android." />
+  <meta property="og:image" content="/public/openverse-og-card.png" />
+  <meta property="og:type" content="website" />
   <link rel="icon" href="/public/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/public/favicon-32x32.png" />
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
   <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="ambient-glow"></div>
+
   <header class="site-nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand-link">
-        <svg class="brand-mark" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M18 8C11.373 8 6 12.477 6 18C6 23.523 11.373 28 18 28C25.5 28 30.5 18 32 18C33.5 18 38.5 8 46 8C52.627 8 58 12.477 58 18C58 23.523 52.627 28 46 28C38.5 28 33.5 18 32 18C30.5 18 25.5 8 18 8Z" stroke="#e8eaed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-        <div>
-          <span class="brand-text">OPEN-VERSE</span>
-          <span class="brand-sub">by CN2</span>
+      <a href="index.html" class="brand-link" aria-label="OPEN-VERSE Home">
+        <img class="brand-logo" src="/public/openverse-infinity-icon.svg" alt="OPEN-VERSE Infinity mark" width="34" height="18" />
+        <div style="display:flex;flex-direction:column;line-height:1.1">
+          <span>OPEN-<span style="color:#EF4444">VERSE</span></span>
+          <span style="font-size:0.55rem;letter-spacing:0.22em;color:#A1A1AA;font-weight:600">THINK • SEARCH • EXECUTE</span>
         </div>
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="index.html" class="active">Home</a>
         <a href="features.html">Features</a>
-        <a href="download.html">Download</a>
-        <a href="releases.html">Releases</a>
-        <a href="docs.html">Docs</a>
-        <a href="community.html">Community</a>
+        <a href="download.html">Desktop</a>
+        <a href="download.html">Android</a>
+        <a href="docs.html">Architecture</a>
+        <a href="https://github.com/naresh-cn2/open-verse-releases" target="_blank" class="star-badge">★ GitHub</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="download.html" class="btn btn-primary nav-cta">Download v1.0.3</a>
+        <a href="download.html" class="btn btn-primary btn-sm nav-cta">Get Open-Verse v1.0.1</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
       </div>
     </div>
   </header>
 
   <main class="site-main">
-    <section class="section hero-section">
-      <div class="hero-grid">
-        <div>
-          <span class="hero-badge">v1.0.3 &bull; Stable</span>
-          <h1 class="hero-title">Autonomous AI, built for every device.</h1>
-          <p class="hero-sub">OPEN-VERSE is your personal AI universe. Run locally or in the cloud across Windows, macOS, Linux, and Android — with full device control, smart model routing, and per-user chat persistence.</p>
-          <div class="hero-btns">
-            <a href="download.html" class="btn btn-primary">Download Now</a>
-            <a href="features.html" class="btn">Explore Features</a>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <svg class="brand-mark" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M18 8C11.373 8 6 12.477 6 18C6 23.523 11.373 28 18 28C25.5 28 30.5 18 32 18C33.5 18 38.5 8 46 8C52.627 8 58 12.477 58 18C58 23.523 52.627 28 46 28C38.5 28 33.5 18 32 18C30.5 18 25.5 8 18 8Z" stroke="#e8eaed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-          <div class="openverse-wordmark">OPEN-VERSE</div>
-        </div>
+    <section class="hero-center">
+      <div class="hero-backdrop"></div>
+      <div class="pill-badge">OPEN-VERSE v1.0.1 IS LIVE // THINK &bull; SEARCH &bull; EXECUTE &rarr;</div>
+      <h1 class="hero-title">One AI Assistant.<br /><span class="crimson-word">Infinite</span> Possibilities.</h1>
+      <p class="hero-sub">
+        Run autonomous multi-model AI agents, local LLMs, and BYOK providers privately across Linux, macOS, Windows, and Android.
+      </p>
+      <div class="hero-actions">
+        <a href="download.html" class="btn btn-primary">Download for Your OS</a>
+        <a href="https://github.com/naresh-cn2/open-verse-releases" target="_blank" class="btn">View on GitHub</a>
       </div>
+    </section>
 
-      <div class="grid-3" style="margin-top:28px;">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon"><svg class="card-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="2" y="4" width="18" height="16" rx="2" fill="#1e1e1e" stroke="#3b82f6" stroke-width="1"/>
-  <circle cx="4.5" cy="6" r="0.7" fill="#ff5f56"/>
-  <circle cx="6" cy="6" r="0.7" fill="#febc2e"/>
-  <circle cx="7.5" cy="6" r="0.7" fill="#28c840"/>
-  <path d="M4 9h14M4 12h14M4 15h10" stroke="#e8eaed" stroke-width="1" opacity="0.3"/>
-</svg></div>
-            <h3>Cross-Platform</h3>
-          </div>
-          <p class="muted">Windows, macOS, Linux, Android — one installer per platform.</p>
+    <section class="workspace-frame" aria-label="OPEN-VERSE Desktop Workspace">
+      <div class="workspace-topbar">
+        <div class="win-dots"><span></span><span></span><span></span></div>
+        <div>OPEN-VERSE Desktop Workspace</div>
+        <div>v1.0.1</div>
+      </div>
+      <div class="workspace-body">
+        <aside class="ws-sidebar">
+          <div class="ws-item active">Threads</div>
+          <div class="ws-item">Agents</div>
+          <div class="ws-item">Local Models (.gguf)</div>
+          <div class="ws-item">BYOK Providers</div>
+          <div class="ws-item">Settings</div>
+        </aside>
+        <div class="ws-chat">
+          <div class="ws-msg"><strong>You:</strong> Run local private workspace with Ollama / GGUF + BYOK fallback.</div>
+          <div class="ws-msg"><strong>OPEN-VERSE:</strong> Local runtime active. Zero cloud lock-in, full multi-device sync ready.</div>
         </div>
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon"><svg class="card-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="11" cy="11" r="6" stroke="#3b82f6" stroke-width="1.2"/>
-  <path d="M11 5v2M11 16v2M5 11h2M16 11h2" stroke="#3b82f6" stroke-width="1.2" stroke-linecap="round"/>
-</svg></div>
-            <h3>Smart Routing</h3>
-          </div>
-          <p class="muted">Account login, API keys, or local Ollama — automatic model failover.</p>
-        </div>
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon"><svg class="card-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="11" cy="11" r="3" stroke="#3b82f6" stroke-width="1"/>
-  <circle cx="6" cy="6" r="1.5" stroke="#3b82f6" stroke-width="1"/>
-  <circle cx="16" cy="16" r="1.5" stroke="#3b82f6" stroke-width="1"/>
-  <path d="M8.5 8.5l2 2M13.5 13.5l2 2" stroke="#3b82f6" stroke-width="1" stroke-linecap="round"/>
-</svg></div>
-            <h3>Private by Default</h3>
-          </div>
-          <p class="muted">Chats live in your Google Drive appDataFolder — never on shared servers.</p>
-        </div>
+        <aside class="ws-right">
+          <div class="ws-item active">Agentic Workflows</div>
+          <div class="ws-item">Tool Execution</div>
+          <svg viewBox="0 0 220 70" width="100%" height="70" fill="none">
+            <polyline points="8,55 45,42 85,48 125,24 165,30 210,12" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
+            <polyline points="8,62 45,54 85,58 125,40 165,44 210,26" stroke="#EF4444" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </aside>
+      </div>
+    </section>
+
+    <section class="grid-4" style="margin-bottom:48px">
+      <div class="card"><h3>MULTI-MODEL AI AGENTS</h3><p>Local GGUF, Ollama, and BYOK cloud providers.</p></div>
+      <div class="card"><h3>CROSS-DEVICE SYNC</h3><p>Unified experience across Desktop and Android.</p></div>
+      <div class="card"><h3>SMART EXECUTION</h3><p>Autonomous workflows with real-time telemetry.</p></div>
+      <div class="card"><h3>PRIVACY FIRST</h3><p>Local-first storage with zero forced cloud lock-in.</p></div>
+    </section>
+
+    <section class="section-head">
+      <h2>Download OPEN-VERSE v1.0.1</h2>
+      <p>Direct, verified installers for every platform</p>
+    </section>
+    <section class="dl-grid">
+      <div class="card dl-card">
+        <h3>Android</h3>
+        <p>OPEN-VERSE-1.0.1.apk</p>
+        <a href="https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.1/OPEN-VERSE-1.0.1.apk" class="btn btn-primary btn-sm">Download .apk</a>
+      </div>
+      <div class="card dl-card">
+        <h3>Linux</h3>
+        <p>OPEN-VERSE-1.0.1.AppImage</p>
+        <a href="https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.1/OPEN-VERSE-1.0.1.AppImage" class="btn btn-primary btn-sm">Download .AppImage</a>
+      </div>
+      <div class="card dl-card">
+        <h3>macOS</h3>
+        <p>OPEN-VERSE-1.0.1-arm64.dmg</p>
+        <a href="https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.1/OPEN-VERSE-1.0.1-arm64.dmg" class="btn btn-primary btn-sm">Download .dmg</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div>OPEN-VERSE &bull; by CN2</div>
-    <div class="muted">MIT License &bull; &copy; 2026 OPEN-VERSE</div>
+    <div>OPEN-<span style="color:#EF4444">VERSE</span> &bull; THINK • SEARCH • EXECUTE</div>
+    <div>MIT License &bull; &copy; 2026 OPEN-VERSE</div>
   </footer>
 
   <script src="script.js"></script>

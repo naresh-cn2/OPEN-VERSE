@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="OPEN-VERSE by  CN2(https://cn2.is-a.dev/)" width="100%">
+  <img src="assets/banners/openverse-github-readme-banner.png" alt="OPEN-VERSE by CN2 (https://cn2.is-a.dev/)" width="100%">
 </p>
 
 # OPEN-VERSE
 
 <p align="center">
-  <a href="https://openvers.vercel.app/">Website</a> | <a href="https://openvers.vercel.app/download.html">Download v1.0.3</a> | <a href="https://openvers.vercel.app/features.html">Features</a> | <a href="https://openvers.vercel.app/releases.html">Releases</a>
+  <a href="https://openvers.vercel.app/">Website</a> | <a href="https://openvers.vercel.app/download.html">Download v1.0.0</a> | <a href="https://openvers.vercel.app/features.html">Features</a> | <a href="https://openvers.vercel.app/releases.html">Releases</a>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
   <a href="https://cn2.is-a.dev/"><img src="https://img.shields.io/badge/Built%20by-CN2-blueviolet?style=for-the-badge" alt="Built by CN2"></a>
 </p>
 
-**One AI. Every Device. Infinite Possibilities.**  
+**Stop Renting Intelligence. Own It.**  
 OPEN-VERSE is a personal, autonomous AI universe powered by **CN2**, built by **CN2** ([CN2.DEV — BUKYA NARESH](https://cn2.is-a.dev/)). It unifies desktop, mobile, web, and cloud execution under a single intelligent orchestration engine with persistent cross-device memory and 3-tier security policies.
 
 ---
