@@ -81,7 +81,7 @@ class MetaGenerator {
       { tag: "meta", props: { property: "og:type", content: "website" } },
       {
         tag: "meta",
-        props: { property: "og:url", content: "https://openvers.vercel.app" },
+        props: { property: "og:url", content: "https://open-verse.go-live.me" },
       },
       {
         tag: "meta",
@@ -113,7 +113,7 @@ class MetaGenerator {
       },
       {
         tag: "meta",
-        props: { property: "twitter:url", content: "https://openvers.vercel.app" },
+        props: { property: "twitter:url", content: "https://open-verse.go-live.me" },
       },
       {
         tag: "meta",

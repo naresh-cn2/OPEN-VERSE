@@ -32,10 +32,10 @@
 ### Phase 1 — Open-Source Foundation (Pull AnythingLLM, Rebrand & Publish to Website)
 - **Why:** Instead of building desktop and mobile apps from scratch, pull the battle-tested open-source AnythingLLM repositories (`Mintplex-Labs/anything-llm` and `Mintplex-Labs/anythingllm-mobile`) for all devices using the same codebase (Windows, macOS, Linux, Android, and iOS/iPadOS).
 - **What:**
-  1. Pull `Mintplex-Labs/anything-llm` (`open-verse-source-codes/desktop`) and `Mintplex-Labs/anythingllm-mobile` (`open-verse-source-codes/mobile`) for all 5 platforms.
+  1. Pull `Mintplex-Labs/anything-llm` (`open-verse-source-codes/desktop`) and `Mintplex-Labs/anythingllm-mobile` (`mobile-shell`) for all 5 platforms.
   2. Rebrand to **OPEN-VERSE** (`dev.cn2.openverse`, author `CN2`) with our `assets/` infinity icons and `OPEN-VERSE by CN2` banner.
-  3. Build and publish `v1.0.0` installers to `naresh-cn2/open-verse-releases` and our website (`https://openvers.vercel.app/download.html` & `releases.html`) so users can download and install directly from our website.
-  4. Wire `https://openvers.vercel.app/latest.json` in-app auto-updater so every device can upgrade in-place without losing local data.
+  3. Build and publish `v1.0.0` installers to `naresh-cn2/open-verse-releases` and our website (`https://open-verse.go-live.me/download.html` & `releases.html`) so users can download and install directly from our website.
+  4. Wire `https://open-verse.go-live.me/latest.json` in-app auto-updater so every device can upgrade in-place without losing local data.
 
 ### Phase 2 — Hermes Agent Replacement & Low-Latency Cloud Offload
 - **What:**
@@ -279,7 +279,7 @@ For every platform, verify:
 
 ## 2. Automated Build, Signing & Auto-Update Pipeline
 Build the website early, but **only publish download links to verified release artifacts**:
-- **Own Direct Binary Links Only:** Every download button on the OPEN-VERSE website must point to **our own** OPEN-VERSE release binaries (hosted on `naresh-cn2/OPEN-VERSE` GitHub Releases / `openvers.vercel.app`), **never** to upstream/original owner links (`NousResearch/hermes-agent`) and **never** to raw source files. Tapping Download on any device (Windows, macOS, Linux, Android) must directly download the real, compiled, installable app binary (`.exe`, `.dmg`, `.deb`, `.apk`).
+- **Own Direct Binary Links Only:** Every download button on the OPEN-VERSE website must point to **our own** OPEN-VERSE release binaries (hosted on `naresh-cn2/OPEN-VERSE` GitHub Releases / `open-verse.go-live.me`), **never** to upstream/original owner links (`NousResearch/hermes-agent`) and **never** to raw source files. Tapping Download on any device (Windows, macOS, Linux, Android) must directly download the real, compiled, installable app binary (`.exe`, `.dmg`, `.deb`, `.apk`).
 - **GitHub Actions CI/CD Release Pipeline:** Automatically builds all 4 targets (Windows `.msixbundle` / fast-install `.exe` matching Hermes Agent's instant installer, macOS `.dmg`, Linux `.deb`/`.AppImage`, Android `.apk`) on every git tag (`v*`), publishes them to GitHub Releases, and updates website download URLs automatically. (Avoid slow LZMA solid-compressed NSIS packages.)
 - **Code Signing & Integrity:** Digital signatures for Windows/macOS/Android to prevent OS security blocks + SHA-256 verification.
 - **In-App Auto-Updater:** Installed desktop and Android apps pull new CN2 skills and patches automatically without manual re-downloads.

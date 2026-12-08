@@ -1,6 +1,6 @@
 import { toast } from "react-toastify";
 
-const LATEST_JSON_URL = "https://openvers.vercel.app/latest.json";
+const LATEST_JSON_URL = "https://open-verse.go-live.me/latest.json";
 const CURRENT_VERSION = "1.0.0";
 
 function isNewerVersion(remote, local) {
@@ -22,7 +22,7 @@ export async function checkForOpenVerseUpdate() {
     const data = await res.json();
     if (data?.version && isNewerVersion(data.version, CURRENT_VERSION)) {
       toast.info(
-        `OPEN-VERSE v${data.version} is available! Visit openvers.vercel.app/download.html to update.`,
+        `OPEN-VERSE v${data.version} is available! Visit open-verse.go-live.me/download.html to update.`,
         { autoClose: 8000 }
       );
     }

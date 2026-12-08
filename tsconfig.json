@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowJs": true,
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./website/src/*"]
+    }
+  },
+  "include": ["website/**/*.ts", "website/**/*.tsx"],
+  "exclude": [
+    "node_modules",
+    "**/node_modules",
+    "**/.next",
+    "**/dist",
+    "**/build",
+    "mobile-shell",
+    "mobile-shell/**",
+    "open-verse-source-codes",
+    "open-verse-source-codes/**",
+    "hermes-agent",
+    "hermes-agent/**",
+    "website-new",
+    "website-new/**",
+    "account",
+    "CODEX",
+    "GEMINI-ANTIGRAVITY",
+    "vision"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "model": "gpt-5.4",
+  "reasoningEffort": "high",
+  "fastMode": false,
+  "agents": {
+    "defaultPersonality": "balanced",
+    "maxSubagents": 5,
+    "subagentTimeoutMs": 300000,
+    "guardianEnabled": true,
+    "autoDelegate": false
+  },
+  "tools": {
+    "defaultTimeoutMs": 30000,
+    "maxRetries": 3,
+    "sandboxDefault": "file_system"
+  },
+  "skills": {
+    "discoveryScopes": [
+      "user",
+      "repo",
+      "system",
+      "admin"
+    ],
+    "autoSelect": true,
+    "minSelectionScore": 0.6
+  },
+  "mcp": {
+    "enabled": true,
+    "transports": [
+      "stdio",
+      "streamable-http"
+    ],
+    "defaultTimeoutMs": 10000
+  },
+  "execution": {
+    "maxParallelSteps": 5,
+    "planTimeoutMs": 600000,
+    "backgroundTaskTimeoutMs": 3600000,
+    "checkpointIntervalMs": 60000
+  },
+  "memory": {
+    "retentionDays": 90,
+    "maxContextItems": 1000,
+    "compressionEnabled": true
+  },
+  "security": {
+    "guardianEnabled": true,
+    "auditLogging": true,
+    "sandboxDefault": "file_system",
+    "rateLimiting": {
+      "toolExecutionsPerMinute": 60,
+      "apiCallsPerMinute": 100,
+      "authAttemptsPerMinute": 10
+    }
+  },
+  "featureFlags": {
+    "autonomousExecution": false,
+    "multiAgentCoordination": true,
+    "skillComposition": true,
+    "backgroundExecution": true,
+    "checkpointResume": true
+  }
+}

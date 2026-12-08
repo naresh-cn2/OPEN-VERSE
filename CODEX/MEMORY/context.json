@@ -1,0 +1,39 @@
+[
+  {
+    "id": "perm-1796708578152-khy9h",
+    "type": "permission_request",
+    "content": {
+      "id": "perm-1796708578152-khy9h",
+      "userId": "test-user",
+      "permission": "file_system.write",
+      "reason": "Test write access",
+      "status": "pending",
+      "createdAt": "2026-12-08T05:42:58.153Z"
+    },
+    "metadata": {
+      "userId": "test-user",
+      "permission": "file_system.write",
+      "status": "pending"
+    },
+    "createdAt": "2026-12-08T05:42:58.153Z",
+    "updatedAt": "2026-12-08T05:42:58.153Z",
+    "accessCount": 0,
+    "lastAccessed": "2026-12-08T05:42:58.154Z"
+  },
+  {
+    "id": "conv-1796708578178",
+    "type": "conversation",
+    "content": {
+      "user": "Read the package.json file and tell me what it contains",
+      "agent": "main",
+      "timestamp": "2026-12-08T05:42:58.178Z"
+    },
+    "metadata": {
+      "intent": "explain"
+    },
+    "createdAt": "2026-12-08T05:42:58.178Z",
+    "updatedAt": "2026-12-08T05:42:58.178Z",
+    "accessCount": 1,
+    "lastAccessed": "2026-12-08T05:42:58.184Z"
+  }
+]

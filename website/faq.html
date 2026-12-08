@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070D" />
+    <script>document.documentElement.classList.add('js');</script>
+  <meta name="description" content="OPEN-VERSE FAQ — answers about the v2.0.0 Hermes desktop engine, QR-paired mobile companion, privacy, model routing and releases." />
+  <title>FAQ | OPEN-VERSE</title>
+  <meta property="og:title" content="FAQ | OPEN-VERSE" />
+  <meta property="og:description" content="Answers about the v2.0.0 Hermes desktop engine, QR-paired mobile companion, privacy, model routing and releases." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/public/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
+  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="canonical" href="https://open-verse.go-live.me/faq.html" />
+  <meta property="og:url" content="https://open-verse.go-live.me/faq.html" />
+  <meta property="og:site_name" content="OPEN-VERSE" />
+  <meta property="og:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link" aria-label="OPEN-VERSE by CN2 &mdash; Home">
+        <img class="brand-mark" src="/public/openverse-infinity-icon.svg" alt="OPEN-VERSE infinity mark" width="46" height="30" />
+        <span class="brand-text">
+          <span class="brand-name">OPEN-VERSE</span>
+          <span class="brand-by">by CN2</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="download.html">Download</a>
+        <a href="download.html#mobile-companion">Mobile Companion</a>
+        <a href="docs.html">Docs</a>
+        <a href="faq.html" class="active">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="download.html" class="btn btn-sm nav-cta">Download v2.0.0 &rarr;</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">Support</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know before installing OPEN-VERSE v2.0.0.</p>
+      </div>
+
+      <div class="faq-list reveal">
+        <details class="faq-item" open>
+          <summary>What is OPEN-VERSE v2.0.0?</summary>
+          <div class="faq-answer">
+            OPEN-VERSE v2.0.0 is a desktop-first personal AI universe built on the upstream
+            <strong>Hermes Agent (CN2)</strong> engine and rebranded end to end. The desktop host
+            runs a full local Hermes runtime &mdash; multi-model routing, tool execution, scripting
+            and persistent memory &mdash; on Windows, macOS and Linux.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do I need to install Python or the Hermes CLI?</summary>
+          <div class="faq-answer">
+            No. The v2.0.0 desktop installers ship a self-contained runtime, so the machine you
+            install on needs no Python, no <code>hermes</code> CLI and no separate agent install.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How does the mobile companion work?</summary>
+          <div class="faq-answer">
+            The Android and iOS companion is paired over the desktop's in-app QR scanner. Open the
+            scanner in OPEN-VERSE, point your phone camera at it, and the companion attaches to the
+            running desktop session so you can control it remotely. There is no separate mobile
+            download &mdash; the companion ships through the desktop app.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is iOS supported?</summary>
+          <div class="faq-answer">
+            iOS is marked <strong>coming soon</strong>. The QR pairing design supports both Android
+            and iOS, but the iOS build is not published yet, so no iOS download link appears on
+            this site.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which models can I use?</summary>
+          <div class="faq-answer">
+            Three routing modes: hosted cloud models, bring-your-own API keys, and fully local
+            models through Ollama. The desktop decides per request which route is fastest and
+            cheapest while keeping local-first as the default.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where is my data stored?</summary>
+          <div class="faq-answer">
+            Conversations and memory live in a private Google Drive <code>appDataFolder</code> that
+            only your account can read. Nothing is shared with a central OPEN-VERSE server &mdash;
+            the service hosts no chat database.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do updates work?</summary>
+          <div class="faq-answer">
+            The desktop checks <code>latest.json</code> on the OPEN-VERSE site for a newer version
+            and points you at the matching installer from our own GitHub releases. Updates only ever
+            come from <code>naresh-cn2/open-verse-releases</code>.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What are the system requirements?</summary>
+          <div class="faq-answer">
+            Windows 11 22H2 or newer, macOS 13 or newer on Apple silicon, or a 64-bit Linux
+            distribution with glibc 2.35 or newer. Local inference needs a GPU with enough VRAM for
+            the model you choose; cloud and BYOK routes need no local hardware.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is OPEN-VERSE open source?</summary>
+          <div class="faq-answer">
+            Yes. The project is MIT licensed and the source is public on
+            <a href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank" rel="noopener">GitHub</a>.
+            Built by <a href="https://cn2.is-a.dev/" target="_blank" rel="noopener">CN2</a>.
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">OPEN-VERSE</div>
+        <div class="footer-tagline">THINK &bull; SEARCH &bull; EXECUTE</div>
+        <div class="footer-badges">
+          <span class="footer-badge"><span class="dot"></span>100% Secure &amp; Private</span>
+          <span class="footer-badge"><span class="dot"></span>Open Source &amp; Transparent</span>
+          <span class="footer-badge"><span class="dot"></span>Built for You</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social &amp; Community</h4>
+        <div class="social-row">
+          <a class="social-link" href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank" rel="noopener">GitHub</a>
+          <a class="social-link" href="https://github.com/naresh-cn2/OPEN-VERSE/discussions" target="_blank" rel="noopener">Discord</a>
+          <a class="social-link" href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank" rel="noopener">YouTube</a>
+          <a class="social-link" href="https://x.com/mr_cn2" target="_blank" rel="noopener">X</a>
+          <a class="social-link" href="https://open-verse.go-live.me/" rel="noopener">Web</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Open-Verse. All rights reserved.</span>
+      <span class="motto">THINK &bull; SEARCH &bull; EXECUTE</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

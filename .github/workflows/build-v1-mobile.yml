@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'open-verse-source-codes/mobile/**'
+      - 'mobile-shell/**'
       - '.github/workflows/build-v1-mobile.yml'
   workflow_dispatch:
 
@@ -29,12 +29,12 @@ jobs:
           node-version: '20'
 
       - name: Install JS Dependencies
-        working-directory: open-verse-source-codes/mobile
+        working-directory: mobile-shell
         run: |
           npm install --legacy-peer-deps || yarn install
 
       - name: Build Android Release APK
-        working-directory: open-verse-source-codes/mobile
+        working-directory: mobile-shell
         run: |
           chmod +x android/gradlew
           # Hosted runners share IPs and Maven Central answers them with HTTP
@@ -112,7 +112,7 @@ jobs:
           node-version: '20'
 
       - name: Install JS & CocoaPods Dependencies
-        working-directory: open-verse-source-codes/mobile
+        working-directory: mobile-shell
         run: |
           npm install --legacy-peer-deps || yarn install
           cd ios
@@ -134,7 +134,7 @@ jobs:
           pod install --repo-update
 
       - name: Build Unsigned iOS Archive & Package IPA
-        working-directory: open-verse-source-codes/mobile/ios
+        working-directory: mobile-shell/ios
         run: |
           xcodebuild -workspace AnythingLLM.xcworkspace -scheme AnythingLLM -configuration Release \
             -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \

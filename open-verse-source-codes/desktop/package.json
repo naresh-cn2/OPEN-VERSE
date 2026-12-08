@@ -14,7 +14,7 @@
   "bugs": {
     "url": "https://github.com/naresh-cn2/OPEN-VERSE/issues"
   },
-  "homepage": "https://openvers.vercel.app",
+  "homepage": "https://open-verse.go-live.me",
   "engines": {
     "node": ">=18"
   },
@@ -156,6 +156,9 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true
+    },
+    "config": {
+      "includeSubNodeModules": true
     }
   }
 }

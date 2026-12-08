@@ -5,11 +5,11 @@
 # OPEN-VERSE
 
 <p align="center">
-  <a href="https://openvers.vercel.app/">Website</a> | <a href="https://openvers.vercel.app/download.html">Download v1.0.0</a> | <a href="https://openvers.vercel.app/features.html">Features</a> | <a href="https://openvers.vercel.app/releases.html">Releases</a>
+  <a href="https://open-verse.go-live.me/">Website</a> | <a href="https://open-verse.go-live.me/download.html">Download v2.0.0</a> | <a href="https://open-verse.go-live.me/features.html">Features</a> | <a href="https://open-verse.go-live.me/releases.html">Releases</a>
 </p>
 
 <p align="center">
-  <a href="https://openvers.vercel.app/"><img src="https://img.shields.io/badge/Website-openvers.vercel.app-22d3ee?style=for-the-badge" alt="Website"></a>
+  <a href="https://open-verse.go-live.me/"><img src="https://img.shields.io/badge/Website-open-verse.go-live.me-22d3ee?style=for-the-badge" alt="Website"></a>
   <a href="https://github.com/naresh-cn2/OPEN-VERSE/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
   <a href="https://cn2.is-a.dev/"><img src="https://img.shields.io/badge/Built%20by-CN2-blueviolet?style=for-the-badge" alt="Built by CN2"></a>
 </p>
@@ -35,14 +35,15 @@ OPEN-VERSE is a personal, autonomous AI universe powered by **CN2**, built by **
 
 ---
 
-## Download OPEN-VERSE (v1.0.3)
+## Download OPEN-VERSE (v2.0.0)
 
-Visit **[openvers.vercel.app/download.html](https://openvers.vercel.app/download.html)** to download directly for:
+Visit **[open-verse.go-live.me/download.html](https://open-verse.go-live.me/download.html)** to download directly for:
 - **Windows** (`.exe`)
 - **macOS** (`.dmg`)
 - **Linux** (`.AppImage`)
-- **Android** (`.apk`)
-- **iOS** (unsigned `.ipa`)
+
+**Mobile & Tablet Companion (Android / iOS)** is coming via the in-app QR scanner — there are no
+mobile download links. Scan the QR code from the desktop app to pair your phone or tablet.
 
 ---
 
@@ -52,11 +53,12 @@ Visit **[openvers.vercel.app/download.html](https://openvers.vercel.app/download
 OPEN-VERSE/
 ├── account/                  # Google OAuth + Drive appDataFolder persistence
 ├── assets/                   # Official OPEN-VERSE branding & icons
-├── open-verse-source-codes/  # Desktop (Electron) & mobile (React Native) apps
-│   ├── desktop/              # Windows, macOS, Linux
-│   └── mobile/               # Android, iOS
+├── hermes-agent/             # Upstream Hermes Agent (CN2) core - the desktop app source
+├── mobile-shell/             # Mobile & Tablet Companion (React Native) - excluded from web builds
+├── open-verse-source-codes/  # Desktop (Electron) app sources
+│   └── desktop/              # Windows, macOS, Linux
 ├── vision/goal/              # Master 14-phase roadmap
-└── website/                  # Public product & download website (openvers.vercel.app)
+└── website/                  # Public product & download website (open-verse.go-live.me)
 ```
 
 ---

@@ -4,71 +4,117 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#05070D" />
-  <meta name="description" content="OPEN-VERSE community &amp; support — GitHub, issues, and contributions." />
+    <script>document.documentElement.classList.add('js');</script>
+  <meta name="description" content="OPEN-VERSE community and support — GitHub, issues, discussions and contributions." />
   <title>Community | OPEN-VERSE</title>
   <meta property="og:title" content="Community | OPEN-VERSE" />
-  <meta property="og:image" content="/public/openverse-og-card.png" />
+  <meta property="og:description" content="OPEN-VERSE community and support — GitHub, issues, discussions and contributions." />
+  <meta property="og:type" content="website" />
   <link rel="icon" href="/public/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
   <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="canonical" href="https://open-verse.go-live.me/community.html" />
+  <meta property="og:url" content="https://open-verse.go-live.me/community.html" />
+  <meta property="og:site_name" content="OPEN-VERSE" />
+  <meta property="og:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <link rel="manifest" href="/manifest.json" />
 </head>
 <body>
   <div class="ambient-glow"></div>
 
   <header class="site-nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand-link" aria-label="OPEN-VERSE Home">
-        <img class="brand-logo" src="/public/openverse-infinity-icon.svg" alt="OPEN-VERSE Infinity mark" width="34" height="18" />
-        <div style="display:flex;flex-direction:column;line-height:1.1">
-          <span>OPEN-<span style="color:#EF4444">VERSE</span></span>
-          <span style="font-size:0.55rem;letter-spacing:0.22em;color:#A1A1AA;font-weight:600">THINK • SEARCH • EXECUTE</span>
-        </div>
+      <a href="index.html" class="brand-link" aria-label="OPEN-VERSE by CN2 &mdash; Home">
+        <img class="brand-mark" src="/public/openverse-infinity-icon.svg" alt="OPEN-VERSE infinity mark" width="46" height="30" />
+        <span class="brand-text">
+          <span class="brand-name">OPEN-VERSE</span>
+          <span class="brand-by">by CN2</span>
+        </span>
       </a>
 
       <nav class="nav-links" id="navLinks">
         <a href="index.html">Home</a>
         <a href="features.html">Features</a>
-        <a href="download.html">Desktop</a>
-        <a href="download.html">Android</a>
-        <a href="docs.html">Architecture</a>
-        <a href="https://github.com/naresh-cn2/open-verse-releases" target="_blank" class="star-badge">★ GitHub</a>
+        <a href="download.html">Download</a>
+        <a href="download.html#mobile-companion">Mobile Companion</a>
+        <a href="docs.html">Docs</a>
+        <a href="faq.html">FAQ</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="download.html" class="btn btn-primary btn-sm nav-cta">Get Open-Verse v1.0.1</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+        <a href="download.html" class="btn btn-sm nav-cta">Download v2.0.0 &rarr;</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
   </header>
 
-  <main class="site-main">
-    <section class="section">
-      <div class="section-header">
-        <h2>Community &amp; Support</h2>
-        <p>Connect with OPEN-VERSE builders, report issues, and contribute</p>
+  <main class="site-main">    <section class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">Community</span>
+        <h2>Build with us</h2>
+        <p>Connect with OPEN-VERSE builders, report issues, and contribute.</p>
       </div>
-      <div class="grid-2">
+
+      <div class="grid-2 reveal">
         <div class="card">
           <h3>GitHub Repository</h3>
-          <p class="muted">Explore source code, star the project, and submit pull requests.</p>
-          <a href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank" class="btn btn-sm">Visit GitHub</a>
+          <p class="muted">Explore the source, star the project, and submit pull requests against the roadmap.</p>
+          <a href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank" rel="noopener" class="btn btn-red btn-sm">Visit GitHub</a>
         </div>
         <div class="card">
           <h3>Report Issues</h3>
-          <p class="muted">Found a bug or want a new feature? Open an issue on GitHub.</p>
-          <a href="https://github.com/naresh-cn2/OPEN-VERSE/issues" target="_blank" class="btn btn-sm">GitHub Issues</a>
+          <p class="muted">Found a bug or want a new feature? Open an issue and it lands in the public tracker.</p>
+          <a href="https://github.com/naresh-cn2/OPEN-VERSE/issues" target="_blank" rel="noopener" class="btn btn-sm">GitHub Issues</a>
         </div>
       </div>
-    </section>
-  </main>
+
+      <div class="section-head reveal" style="margin-top:56px">
+        <span class="eyebrow">Connect</span>
+        <h2>Find CN2 &amp; OPEN-VERSE</h2>
+        <p>Follow the build, ask questions, and get release announcements.</p>
+      </div>
+      <div class="social-row reveal" style="justify-content:center">
+        <a class="social-link" href="https://github.com/naresh-cn2" target="_blank" rel="noopener">GitHub</a>
+        <a class="social-link" href="https://github.com/naresh-cn2/OPEN-VERSE/discussions" target="_blank" rel="noopener">Discord</a>
+        <a class="social-link" href="https://github.com/naresh-cn2" target="_blank" rel="noopener">YouTube</a>
+        <a class="social-link" href="https://x.com/mr_cn2" target="_blank" rel="noopener">X</a>
+        <a class="social-link" href="https://cn2.is-a.dev/" target="_blank" rel="noopener">Web</a>
+      </div>
+    </section></main>
 
   <footer class="site-footer">
-    <div>OPEN-<span style="color:#EF4444">VERSE</span> &bull; THINK • SEARCH • EXECUTE</div>
-    <div>MIT License &bull; &copy; 2026 OPEN-VERSE</div>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">OPEN-VERSE</div>
+        <div class="footer-tagline">THINK &bull; SEARCH &bull; EXECUTE</div>
+        <div class="footer-badges">
+          <span class="footer-badge"><span class="dot"></span>100% Secure &amp; Private</span>
+          <span class="footer-badge"><span class="dot"></span>Open Source &amp; Transparent</span>
+          <span class="footer-badge"><span class="dot"></span>Built for You</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social &amp; Community</h4>
+        <div class="social-row">
+          <a class="social-link" href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank" rel="noopener">GitHub</a>
+          <a class="social-link" href="https://github.com/naresh-cn2/OPEN-VERSE/discussions" target="_blank" rel="noopener">Discord</a>
+          <a class="social-link" href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank" rel="noopener">YouTube</a>
+          <a class="social-link" href="https://x.com/mr_cn2" target="_blank" rel="noopener">X</a>
+          <a class="social-link" href="https://open-verse.go-live.me/" rel="noopener">Web</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Open-Verse. All rights reserved.</span>
+      <span class="motto">THINK &bull; SEARCH &bull; EXECUTE</span>
+    </div>
   </footer>
 
   <script src="script.js"></script>

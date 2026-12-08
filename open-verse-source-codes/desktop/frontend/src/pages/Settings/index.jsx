@@ -19,7 +19,7 @@ export default function Settings() {
 
   async function fetchLatestVersion() {
     try {
-      const res = await fetch("https://openvers.vercel.app/latest.json", { cache: "no-store" });
+      const res = await fetch("https://open-verse.go-live.me/latest.json", { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
       if (data?.version) {
@@ -133,7 +133,7 @@ export default function Settings() {
                   {t("settings.about.update_available", { defaultValue: `Version {remoteVersion} is available.` }).replace("{remoteVersion}", remoteVersion || "")}
                 </span>
                 <button
-                  onClick={() => window.open("https://openvers.vercel.app/download.html", "_blank")}
+                  onClick={() => window.open("https://open-verse.go-live.me/download.html", "_blank")}
                   className="mt-3 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-white text-sm font-medium"
                 >
                   {t("settings.about.download_update", { defaultValue: "Download update" })}

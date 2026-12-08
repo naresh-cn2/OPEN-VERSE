@@ -1,0 +1,18 @@
+diff --git a/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm b/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm
+index d9799b3..9aad671 100644
+--- a/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm
++++ b/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm
+@@ -473,6 +473,10 @@
+     view = view.superview;
+ }
+ 
++  // For old architecture (RCT_NEW_ARCH_ENABLED=0), RCTViewComponentView is not available in the main header
++  #ifndef RCT_NEW_ARCH_ENABLED
++  #import <React/RCTViewComponentView.h>
++  #endif
++
+     if ([view isKindOfClass:[RCTViewComponentView class]]) {
+       return nil;
+     }
+ 
+*** End of File ***

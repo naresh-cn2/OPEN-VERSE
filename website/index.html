@@ -4,124 +4,305 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#05070D" />
-  <meta name="description" content="OPEN-VERSE v1.0.1 — One AI Assistant. Infinite Possibilities. Run autonomous multi-model AI agents, local LLMs, and BYOK providers privately across Linux, macOS, Windows, and Android." />
-  <title>OPEN-VERSE — One AI Assistant. Infinite Possibilities.</title>
-  <meta property="og:title" content="OPEN-VERSE — One AI Assistant. Infinite Possibilities." />
-  <meta property="og:description" content="Run autonomous multi-model AI agents, local LLMs, and BYOK providers privately across Linux, macOS, Windows, and Android." />
-  <meta property="og:image" content="/public/openverse-og-card.png" />
+    <script>document.documentElement.classList.add('js');</script>
+  <meta name="description" content="OPEN-VERSE v2.0.0 — Your Personal AI Universe. A powerful local Hermes engine on Windows, macOS and Linux, paired seamlessly with our lightweight QR-connected Android and iOS companion." />
+  <title>OPEN-VERSE v2.0.0 — Your Personal AI Universe</title>
+  <meta property="og:title" content="OPEN-VERSE v2.0.0 — Your Personal AI Universe" />
+  <meta property="og:description" content="A powerful local Hermes engine on Windows, macOS and Linux — paired seamlessly with our lightweight QR-connected Android and iOS companion." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="/public/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
   <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="canonical" href="https://open-verse.go-live.me/index.html" />
+  <meta property="og:url" content="https://open-verse.go-live.me/index.html" />
+  <meta property="og:site_name" content="OPEN-VERSE" />
+  <meta property="og:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <link rel="manifest" href="/manifest.json" />
 </head>
 <body>
   <div class="ambient-glow"></div>
 
   <header class="site-nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand-link" aria-label="OPEN-VERSE Home">
-        <img class="brand-logo" src="/public/openverse-infinity-icon.svg" alt="OPEN-VERSE Infinity mark" width="34" height="18" />
-        <div style="display:flex;flex-direction:column;line-height:1.1">
-          <span>OPEN-<span style="color:#EF4444">VERSE</span></span>
-          <span style="font-size:0.55rem;letter-spacing:0.22em;color:#A1A1AA;font-weight:600">THINK • SEARCH • EXECUTE</span>
-        </div>
+      <a href="index.html" class="brand-link" aria-label="OPEN-VERSE by CN2 — Home">
+        <img class="brand-mark" src="/public/openverse-infinity-icon.svg" alt="OPEN-VERSE infinity mark" width="46" height="30" />
+        <span class="brand-text">
+          <span class="brand-name">OPEN-VERSE</span>
+          <span class="brand-by">by CN2</span>
+        </span>
       </a>
 
       <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
         <a href="features.html">Features</a>
-        <a href="download.html">Desktop</a>
-        <a href="download.html">Android</a>
-        <a href="docs.html">Architecture</a>
-        <a href="https://github.com/naresh-cn2/open-verse-releases" target="_blank" class="star-badge">★ GitHub</a>
+        <a href="download.html">Download</a>
+        <a href="download.html#mobile-companion">Mobile Companion</a>
+        <a href="docs.html">Docs</a>
+        <a href="faq.html">FAQ</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="download.html" class="btn btn-primary btn-sm nav-cta">Get Open-Verse v1.0.1</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+        <a href="download.html" class="btn btn-sm nav-cta">Download v2.0.0 &rarr;</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
   </header>
 
   <main class="site-main">
-    <section class="hero-center">
-      <div class="hero-backdrop"></div>
-      <div class="pill-badge">OPEN-VERSE v1.0.1 IS LIVE // THINK &bull; SEARCH &bull; EXECUTE &rarr;</div>
-      <h1 class="hero-title">One AI Assistant.<br /><span class="crimson-word">Infinite</span> Possibilities.</h1>
-      <p class="hero-sub">
-        Run autonomous multi-model AI agents, local LLMs, and BYOK providers privately across Linux, macOS, Windows, and Android.
-      </p>
-      <div class="hero-actions">
-        <a href="download.html" class="btn btn-primary">Download for Your OS</a>
-        <a href="https://github.com/naresh-cn2/open-verse-releases" target="_blank" class="btn">View on GitHub</a>
-      </div>
-    </section>
 
-    <section class="workspace-frame" aria-label="OPEN-VERSE Desktop Workspace">
-      <div class="workspace-topbar">
-        <div class="win-dots"><span></span><span></span><span></span></div>
-        <div>OPEN-VERSE Desktop Workspace</div>
-        <div>v1.0.1</div>
-      </div>
-      <div class="workspace-body">
-        <aside class="ws-sidebar">
-          <div class="ws-item active">Threads</div>
-          <div class="ws-item">Agents</div>
-          <div class="ws-item">Local Models (.gguf)</div>
-          <div class="ws-item">BYOK Providers</div>
-          <div class="ws-item">Settings</div>
-        </aside>
-        <div class="ws-chat">
-          <div class="ws-msg"><strong>You:</strong> Run local private workspace with Ollama / GGUF + BYOK fallback.</div>
-          <div class="ws-msg"><strong>OPEN-VERSE:</strong> Local runtime active. Zero cloud lock-in, full multi-device sync ready.</div>
+    <!-- ============================================================ HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+
+      <div class="hero-grid">
+        <div class="hero-copy-block">
+          <span class="hero-tagline">
+            <span class="pulse-dot"></span>
+            Welcome to OPEN-VERSE &bull; v2.0.0 Hermes Core
+          </span>
+
+          <h1 class="hero-title">
+            <span class="grad">Your Personal AI Universe</span>
+          </h1>
+
+          <p class="hero-subtitle">Autonomous AI, built for every device.</p>
+
+          <p class="hero-copy">
+            A powerful local <strong>Hermes engine</strong> on Windows, macOS, and Linux&mdash;paired seamlessly with our lightweight QR-connected <strong>Android &amp; iOS companion</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="download.html" class="btn btn-red hero-btn">
+              Download Desktop Host &rarr;
+              <span class="os-icons" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3v-6Zm0 13L10.5 19.5v-7H3v6Zm8.5.7L21 21V11.5h-9.5v7.7Zm0-15.4L21 2.5v8H11.5V4.3Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.2 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8 1.4 0 1.8.8 3.1.7 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.5-1-2.5-3.7ZM14.1 5.4c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.2c.7 0 1.9 1.4 2.3 3.4H9.7c.4-2 1.6-3.4 2.3-3.4Zm-3.9 1.3c.5-.9 1.1-1.5 1.6-1.5.5 0 1.1.6 1.6 1.5-.6.2-1.2.5-1.7 1-.6-.5-1.1-.8-1.5-1Zm-2.3 1.9c.4-.5.9-.9 1.3-.8.2 0 .6.4 1 1-.4.3-.8.7-1.1 1.1-.3-.5-.8-1-1.2-1.3Zm.4 9.4c-.5-.8-.7-1.7-.7-2.6s.3-1.8.7-2.6c.6 1 1.4 1.9 2.3 2.5-.9.7-1.7 1.6-2.3 2.7Zm1.9.8c.2 0 .6-.4 1-1 .5.5 1.1.9 1.7 1.1-.5.9-1.1 1.5-1.6 1.5-.5 0-1.1-.6-1.6-1.5.2-.1.4-.1.5-.1Zm5.9.9c-.7 0-1.9-1.4-2.3-3.4h4.6c-.4 2-1.6 3.4-2.3 3.4Zm.9-5.3h-4.7c-.1-.4-.2-.8-.2-1.2s0-.8.2-1.2h4.7c.1.4.2.8.2 1.2s-.1.8-.2 1.2Zm2.3 2.6c-.4.3-.9.7-1.2 1.1-.3-.4-.7-.8-1.1-1.1.4-.3.8-.7 1.1-1.1.3.5.8 1 1.2 1.1Zm-.4-3.2c-.9-.6-1.7-1.5-2.3-2.5.9-.6 1.7-1.5 2.3-2.7.5.8.7 1.7.7 2.6s-.3 1.8-.7 2.6Zm-4.4-3.6c.7 0 1.9 1.4 2.3 3.4H9.8c.4-2 1.6-3.4 2.3-3.4Zm-3.3 1.6c.6-.4 1.2-.8 1.8-1 .5.4 1.1.9 1.7 1-.4.5-.9 1-1.3 1.4-.4-.4-.8-.9-1.2-1.4Zm-1.2 3.4c0-.4 0-.8.2-1.2h4.7c-.1.4-.2.8-.2 1.2s0 .8.2 1.2H8.3Zm1.5 2.4c.4-.4.8-.8 1.2-1.1.4.4.8.7 1.1 1-.3.4-.7.8-1 1-.4-.2-.7-.4-1.3-.9Zm3.6 2.4c-.5 0-1.1-.6-1.6-1.5.6-.2 1.2-.5 1.7-1 .6.5 1.1.8 1.5 1-.5.9-1.1 1.5-1.6 1.5Zm2.1-.5c.4-.2.9-.4 1.3-.8.6 1 1.4 1.9 2.3 2.5-.9.7-1.7 1.6-2.3 2.7-.5-.8-.9-1.7-1.3-2.4Zm1.3-3.6c-.9-.6-1.7-1.5-2.3-2.5.9-.6 1.7-1.5 2.3-2.7.5.8.7 1.7.7 2.6s-.3 1.8-.7 2.6Z"/></svg>
+              </span>
+            </a>
+            <a href="download.html#mobile-companion" class="btn btn-blue hero-btn">
+              &#128241; Mobile Companion
+              <span class="os-icons" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5V8a5.6 5.6 0 0 0-11.2 0v1.5H5.2v10h13.6v-10h-1.2ZM7.6 8a4.4 4.4 0 1 1 8.8 0v1.5H7.6V8Zm5.6 8.9a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.2 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8 1.4 0 1.8.8 3.1.7 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.5-1-2.5-3.7ZM14.1 5.4c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3Z"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <p class="hero-meta">
+            <span>&#9889; Fast</span>
+            <span class="sep">|</span>
+            <span>&#128274; Secure</span>
+            <span class="sep">|</span>
+            <span>QR-Paired Companion</span>
+          </p>
         </div>
-        <aside class="ws-right">
-          <div class="ws-item active">Agentic Workflows</div>
-          <div class="ws-item">Tool Execution</div>
-          <svg viewBox="0 0 220 70" width="100%" height="70" fill="none">
-            <polyline points="8,55 45,42 85,48 125,24 165,30 210,12" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
-            <polyline points="8,62 45,54 85,58 125,40 165,44 210,26" stroke="#EF4444" stroke-width="2" stroke-linecap="round" opacity="0.85" />
-          </svg>
-        </aside>
+
+        <!-- Hero visual: floating neon infinity + phone mockup -->
+        <div class="hero-visual">
+          <div class="infinity-stage" aria-hidden="true">
+            <svg class="infinity-3d" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="heroInf" x1="10" y1="10" x2="110" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="34%" stop-color="#3B82F6"/>
+                  <stop offset="58%" stop-color="#FFFFFF"/>
+                  <stop offset="78%" stop-color="#FF6B3D"/>
+                  <stop offset="100%" stop-color="#FF3B4E"/>
+                </linearGradient>
+                <linearGradient id="heroSweep" x1="18" y1="46" x2="104" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2563EB"/>
+                  <stop offset="52%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#EF4444"/>
+                </linearGradient>
+                <filter id="heroGlow" x="-40%" y="-80%" width="180%" height="260%" color-interpolation-filters="sRGB">
+                  <feGaussianBlur stdDeviation="2.4" result="b1"/>
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b2"/>
+                  <feMerge>
+                    <feMergeNode in="b2"/>
+                    <feMergeNode in="b1"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <g filter="url(#heroGlow)">
+                <path d="M60 32C45 32 40 12 25 12C10 12 10 52 25 52C40 52 45 32 60 32" stroke="url(#heroInf)" stroke-width="10" stroke-linecap="round"/>
+                <path d="M60 32C75 32 80 12 95 12C110 12 110 52 95 52C80 52 75 32 60 32" stroke="url(#heroInf)" stroke-width="10" stroke-linecap="round"/>
+              </g>
+              <ellipse cx="60" cy="32" rx="51" ry="13" transform="rotate(-20 60 32)" stroke="url(#heroSweep)" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+              <circle cx="104" cy="14" r="3" fill="#FFFFFF"/>
+            </svg>
+          </div>
+
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="phone-top">
+                <span class="live"></span>
+                OPEN-VERSE MOBILE COMPANION
+              </div>
+              <div class="phone-qr">
+                <img src="/public/pair-qr-companion.png" alt="QR code to pair the OPEN-VERSE mobile companion with your desktop host" width="430" height="430" />
+              </div>
+              <p class="phone-status">
+                Scanning Desktop Session
+                <strong>Connected to Host</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="pair-card">
+            <span class="pc-icon" aria-hidden="true">&#128421;</span>
+            <span>
+              <span class="pc-label">Desktop</span>
+              <span class="pc-value">Pair Device</span>
+            </span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="grid-4" style="margin-bottom:48px">
-      <div class="card"><h3>MULTI-MODEL AI AGENTS</h3><p>Local GGUF, Ollama, and BYOK cloud providers.</p></div>
-      <div class="card"><h3>CROSS-DEVICE SYNC</h3><p>Unified experience across Desktop and Android.</p></div>
-      <div class="card"><h3>SMART EXECUTION</h3><p>Autonomous workflows with real-time telemetry.</p></div>
-      <div class="card"><h3>PRIVACY FIRST</h3><p>Local-first storage with zero forced cloud lock-in.</p></div>
+    <!-- ======================================================== FEATURES -->
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Core</span>
+        <h2>One engine. Every surface.</h2>
+        <p>Six capabilities that make OPEN-VERSE a complete personal AI universe.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="feature-num">01</span>
+          <div class="feature-icon" aria-hidden="true">&#128421;</div>
+          <h3>Desktop Host Engine</h3>
+          <p>Hermes CN2 local runtime on Win/Mac/Linux.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-num">02</span>
+          <div class="feature-icon" aria-hidden="true">&#128241;</div>
+          <h3>QR Mobile Companion</h3>
+          <p>Android &amp; iOS remote control via QR pair.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-num">03</span>
+          <div class="feature-icon" aria-hidden="true">&#128256;</div>
+          <h3>Smart 3-Way Routing</h3>
+          <p>Cloud, BYO API keys, or local Ollama.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-num">04</span>
+          <div class="feature-icon" aria-hidden="true">&#128451;</div>
+          <h3>Private GDrive Sync</h3>
+          <p>Chats &amp; memory in private appDataFolder.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-num">05</span>
+          <div class="feature-icon" aria-hidden="true">&#9000;</div>
+          <h3>Terminal &amp; Scripting</h3>
+          <p>Execute tools and scripts locally.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-num">06</span>
+          <div class="feature-icon" aria-hidden="true">&#128225;</div>
+          <h3>Multi-Device Sync</h3>
+          <p>Control your sessions from anywhere.</p>
+        </article>
+      </div>
     </section>
 
-    <section class="section-head">
-      <h2>Download OPEN-VERSE v1.0.1</h2>
-      <p>Direct, verified installers for every platform</p>
+    <!-- ======================================================= DOWNLOAD -->
+    <section class="section" id="download">
+      <div class="download-panel reveal">
+        <div class="download-head">
+          <span class="eyebrow">Get Started</span>
+          <h2>Download OPEN-VERSE <span class="ver">v2.0.0</span></h2>
+          <p>Get started in seconds. Available for all major platforms.</p>
+        </div>
+
+        <div class="dl-grid" id="desktop-downloads">
+          <div class="dl-card" data-platform="windows">
+            <span class="dl-os" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3v-6Zm0 13L10.5 19.5v-7H3v6Zm8.5.7L21 21V11.5h-9.5v7.7Zm0-15.4L21 2.5v8H11.5V4.3Z"/></svg>
+            </span>
+            <h3>Windows</h3>
+            <span class="dl-file">OPEN-VERSE-2.0.0-win64-setup.exe</span>
+            <a href="https://github.com/naresh-cn2/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0-win64-setup.exe" class="btn btn-red btn-sm" data-download="windows">Download for Windows</a>
+            <span class="checksum" data-checksum="windows"></span>
+          </div>
+
+          <div class="dl-card" data-platform="macos">
+            <span class="dl-os" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.2 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8 1.4 0 1.8.8 3.1.7 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.5-1-2.5-3.7ZM14.1 5.4c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3Z"/></svg>
+            </span>
+            <h3>macOS</h3>
+            <span class="dl-file">OPEN-VERSE-2.0.0-arm64.dmg</span>
+            <a href="https://github.com/naresh-cn2/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0-arm64.dmg" class="btn btn-red btn-sm" data-download="macos">Download for macOS</a>
+            <span class="checksum" data-checksum="macos"></span>
+          </div>
+
+          <div class="dl-card" data-platform="linux">
+            <span class="dl-os" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.2c.7 0 1.9 1.4 2.3 3.4H9.7c.4-2 1.6-3.4 2.3-3.4Zm-3.9 1.3c.5-.9 1.1-1.5 1.6-1.5.5 0 1.1.6 1.6 1.5-.6.2-1.2.5-1.7 1-.6-.5-1.1-.8-1.5-1Zm-2.3 1.9c.4-.5.9-.9 1.3-.8.2 0 .6.4 1 1-.4.3-.8.7-1.1 1.1-.3-.5-.8-1-1.2-1.3Zm.4 9.4c-.5-.8-.7-1.7-.7-2.6s.3-1.8.7-2.6c.6 1 1.4 1.9 2.3 2.5-.9.7-1.7 1.6-2.3 2.7Zm1.9.8c.2 0 .6-.4 1-1 .5.5 1.1.9 1.7 1.1-.5.9-1.1 1.5-1.6 1.5-.5 0-1.1-.6-1.6-1.5.2-.1.4-.1.5-.1Zm5.9.9c-.7 0-1.9-1.4-2.3-3.4h4.6c-.4 2-1.6 3.4-2.3 3.4Zm.9-5.3h-4.7c-.1-.4-.2-.8-.2-1.2s0-.8.2-1.2h4.7c.1.4.2.8.2 1.2s-.1.8-.2 1.2Zm2.3 2.6c-.4.3-.9.7-1.2 1.1-.3-.4-.7-.8-1.1-1.1.4-.3.8-.7 1.1-1.1.3.5.8 1 1.2 1.1Zm-.4-3.2c-.9-.6-1.7-1.5-2.3-2.5.9-.6 1.7-1.5 2.3-2.7.5.8.7 1.7.7 2.6s-.3 1.8-.7 2.6Zm-4.4-3.6c.7 0 1.9 1.4 2.3 3.4H9.8c.4-2 1.6-3.4 2.3-3.4Zm-3.3 1.6c.6-.4 1.2-.8 1.8-1 .5.4 1.1.9 1.7 1-.4.5-.9 1-1.3 1.4-.4-.4-.8-.9-1.2-1.4Zm-1.2 3.4c0-.4 0-.8.2-1.2h4.7c-.1.4-.2.8-.2 1.2s0 .8.2 1.2H8.3Zm1.5 2.4c.4-.4.8-.8 1.2-1.1.4.4.8.7 1.1 1-.3.4-.7.8-1 1-.4-.2-.7-.4-1.3-.9Zm3.6 2.4c-.5 0-1.1-.6-1.6-1.5.6-.2 1.2-.5 1.7-1 .6.5 1.1.8 1.5 1-.5.9-1.1 1.5-1.6 1.5Zm2.1-.5c.4-.2.9-.4 1.3-.8.6 1 1.4 1.9 2.3 2.5-.9.7-1.7 1.6-2.3 2.7-.5-.8-.9-1.7-1.3-2.4Zm1.3-3.6c-.9-.6-1.7-1.5-2.3-2.5.9-.6 1.7-1.5 2.3-2.7.5.8.7 1.7.7 2.6s-.3 1.8-.7 2.6Z"/></svg>
+            </span>
+            <h3>Linux</h3>
+            <span class="dl-file">OPEN-VERSE-2.0.0.AppImage</span>
+            <a href="https://github.com/naresh-cn2/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0.AppImage" class="btn btn-red btn-sm" data-download="linux">Download for Linux</a>
+            <span class="checksum" data-checksum="linux"></span>
+          </div>
+
+          <div class="dl-card dl-card--companion" id="mobile-companion">
+            <span class="dl-os" aria-hidden="true">&#128241;</span>
+            <h3>Companion</h3>
+            <span class="dl-file">Android / iOS &bull; QR Setup</span>
+            <a href="download.html#mobile-companion" class="btn btn-blue btn-sm">Mobile Companion</a>
+            <span class="companion-badge">Mobile &amp; Tablet Companion (Android / iOS) &mdash; Coming via In-App QR Scanner</span>
+          </div>
+        </div>
+
+        <p class="status-line"><span class="status-dot" id="release-status-dot"></span><span id="release-status-text">Checking release status&hellip;</span></p>
+      </div>
     </section>
-    <section class="dl-grid">
-      <div class="card dl-card">
-        <h3>Android</h3>
-        <p>OPEN-VERSE-1.0.1.apk</p>
-        <a href="https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.1/OPEN-VERSE-1.0.1.apk" class="btn btn-primary btn-sm">Download .apk</a>
-      </div>
-      <div class="card dl-card">
-        <h3>Linux</h3>
-        <p>OPEN-VERSE-1.0.1.AppImage</p>
-        <a href="https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.1/OPEN-VERSE-1.0.1.AppImage" class="btn btn-primary btn-sm">Download .AppImage</a>
-      </div>
-      <div class="card dl-card">
-        <h3>macOS</h3>
-        <p>OPEN-VERSE-1.0.1-arm64.dmg</p>
-        <a href="https://github.com/naresh-cn2/open-verse-releases/releases/download/v1.0.1/OPEN-VERSE-1.0.1-arm64.dmg" class="btn btn-primary btn-sm">Download .dmg</a>
-      </div>
-    </section>
+
   </main>
 
   <footer class="site-footer">
-    <div>OPEN-<span style="color:#EF4444">VERSE</span> &bull; THINK • SEARCH • EXECUTE</div>
-    <div>MIT License &bull; &copy; 2026 OPEN-VERSE</div>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">OPEN-VERSE</div>
+        <div class="footer-tagline">THINK &bull; SEARCH &bull; EXECUTE</div>
+        <div class="footer-badges">
+          <span class="footer-badge"><span class="dot"></span>100% Secure &amp; Private</span>
+          <span class="footer-badge"><span class="dot"></span>Open Source &amp; Transparent</span>
+          <span class="footer-badge"><span class="dot"></span>Built for You</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social &amp; Community</h4>
+        <div class="social-row">
+          <a class="social-link" href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank" rel="noopener">GitHub</a>
+          <a class="social-link" href="https://github.com/naresh-cn2/OPEN-VERSE/discussions" target="_blank" rel="noopener">Discord</a>
+          <a class="social-link" href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank" rel="noopener">YouTube</a>
+          <a class="social-link" href="https://x.com/mr_cn2" target="_blank" rel="noopener">X</a>
+          <a class="social-link" href="https://open-verse.go-live.me/" rel="noopener">Web</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Open-Verse. All rights reserved.</span>
+      <span class="motto">THINK &bull; SEARCH &bull; EXECUTE</span>
+    </div>
   </footer>
 
   <script src="script.js"></script>

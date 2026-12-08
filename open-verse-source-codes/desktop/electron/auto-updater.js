@@ -1,7 +1,7 @@
 const { shell } = require('electron');
 const https = require('https');
 
-const LATEST_JSON_URL = 'https://openvers.vercel.app/latest.json';
+const LATEST_JSON_URL = 'https://open-verse.go-live.me/latest.json';
 
 function fetchLatestJson() {
   return new Promise((resolve, reject) => {
@@ -50,10 +50,17 @@ async function checkForOpenVerseUpdate(mainWindow) {
               : 'android';
       const assetUrl = latest.platforms?.[platformKey]?.url;
 
+      // The manifest can advertise a version before every platform asset is
+      // published. Never prompt for an update we have no download for.
+      if (!assetUrl) {
+        return { updateAvailable: false, currentVersion, latestVersion };
+      }
+
       mainWindow.webContents.send('update:available', {
         version: latestVersion,
         currentVersion,
         downloadUrl: assetUrl,
+        sha256: latest.platforms?.[platformKey]?.sha256 || null,
         releaseNotes: latest.releaseNotes || '',
       });
     }
