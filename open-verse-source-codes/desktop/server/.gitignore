@@ -33,5 +33,8 @@ documents
 vector-cache
 yarn-error.log
 
+# The lockfile is committed - CI installs from it with --frozen-lockfile.
+!yarn.lock
+
 # Local SSL Certs for HTTPS
 sslcert

@@ -7,6 +7,10 @@ __pycache__
 v-env
 .DS_Store
 aws_cf_deploy_anything_llm.json
-yarn.lock
+# The workspace lockfiles (yarn.lock, server/yarn.lock, frontend/yarn.lock and
+# collector/yarn.lock) are committed on purpose. CI installs with
+# --frozen-lockfile, so every runner has to resolve to the exact same
+# dependency tree - a fresh resolution hoists some transitive packages
+# differently and the packaged app then fails to boot with a missing module.
 *.bak
 .idea
