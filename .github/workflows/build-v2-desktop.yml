@@ -129,7 +129,11 @@ jobs:
             echo "found $dep"
           done
           xvfb-run -a "$BIN" --no-sandbox --disable-gpu > /tmp/openverse.log 2>&1 &
-          for i in $(seq 1 90); do
+          # The first boot of a packaged app runs the full Prisma migration set
+          # against a brand new SQLite database before the HTTP server starts.
+          # That took longer than 90s on the GitHub runner, so allow 5 minutes
+          # for the server to come up.
+          for i in $(seq 1 300); do
             if curl -sf http://localhost:3001/api/ping > /tmp/ping.json 2>/dev/null; then
               echo "Server came up after ${i}s: $(cat /tmp/ping.json)"
               break

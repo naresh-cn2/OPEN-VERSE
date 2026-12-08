@@ -1,18 +1,20 @@
 diff --git a/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm b/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm
-index d9799b3..9aad671 100644
+index b79554f..9d242e1 100644
 --- a/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm
 +++ b/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm
-@@ -473,6 +473,10 @@
-     view = view.superview;
- }
+@@ -491,9 +491,15 @@ static NSHashTable<RNGestureHandler *> *allGestureHandlers;
+       }
+     }
  
-+  // For old architecture (RCT_NEW_ARCH_ENABLED=0), RCTViewComponentView is not available in the main header
-+  #ifndef RCT_NEW_ARCH_ENABLED
-+  #import <React/RCTViewComponentView.h>
-+  #endif
-+
++#ifdef RCT_NEW_ARCH_ENABLED
++    // RCTViewComponentView only exists in the New Architecture - React-Core
++    // excludes React/Fabric from its sources, so in the old architecture the
++    // class and its header are not shipped at all. Compile the check out
++    // there instead of importing a header that cannot be resolved.
      if ([view isKindOfClass:[RCTViewComponentView class]]) {
        return nil;
      }
++#endif
  
-*** End of File ***
+     view = view.superview;
+   }
