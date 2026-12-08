@@ -105,10 +105,10 @@ vercel
 
 For detailed documentation about the website's architecture, development process, and feature implementation, see the [website documentation](website/docs/).
 
-## Contributing
+## Releases
 
-We welcome contributions to the website! Please open a pull request or issue on the [OPEN-VERSE repository](https://github.com/naresh-cn2/OPEN-VERSE) for guidelines on how to contribute.
+Public installers, checksums and release notes are published at [cn2-dev/open-verse-releases](https://github.com/cn2-dev/open-verse-releases). The website source is proprietary and maintained internally by CN2.
 
 ## License
 
-MIT License - see the [LICENSE](LICENSE) file for details.
+Proprietary. All rights reserved by CN2. The public release channel distributes compiled binaries only.

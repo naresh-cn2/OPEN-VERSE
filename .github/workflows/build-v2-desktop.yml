@@ -192,7 +192,7 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          REPO="naresh-cn2/open-verse-releases"
+          REPO="cn2-dev/open-verse-releases"
           TAG="v2.0.0"
           # The release is created here so a fresh tag never blocks the upload.
           if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then

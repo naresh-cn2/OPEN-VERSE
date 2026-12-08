@@ -9,10 +9,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/naresh-cn2/OPEN-VERSE.git"
+    "url": "git+https://github.com/cn2-dev/OPEN-VERSE.git"
   },
   "bugs": {
-    "url": "https://github.com/naresh-cn2/OPEN-VERSE/issues"
+    "url": "https://github.com/cn2-dev/OPEN-VERSE/issues"
   },
   "homepage": "https://open-verse.go-live.me",
   "engines": {

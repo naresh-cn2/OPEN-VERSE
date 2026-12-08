@@ -34,7 +34,7 @@
 - **What:**
   1. Pull `Mintplex-Labs/anything-llm` (`open-verse-source-codes/desktop`) and `Mintplex-Labs/anythingllm-mobile` (`mobile-shell`) for all 5 platforms.
   2. Rebrand to **OPEN-VERSE** (`dev.cn2.openverse`, author `CN2`) with our `assets/` infinity icons and `OPEN-VERSE by CN2` banner.
-  3. Build and publish `v1.0.0` installers to `naresh-cn2/open-verse-releases` and our website (`https://open-verse.go-live.me/download.html` & `releases.html`) so users can download and install directly from our website.
+  3. Build and publish `v1.0.0` installers to `cn2-dev/open-verse-releases` and our website (`https://open-verse.go-live.me/download.html` & `releases.html`) so users can download and install directly from our website.
   4. Wire `https://open-verse.go-live.me/latest.json` in-app auto-updater so every device can upgrade in-place without losing local data.
 
 ### Phase 2 — Hermes Agent Replacement & Low-Latency Cloud Offload
@@ -279,7 +279,7 @@ For every platform, verify:
 
 ## 2. Automated Build, Signing & Auto-Update Pipeline
 Build the website early, but **only publish download links to verified release artifacts**:
-- **Own Direct Binary Links Only:** Every download button on the OPEN-VERSE website must point to **our own** OPEN-VERSE release binaries (hosted on `naresh-cn2/OPEN-VERSE` GitHub Releases / `open-verse.go-live.me`), **never** to upstream/original owner links (`NousResearch/hermes-agent`) and **never** to raw source files. Tapping Download on any device (Windows, macOS, Linux, Android) must directly download the real, compiled, installable app binary (`.exe`, `.dmg`, `.deb`, `.apk`).
+- **Own Direct Binary Links Only:** Every download button on the OPEN-VERSE website must point to **our own** OPEN-VERSE release binaries (hosted on `cn2-dev/OPEN-VERSE` GitHub Releases / `open-verse.go-live.me`), **never** to upstream/original owner links (`NousResearch/hermes-agent`) and **never** to raw source files. Tapping Download on any device (Windows, macOS, Linux, Android) must directly download the real, compiled, installable app binary (`.exe`, `.dmg`, `.deb`, `.apk`).
 - **GitHub Actions CI/CD Release Pipeline:** Automatically builds all 4 targets (Windows `.msixbundle` / fast-install `.exe` matching Hermes Agent's instant installer, macOS `.dmg`, Linux `.deb`/`.AppImage`, Android `.apk`) on every git tag (`v*`), publishes them to GitHub Releases, and updates website download URLs automatically. (Avoid slow LZMA solid-compressed NSIS packages.)
 - **Code Signing & Integrity:** Digital signatures for Windows/macOS/Android to prevent OS security blocks + SHA-256 verification.
 - **In-App Auto-Updater:** Installed desktop and Android apps pull new CN2 skills and patches automatically without manual re-downloads.
@@ -355,7 +355,7 @@ Whenever code changes are pushed to the `main` branch or a new git tag (`v*`) is
 - Website: Update download links to point to new release assets
 
 #### B. In-App Auto-Updater Module (`hermes_agent/updater.py`)
-- Check GitHub API for latest release: `GET https://api.github.com/repos/naresh-cn2/OPEN-VERSE/releases/latest`
+- Check GitHub API for latest release: `GET https://api.github.com/repos/cn2-dev/OPEN-VERSE/releases/latest`
 - Compare current version with latest version
 - If newer version available: download installer silently, verify SHA-256 checksum, install automatically
 - Support: Windows, macOS, Linux, Android
@@ -363,7 +363,7 @@ Whenever code changes are pushed to the `main` branch or a new git tag (`v*`) is
 - User control: Option to enable/disable auto-update in settings
 
 #### C. Website Download Links
-- All download links must point to: `https://github.com/naresh-cn2/OPEN-VERSE/releases/latest/download/<filename>`
+- All download links must point to: `https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/<filename>`
 - Never use placeholder files, random scripts, or non-functional links
 - Download links must return HTTP 200 with the actual binary installer
 - SHA-256 checksums must be published alongside each download

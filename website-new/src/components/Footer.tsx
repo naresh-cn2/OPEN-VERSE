@@ -33,7 +33,7 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-6 text-chrome/50 text-sm">
-            <a href="https://github.com/naresh-cn2/OPEN-VERSE" target="_blank" rel="noopener noreferrer" className="hover:text-chrome transition-colors">
+            <a href="https://github.com/cn2-dev/open-verse-releases" target="_blank" rel="noopener noreferrer" className="hover:text-chrome transition-colors">
               GitHub
             </a>
             <a href="https://discord.gg/openverse" target="_blank" rel="noopener noreferrer" className="hover:text-chrome transition-colors">

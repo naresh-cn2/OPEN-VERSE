@@ -42,10 +42,10 @@ export function useGitHub(): UseGitHubReturn {
       try {
         setLoading(true);
         const [releaseRes, repoRes] = await Promise.all([
-          fetch('https://api.github.com/repos/naresh-cn2/open-verse-releases/releases/latest', {
+          fetch('https://api.github.com/repos/cn2-dev/open-verse-releases/releases/latest', {
             headers: { Accept: 'application/vnd.github.v3+json' },
           }),
-          fetch('https://api.github.com/repos/naresh-cn2/OPEN-VERSE', {
+          fetch('https://api.github.com/repos/cn2-dev/open-verse-releases', {
             headers: { Accept: 'application/vnd.github.v3+json' },
           }),
         ]);
