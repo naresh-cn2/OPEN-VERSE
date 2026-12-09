@@ -97,10 +97,23 @@ class Telemetry {
     constructor() {
         if (Telemetry.instance) return Telemetry.instance;
         Telemetry.instance = this;
-        this.analytics = getAnalytics(getApp());
-        // Creating the Crashlytics instance installs its global JS error handler, so fatal JS
-        // errors and native crashes are reported with their message and stack. Follows the same opt-out.
-        this.crashlytics = getCrashlytics();
+        try {
+            this.analytics = getAnalytics(getApp());
+            // Creating the Crashlytics instance installs its global JS error handler, so fatal JS
+            // errors and native crashes are reported with their message and stack. Follows the same opt-out.
+            this.crashlytics = getCrashlytics();
+        } catch (err: any) {
+            // Firebase is not configured in this build - the iOS app ships without a
+            // GoogleService-Info.plist because it is a secret, and a build without it
+            // has no Firebase project to talk to. Telemetry stays off instead of
+            // taking the whole app down on the first import.
+            console.warn('[Telemetry] Firebase is unavailable - anonymous telemetry is disabled', err?.message);
+            this.analytics = null;
+            this.crashlytics = null;
+            this.enabled = false;
+            this.ready = Promise.resolve();
+            return;
+        }
         this.ready = AsyncStorage.getItem(TELEMETRY_ENABLED_KEY)
             .then(async (value) => {
                 this.enabled = value !== 'false';
@@ -197,6 +210,10 @@ class Telemetry {
      */
     async setEnabled(enabled: boolean): Promise<void> {
         await this.ready;
+        if (!this.analytics || !this.crashlytics) {
+            // Firebase is not configured in this build - there is nothing to switch.
+            return;
+        }
         if (enabled === this.enabled) return;
         if (!enabled) this.logEvent(this.CUSTOM_EVENTS.DISABLED_TELEMETRY);
         this.enabled = enabled;
