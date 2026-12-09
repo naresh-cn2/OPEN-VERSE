@@ -84,6 +84,15 @@ target 'AnythingLLM' do
         definitions = [definitions] if definitions.is_a?(String)
         definitions << 'FMT_CONSTEVAL=' unless definitions.include?('FMT_CONSTEVAL=')
         build_config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = definitions
+
+        # The app target and the pods must agree on the deployment target.
+        # React Native 0.81 requires iOS 15.1 and raises every pod to it,
+        # but a target that still says 14.0 makes the linker ask for the
+        # Swift 5.6 back-deployment library - a library Xcode 26 no longer
+        # ships, so the app fails to link with
+        # "Undefined symbols ... __swift_FORCE_LOAD_$_swiftCompatibility56".
+        # Pin every pod to the same version the app is built for.
+        build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
       end
     end
 

@@ -183,6 +183,10 @@ jobs:
     needs: build-desktop
     runs-on: ubuntu-latest
     steps:
+      # The manifest generator lives in the repository, so this job needs the
+      # sources even though it does not build anything itself.
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           pattern: desktop-binaries-*
