@@ -1,16 +1,19 @@
 {
   "version": "2.0.0",
   "status": "released",
-  "releaseNotes": "OPEN-VERSE v2.0.0 — the desktop app is now rebuilt on the Hermes Agent core (CN2), rebranded end to end with the Orbital Infinity identity. Windows, macOS and Linux installers ship with a self-contained runtime, so no separate Python install is required.",
+  "releaseNotes": "OPEN-VERSE v2.0.0 - the desktop app rebuilt on the Hermes (CN2) host, rebranded end to end with the Neon Cosmic identity. Windows, macOS and Linux installers ship with a self-contained runtime, so no separate Python install is required.",
   "platforms": {
     "windows": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0-win64-setup.exe"
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0-win64-setup.exe",
+      "sha256": "260aa324ce296c7423c3cc0fb47fa80f8700ec50d6d829958144003748b3a704"
     },
     "macos": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0-arm64.dmg"
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0-arm64.dmg",
+      "sha256": "dfec0e6027dbebce445f7167d4bdfde46aaf5755f0e611567268bec9acc37276"
     },
     "linux": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0.AppImage"
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0.AppImage",
+      "sha256": "68149cb32b485d1ded465b9c8bd853c1628256e07616a28e02190eb074d2c13f"
     }
   },
   "checksums": {
