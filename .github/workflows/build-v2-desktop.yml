@@ -89,6 +89,16 @@ jobs:
             esac
           done
 
+      # electron-builder rewrites the layout while it packs: it drops nested
+      # node_modules directories unless the build asks it to keep them. A
+      # package that carries its own dependency (is-invalid-path needs
+      # is-glob@2 while the hoisted one is 4.x) then loses it in the
+      # installer and the app cannot boot. Check the packaged tree, not just
+      # the source tree, so this fails here instead of on a user's machine.
+      - name: Verify the packaged app can resolve its runtime dependencies
+        working-directory: open-verse-source-codes/desktop
+        run: node scripts/check-packaged-tree.js release
+
       - name: Upload All Desktop Binaries as Artifacts
         uses: actions/upload-artifact@v4
         with:

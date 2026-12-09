@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "status": "building",
+  "status": "released",
   "releaseNotes": "OPEN-VERSE v2.0.0 — the desktop app is now rebuilt on the Hermes Agent core (CN2), rebranded end to end with the Orbital Infinity identity. Windows, macOS and Linux installers ship with a self-contained runtime, so no separate Python install is required.",
   "platforms": {
     "windows": {

@@ -59,6 +59,7 @@
       "buildResources": "assets/icons",
       "output": "release"
     },
+    "includeSubNodeModules": true,
     "files": [
       {
         "from": "server/node_modules",
@@ -84,10 +85,11 @@
       },
       "electron/**/*",
       "server/**/*",
+      "!server/node_modules{,/**}",
       "collector/**/*",
+      "!collector/node_modules{,/**}",
       "frontend/dist/**/*",
       "frontend/index.html",
-      "node_modules/**/*",
       "package.json",
       "prisma/**/*",
       ".env"
