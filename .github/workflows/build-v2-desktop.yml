@@ -33,6 +33,10 @@ jobs:
           cd ../collector && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
           cd ../frontend && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
           cd .. && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
+          # The lockfiles are committed, so the tree is the same on every
+          # runner. Check it anyway - a tree that cannot resolve its own
+          # runtime dependencies only fails later, inside the installer.
+          node scripts/check-node-tree.js server collector
 
       - name: Prune Development Dependencies
         working-directory: open-verse-source-codes/desktop
@@ -44,20 +48,21 @@ jobs:
           # Run each install in a subshell so the working directory of this
           # step stays at the desktop root (a plain `cd` would leave it in
           # collector/ and break the relative paths below).
-          ( cd server && yarn install --production --ignore-engines --ignore-scripts --frozen-lockfile ) \
-            || echo "::warning::Could not prune the server development dependencies"
-          ( cd collector && yarn install --production --ignore-engines --ignore-scripts --frozen-lockfile ) \
-            || echo "::warning::Could not prune the collector development dependencies"
+          # Re-installing with --production re-links the tree and can drop a
+          # transitive package that is still needed at runtime, so the pruned
+          # tree is verified and the full tree is restored when it is not
+          # complete. A bigger installer beats an app that cannot boot.
+          for dir in server collector; do
+            ( cd "$dir" && yarn install --production --ignore-engines --ignore-scripts --frozen-lockfile ) \
+              || echo "::warning::Could not prune the $dir development dependencies"
+            if ! node scripts/check-node-tree.js "$dir"; then
+              echo "::warning::The pruned $dir dependencies are incomplete - restoring the full dependency tree"
+              ( cd "$dir" && rm -rf node_modules && yarn install --ignore-engines --ignore-scripts --frozen-lockfile ) \
+                || ( cd "$dir" && rm -rf node_modules && yarn install --ignore-engines --ignore-scripts )
+              node scripts/check-node-tree.js "$dir"
+            fi
+          done
           du -sh ./server/node_modules ./collector/node_modules
-          # Fail fast with a clear message if the production tree is missing a
-          # runtime dependency. A resolution that does not come from the
-          # committed lockfile hoists some transitive packages differently
-          # (express then cannot find content-type) and the packaged app dies
-          # on boot with "Cannot find module 'content-type'".
-          ( cd server && node -e "require('express')" ) \
-            || { echo "::error::The pruned server dependencies are incomplete"; exit 1; }
-          ( cd collector && node -e "require('dotenv')" ) \
-            || { echo "::error::The pruned collector dependencies are incomplete"; exit 1; }
 
       - name: Generate Prisma Client
         working-directory: open-verse-source-codes/desktop/server
@@ -190,6 +195,13 @@ jobs:
           fi
           cat SHA256SUMS.txt
 
+      - name: Generate latest.json
+        run: |
+          # The auto-updater and the website read this manifest. It is built
+          # from the checksums of the binaries in this very release, so it can
+          # never point at an asset that is not published.
+          node open-verse-source-codes/desktop/scripts/generate-release-manifest.js dist
+
       - name: Publish the v2.0.0 release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
@@ -206,7 +218,7 @@ jobs:
           fi
           shopt -s nullglob
           cd dist
-          for f in *.exe *.dmg *.AppImage SHA256SUMS.txt; do
+          for f in *.exe *.dmg *.AppImage SHA256SUMS.txt latest.json; do
             [ -f "$f" ] || continue
             echo "Uploading $f"
             gh release upload "$TAG" "$f" --clobber --repo "$REPO"

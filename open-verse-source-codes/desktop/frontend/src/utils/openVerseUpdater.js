@@ -1,7 +1,14 @@
 import { toast } from "react-toastify";
 
-const LATEST_JSON_URL = "https://open-verse.go-live.me/latest.json";
-const CURRENT_VERSION = "1.0.0";
+// The release manifest is published next to the installers it points at.
+// GitHub release assets do not send Access-Control-Allow-Origin, so the
+// renderer cannot fetch them directly - it asks the main process over the
+// preload bridge instead. The site mirror is only used as a fallback for a
+// browser-only session without that bridge.
+const RELEASE_MANIFEST_URL =
+  "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0/latest.json";
+const FALLBACK_MANIFEST_URL = "https://open-verse.go-live.me/latest.json";
+const CURRENT_VERSION = "2.0.0";
 
 function isNewerVersion(remote, local) {
   const r = String(remote || "").split(".").map(Number);
@@ -15,14 +22,44 @@ function isNewerVersion(remote, local) {
   return false;
 }
 
+function electronBridge() {
+  if (typeof window === "undefined") return null;
+  return window.electronAPI || null;
+}
+
+export async function fetchLatestManifest() {
+  // Electron exposes the main process updater through the preload bridge.
+  const bridge = electronBridge();
+  if (bridge?.checkForUpdates) {
+    try {
+      const result = await bridge.checkForUpdates();
+      if (result?.latestVersion) {
+        return { version: result.latestVersion, source: "release" };
+      }
+    } catch {
+      // Fall through to the direct fetch below.
+    }
+  }
+
+  for (const url of [RELEASE_MANIFEST_URL, FALLBACK_MANIFEST_URL]) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data?.version) return data;
+    } catch {
+      // Try the next manifest.
+    }
+  }
+  return null;
+}
+
 export async function checkForOpenVerseUpdate() {
   try {
-    const res = await fetch(LATEST_JSON_URL, { cache: "no-store" });
-    if (!res.ok) return;
-    const data = await res.json();
-    if (data?.version && isNewerVersion(data.version, CURRENT_VERSION)) {
+    const manifest = await fetchLatestManifest();
+    if (manifest && isNewerVersion(manifest.version, CURRENT_VERSION)) {
       toast.info(
-        `OPEN-VERSE v${data.version} is available! Visit open-verse.go-live.me/download.html to update.`,
+        `OPEN-VERSE v${manifest.version} is available! Visit open-verse.go-live.me/download.html to update.`,
         { autoClose: 8000 }
       );
     }
