@@ -156,6 +156,19 @@ jobs:
           fi
           echo "payload: ${{ matrix.payload }}"
 
+      # The installer carries its own copy of the payload, so the staged one
+      # is build output the runner can give back. The macOS runner has the
+      # least room of the three, and its unpacked tree is a second copy of
+      # everything the DMG already holds.
+      - name: Free the staged payload
+        working-directory: hermes-agent/apps/desktop
+        run: rm -rf build/agent-payload
+
+      - name: Free the unpacked macOS tree
+        if: matrix.os == 'macos-latest'
+        working-directory: hermes-agent/apps/desktop
+        run: rm -rf release/mac-arm64
+
       # Booting the packaged app proves that the window really comes up and
       # that the renderer paints the UI, not just that the files are there.
       # Windows is the reference platform and gates the release; the Linux
