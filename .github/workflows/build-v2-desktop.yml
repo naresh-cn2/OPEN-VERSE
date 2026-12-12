@@ -13,169 +13,150 @@ defaults:
   run:
     shell: bash
 
+env:
+  # The shipped product. The bundled variant carries the self-contained agent
+  # payload inside the installer and keeps the app id (dev.cn2.openverse) every
+  # released OPEN-VERSE installer has always installed under.
+  HERMES_DESKTOP_VARIANT: bundled
+
 jobs:
   build-desktop:
+    name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        include:
+          - os: windows-latest
+            name: Windows (x64)
+            builder-args: --win nsis
+            unpacked: release/win-unpacked
+            payload: release/win-unpacked/resources/agent-payload
+            smoke: true
+          - os: macos-latest
+            name: macOS (arm64)
+            builder-args: --mac dmg zip
+            unpacked: release/mac-arm64
+            payload: release/mac-arm64/OPEN-VERSE.app/Contents/Resources/agent-payload
+            smoke: false
+          - os: ubuntu-latest
+            name: Linux (x64)
+            builder-args: --linux AppImage
+            unpacked: release/linux-unpacked
+            payload: release/linux-unpacked/resources/agent-payload
+            smoke: true
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The desktop app is built from the bundled hermes-agent submodule.
+          submodules: recursive
+          fetch-depth: 0
+
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
 
-      - name: Install Desktop Dependencies
-        working-directory: open-verse-source-codes/desktop
+      - name: Install pnpm
+        run: npm install --global pnpm@12.15.0
+
+      # The payload is a self-contained Python runtime, so the build needs the
+      # pinned toolchain the project ships with (its own package manager owns
+      # the interpreter and the dependency graph).
+      - name: Prepare the Hermes toolchain
+        working-directory: hermes-agent
         run: |
-          cd server && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
-          cd ../collector && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
-          cd ../frontend && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
-          cd .. && yarn install --ignore-engines --ignore-scripts --frozen-lockfile || yarn install --ignore-engines --ignore-scripts
-          # The lockfiles are committed, so the tree is the same on every
-          # runner. Check it anyway - a tree that cannot resolve its own
-          # runtime dependencies only fails later, inside the installer.
-          node scripts/check-node-tree.js server collector
+          # pm keeps its toolchain (the pinned interpreter, node, pnpm) under
+          # HERMES_HOME; the activation helper looks there for it.
+          if [ -n "${LOCALAPPDATA:-}" ]; then
+            export HERMES_HOME="$LOCALAPPDATA/hermes"
+          else
+            export HERMES_HOME="$HOME/.hermes"
+          fi
+          echo "HERMES_HOME=$HERMES_HOME" >> "$GITHUB_ENV"
+          ./setup-hermes.sh
+          source ./activate
+          echo "HERMES_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=${PYTHONPATH:-}" >> "$GITHUB_ENV"
 
-      - name: Prune Development Dependencies
-        working-directory: open-verse-source-codes/desktop
-        run: |
-          # The server and collector ship inside the installer, so drop their
-          # development tooling (eslint, flow-bin, ...) to keep the download
-          # small. Everything the app needs at runtime is a production
-          # dependency, prisma included.
-          # Run each install in a subshell so the working directory of this
-          # step stays at the desktop root (a plain `cd` would leave it in
-          # collector/ and break the relative paths below).
-          # Re-installing with --production re-links the tree and can drop a
-          # transitive package that is still needed at runtime, so the pruned
-          # tree is verified and the full tree is restored when it is not
-          # complete. A bigger installer beats an app that cannot boot.
-          for dir in server collector; do
-            ( cd "$dir" && yarn install --production --ignore-engines --ignore-scripts --frozen-lockfile ) \
-              || echo "::warning::Could not prune the $dir development dependencies"
-            if ! node scripts/check-node-tree.js "$dir"; then
-              echo "::warning::The pruned $dir dependencies are incomplete - restoring the full dependency tree"
-              ( cd "$dir" && rm -rf node_modules && yarn install --ignore-engines --ignore-scripts --frozen-lockfile ) \
-                || ( cd "$dir" && rm -rf node_modules && yarn install --ignore-engines --ignore-scripts )
-              node scripts/check-node-tree.js "$dir"
-            fi
-          done
-          du -sh ./server/node_modules ./collector/node_modules
+      - name: Restore the uv download cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-${{ hashFiles('hermes-agent/pm/lock.json') }}
+          restore-keys: uv-${{ runner.os }}-
 
-      - name: Generate Prisma Client
-        working-directory: open-verse-source-codes/desktop/server
-        run: npx prisma generate
+      - name: Restore the electron caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/electron
+            ~/.cache/electron-builder
+          key: electron-${{ runner.os }}-${{ hashFiles('hermes-agent/apps/desktop/package.json') }}
+          restore-keys: electron-${{ runner.os }}-
 
-      - name: Build Frontend
-        working-directory: open-verse-source-codes/desktop/frontend
-        run: yarn build
+      - name: Install the workspace dependencies
+        working-directory: hermes-agent
+        run: pnpm install --frozen-lockfile
 
-      - name: Build Desktop Installers
-        working-directory: open-verse-source-codes/desktop
-        run: yarn build:desktop
+      # The agent payload is staged from the committed tree (git archive HEAD),
+      # so the rebrand travels with the release bits.
+      - name: Stage the agent payload
+        working-directory: hermes-agent/apps/desktop
+        run: pnpm run payload
 
-      - name: Verify OPEN-VERSE branding in artifacts
-        working-directory: open-verse-source-codes/desktop
+      - name: Build the desktop app
+        working-directory: hermes-agent/apps/desktop
+        run: pnpm run build
+
+      - name: Build the installer
+        working-directory: hermes-agent/apps/desktop
+        run: pnpm run builder ${{ matrix.builder-args }}
+
+      - name: Verify the OPEN-VERSE branding and the bundled payload
+        working-directory: hermes-agent/apps/desktop
         run: |
           ls -la release/
-          # Fail loudly if electron-builder ignored productName.
+          found=0
           for f in release/*.exe release/*.dmg release/*.AppImage; do
             [ -f "$f" ] || continue
             case "$f" in
-              *OPEN-VERSE*) echo "branded: $f" ;;
+              *OPEN-VERSE*) echo "branded: $f"; found=1 ;;
               *) echo "::error::Unbranded artifact: $f"; exit 1 ;;
             esac
           done
+          if [ "$found" != "1" ]; then
+            echo "::error::No installer was produced"
+            exit 1
+          fi
+          # An installer without the agent payload is a shell that cannot run an
+          # agent, so the packaged tree must carry it.
+          if [ ! -d "${{ matrix.payload }}" ]; then
+            echo "::error::The packaged app does not carry the agent payload"
+            ls -la "${{ matrix.unpacked }}" || true
+            exit 1
+          fi
+          echo "payload: ${{ matrix.payload }}"
 
-      # electron-builder rewrites the layout while it packs: it drops nested
-      # node_modules directories unless the build asks it to keep them. A
-      # package that carries its own dependency (is-invalid-path needs
-      # is-glob@2 while the hoisted one is 4.x) then loses it in the
-      # installer and the app cannot boot. Check the packaged tree, not just
-      # the source tree, so this fails here instead of on a user's machine.
-      - name: Verify the packaged app can resolve its runtime dependencies
-        working-directory: open-verse-source-codes/desktop
-        run: node scripts/check-packaged-tree.js release
+      # Booting the packaged app proves that the window really comes up and
+      # that the renderer paints the UI, not just that the files are there.
+      - name: Smoke test the packaged app
+        if: matrix.smoke
+        working-directory: hermes-agent/apps/desktop
+        env:
+          HERMES_DESKTOP_LIFECYCLE_TIMEOUT_MS: '300000'
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            xvfb-run -a pnpm run test:desktop:lifecycle
+          else
+            pnpm run test:desktop:lifecycle
+          fi
 
-      - name: Upload All Desktop Binaries as Artifacts
+      - name: Upload the desktop installer
         uses: actions/upload-artifact@v4
         with:
           name: desktop-binaries-${{ matrix.os }}
-          path: open-verse-source-codes/desktop/release/
+          path: hermes-agent/apps/desktop/release/
           retention-days: 5
-
-      # Runs after the upload so a failure here never blocks publishing, but a
-      # packaged app that cannot boot still shows up as a red step.
-      - name: Smoke test the packaged app (Linux)
-        if: matrix.os == 'ubuntu-latest'
-        working-directory: open-verse-source-codes/desktop
-        run: |
-          set -uo pipefail
-          APPIMAGE=$(ls release/*.AppImage | head -n 1)
-          chmod +x "$APPIMAGE"
-          "$APPIMAGE" --appimage-extract > /dev/null
-          # The AppImage runtime exports $APPDIR before it hands over to
-          # AppRun. When the extracted AppRun is launched directly that
-          # variable is missing and the template's fallback walks the path up
-          # until it is empty, which leaves $BIN pointing at "/open-verse".
-          # Export it ourselves so the launcher resolves the packaged binary
-          # exactly like it does when a user double clicks the AppImage.
-          export APPDIR="$PWD/squashfs-root"
-          BIN="squashfs-root/AppRun"
-          echo "Smoke testing $BIN"
-          # The packaged binary and the launcher's $BIN must agree.
-          if [ ! -x "squashfs-root/open-verse" ]; then
-            echo "::error::Packaged Linux binary is missing"
-            ls -la squashfs-root
-            exit 1
-          fi
-          if ! grep -q 'BIN="$APPDIR/open-verse"' squashfs-root/AppRun; then
-            echo "::error::AppRun does not point at the packaged binary"
-            grep -n 'BIN=' squashfs-root/AppRun
-            exit 1
-          fi
-          # No AnythingLLM branding may survive in the Linux package.
-          if [ -e "squashfs-root/anything-llm" ]; then
-            echo "::error::Packaged app still ships an anything-llm binary"
-            exit 1
-          fi
-          # The packaged server and collector need their production
-          # dependencies inside the bundle, otherwise the app dies on boot
-          # with "Cannot find module 'dotenv'".
-          for dep in server/node_modules/dotenv collector/node_modules/dotenv server/node_modules/@prisma/client; do
-            if ! find squashfs-root -type d -path "*/resources/app/$dep" | grep -q .; then
-              echo "::error::Packaged app is missing $dep"
-              find squashfs-root -maxdepth 4 -type d -name resources
-              exit 1
-            fi
-            echo "found $dep"
-          done
-          xvfb-run -a "$BIN" --no-sandbox --disable-gpu > /tmp/openverse.log 2>&1 &
-          # The first boot of a packaged app runs the full Prisma migration set
-          # against a brand new SQLite database before the HTTP server starts.
-          # That took longer than 90s on the GitHub runner, so allow 5 minutes
-          # for the server to come up.
-          for i in $(seq 1 300); do
-            if curl -sf http://localhost:3001/api/ping > /tmp/ping.json 2>/dev/null; then
-              echo "Server came up after ${i}s: $(cat /tmp/ping.json)"
-              break
-            fi
-            sleep 1
-          done
-          if ! curl -sf http://localhost:3001/api/ping > /dev/null 2>&1; then
-            echo "::error::Packaged app did not start its local server"
-            tail -n 80 /tmp/openverse.log
-            exit 1
-          fi
-          if ! curl -sf http://localhost:3001/ | grep -q 'id="root"'; then
-            echo "::error::Packaged app did not serve the frontend shell"
-            tail -n 40 /tmp/openverse.log
-            exit 1
-          fi
-          pkill -f "squashfs-root/open-verse" || true
-          echo "Packaged app booted and served the UI"
 
   # Publishing happens in one place so the release always carries the complete
   # v2.0.0 asset set (Windows, macOS and Linux) plus a matching checksum file.
@@ -198,7 +179,7 @@ jobs:
         run: |
           shopt -s nullglob
           : > SHA256SUMS.txt
-          for f in *.exe *.dmg *.AppImage; do
+          for f in *.exe *.dmg *.zip *.AppImage; do
             [ -f "$f" ] || continue
             sha256sum "$f" >> SHA256SUMS.txt
           done
@@ -210,11 +191,10 @@ jobs:
           cat SHA256SUMS.txt
 
       - name: Generate latest.json
-        run: |
-          # The auto-updater and the website read this manifest. It is built
-          # from the checksums of the binaries in this very release, so it can
-          # never point at an asset that is not published.
-          node open-verse-source-codes/desktop/scripts/generate-release-manifest.js dist
+        run: node .github/scripts/generate-release-manifest.mjs dist
+
+      - name: Generate the updater feeds
+        run: node .github/scripts/generate-update-feeds.mjs dist
 
       - name: Publish the v2.0.0 release
         env:
@@ -227,12 +207,12 @@ jobs:
           if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
             gh release create "$TAG" --repo "$REPO" --target main \
               --title "OPEN-VERSE v2.0.0" \
-              --notes "OPEN-VERSE v2.0.0 - the desktop app rebuilt on the Hermes (CN2) host, rebranded end to end with the Neon Cosmic identity. Windows, macOS and Linux installers ship with a self-contained runtime, so no separate Python install is required." \
+              --notes "OPEN-VERSE v2.0.0 - the desktop app rebuilt on the OPEN-VERSE host, rebranded end to end with the Neon Cosmic identity. Windows, macOS and Linux installers ship with a self-contained runtime, so no separate Python install is required." \
               || echo "::warning::Release $TAG already exists (created by a parallel run)"
           fi
           shopt -s nullglob
           cd dist
-          for f in *.exe *.dmg *.AppImage SHA256SUMS.txt latest.json; do
+          for f in *.exe *.dmg *.zip *.AppImage SHA256SUMS.txt latest.json latest.yml latest-mac.yml latest-linux.yml; do
             [ -f "$f" ] || continue
             echo "Uploading $f"
             gh release upload "$TAG" "$f" --clobber --repo "$REPO"

@@ -28,8 +28,6 @@
     "**/build",
     "mobile-shell",
     "mobile-shell/**",
-    "open-verse-source-codes",
-    "open-verse-source-codes/**",
     "hermes-agent",
     "hermes-agent/**",
     "website-new",
