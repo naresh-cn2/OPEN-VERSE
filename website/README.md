@@ -37,8 +37,8 @@ The website is built with modern web technologies:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/NousResearch/open-verse-website.git
-   cd open-verse-website
+   git clone https://github.com/cn2-dev/OPEN-VERSE.git
+   cd OPEN-VERSE
    ```
 
 2. Install dependencies:

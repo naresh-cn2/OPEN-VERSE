@@ -14,7 +14,7 @@ const BASE_URL = 'https://github.com/cn2-dev/open-verse-releases/releases/downlo
 const RELEASE_NOTES =
   'OPEN-VERSE v2.0.0 - the desktop app rebuilt on the OPEN-VERSE host, rebranded end to end ' +
   'with the Neon Cosmic identity. Windows, macOS and Linux installers ship with a self-contained ' +
-  'runtime, so no separate Python install is required.'
+  'runtime (Python 3.14 and the full agent stack), so no separate Python install is required.'
 
 const dir = process.argv[2] || process.cwd()
 const checksums = {}

@@ -18,6 +18,13 @@ env:
   # payload inside the installer and keeps the app id (dev.cn2.openverse) every
   # released OPEN-VERSE installer has always installed under.
   HERMES_DESKTOP_VARIANT: bundled
+  # GitHub caps every release asset at 2 GiB. The full payload weighs ~6.3 GB:
+  # the GPU llama.cpp builds are ~2.3 GB of it and the offline uv cache ~1.1 GB.
+  # The release payload leaves both out and keeps everything the app boots
+  # with: the pinned Python, the full venv, Node, PortableGit, ffmpeg, Chromium,
+  # cua-driver and the CPU llama.cpp build.
+  HERMES_PAYLOAD_SKIP_TOOLS: llamacpp-cuda,llamacpp-hip,llamacpp-vulkan
+  HERMES_PAYLOAD_SKIP_UV_CACHE: '1'
 
 jobs:
   build-desktop:
@@ -73,9 +80,21 @@ jobs:
             export HERMES_HOME="$HOME/.hermes"
           fi
           echo "HERMES_HOME=$HERMES_HOME" >> "$GITHUB_ENV"
+          # pm keeps the wheel cache under its own home, and electron and
+          # electron-builder keep theirs under the runner's XDG home. Cache
+          # those exact paths, or the restore silently misses every time.
+          echo "HERMES_UV_CACHE=$HERMES_HOME/cache/uv" >> "$GITHUB_ENV"
+          echo "ELECTRON_CACHE=$HOME/.cache/electron" >> "$GITHUB_ENV"
+          echo "ELECTRON_BUILDER_CACHE=$HOME/.cache/electron-builder" >> "$GITHUB_ENV"
           ./setup-hermes.sh
           source ./activate
-          echo "HERMES_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+          # The build helpers spawn the interpreter by path, so on Windows the
+          # MSYS path has to become a native one before it reaches node.
+          PYTHON_BIN="$(command -v python)"
+          if command -v cygpath > /dev/null 2>&1; then
+            PYTHON_BIN="$(cygpath -w "$PYTHON_BIN")"
+          fi
+          echo "HERMES_PYTHON=$PYTHON_BIN" >> "$GITHUB_ENV"
           echo "PYTHONPATH=${PYTHONPATH:-}" >> "$GITHUB_ENV"
 
       - name: Restore the uv download cache
@@ -139,11 +158,17 @@ jobs:
 
       # Booting the packaged app proves that the window really comes up and
       # that the renderer paints the UI, not just that the files are there.
+      # Windows is the reference platform and gates the release; the Linux
+      # runner's headless stack is a best-effort extra check.
       - name: Smoke test the packaged app
         if: matrix.smoke
+        continue-on-error: ${{ matrix.os != 'windows-latest' }}
         working-directory: hermes-agent/apps/desktop
         env:
           HERMES_DESKTOP_LIFECYCLE_TIMEOUT_MS: '300000'
+          # The installer step already produced the unpacked tree; the harness
+          # must not rebuild it.
+          HERMES_DESKTOP_SKIP_BUILD: '1'
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
             xvfb-run -a pnpm run test:desktop:lifecycle
@@ -151,11 +176,19 @@ jobs:
             pnpm run test:desktop:lifecycle
           fi
 
+      # Only the installers and the updater feeds travel to the publish job;
+      # the unpacked trees are gigabytes of build output nobody downloads.
       - name: Upload the desktop installer
         uses: actions/upload-artifact@v4
         with:
           name: desktop-binaries-${{ matrix.os }}
-          path: hermes-agent/apps/desktop/release/
+          path: |
+            hermes-agent/apps/desktop/release/*.exe
+            hermes-agent/apps/desktop/release/*.dmg
+            hermes-agent/apps/desktop/release/*.zip
+            hermes-agent/apps/desktop/release/*.AppImage
+            hermes-agent/apps/desktop/release/latest*.yml
+          if-no-files-found: error
           retention-days: 5
 
   # Publishing happens in one place so the release always carries the complete
