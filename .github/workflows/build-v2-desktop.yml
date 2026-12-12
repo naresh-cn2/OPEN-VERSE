@@ -156,23 +156,14 @@ jobs:
           fi
           echo "payload: ${{ matrix.payload }}"
 
-      # The installer carries its own copy of the payload, so the staged one
-      # is build output the runner can give back. The macOS runner has the
-      # least room of the three, and its unpacked tree is a second copy of
-      # everything the DMG already holds.
-      - name: Free the staged payload
-        working-directory: hermes-agent/apps/desktop
-        run: rm -rf build/agent-payload
-
-      - name: Free the unpacked macOS tree
-        if: matrix.os == 'macos-latest'
-        working-directory: hermes-agent/apps/desktop
-        run: rm -rf release/mac-arm64
-
       # Booting the packaged app proves that the window really comes up and
       # that the renderer paints the UI, not just that the files are there.
       # Windows is the reference platform and gates the release; the Linux
       # runner's headless stack is a best-effort extra check.
+      #
+      # This runs BEFORE the staged payload is freed: the harness falls back
+      # to `pnpm run pack` when the unpacked tree is missing, and that path
+      # needs build/agent-payload/manifest.json.
       - name: Smoke test the packaged app
         if: matrix.smoke
         continue-on-error: ${{ matrix.os != 'windows-latest' }}
@@ -189,6 +180,19 @@ jobs:
             pnpm run test:desktop:lifecycle
           fi
 
+      # The installer carries its own copy of the payload, so the staged one
+      # is build output the runner can give back. The macOS runner has the
+      # least room of the three, and its unpacked tree is a second copy of
+      # everything the DMG already holds.
+      - name: Free the staged payload
+        working-directory: hermes-agent/apps/desktop
+        run: rm -rf build/agent-payload
+
+      - name: Free the unpacked macOS tree
+        if: matrix.os == 'macos-latest'
+        working-directory: hermes-agent/apps/desktop
+        run: rm -rf release/mac-arm64
+
       # Only the installers and the updater feeds travel to the publish job;
       # the unpacked trees are gigabytes of build output nobody downloads.
       - name: Upload the desktop installer
@@ -200,7 +204,7 @@ jobs:
             hermes-agent/apps/desktop/release/*.dmg
             hermes-agent/apps/desktop/release/*.zip
             hermes-agent/apps/desktop/release/*.AppImage
-            hermes-agent/apps/desktop/release/latest*.yml
+            hermes-agent/apps/desktop/release/stable*.yml
           if-no-files-found: error
           retention-days: 5
 
@@ -258,7 +262,7 @@ jobs:
           fi
           shopt -s nullglob
           cd dist
-          for f in *.exe *.dmg *.zip *.AppImage SHA256SUMS.txt latest.json latest.yml latest-mac.yml latest-linux.yml; do
+          for f in *.exe *.dmg *.zip *.AppImage SHA256SUMS.txt latest.json stable.yml stable-mac.yml stable-linux.yml; do
             [ -f "$f" ] || continue
             echo "Uploading $f"
             gh release upload "$TAG" "$f" --clobber --repo "$REPO"
